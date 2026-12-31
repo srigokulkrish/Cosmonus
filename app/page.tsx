@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AgentsFlow } from "@/components/home/AgentsFlow";
+import { AgentStage } from "@/components/voice-agent/AgentStage";
 import { Reveal, RiseWords } from "@/components/ui/Anime";
 import { Arrow, ButtonLink, Chevron } from "@/components/ui/Button";
 import { BannerVideo } from "@/components/ui/BannerVideo";
@@ -164,6 +165,9 @@ export default function HomePage() {
           ))}
         </Reveal>
       </section>
+
+      {/* VOICE AGENT */}
+      <AgentStage />
 
       {/* INTELLIGENCE */}
       {/* Heading in the first third, the two disciplines side by side across the other two (each card one third wide). */}

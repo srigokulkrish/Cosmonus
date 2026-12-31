@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "How the Cosmonus website handles information: no advertising trackers, and nothing you type into the contact form is stored.",
+  description: "How the Cosmonus website handles information: no advertising trackers, nothing you type into the contact form is stored, and how the voice assistant works.",
   alternates: { canonical: "/privacy" },
   robots: { index: false, follow: true },
 };
@@ -21,6 +21,31 @@ const sections: LegalSection[] = [
         <p>
           The <Link href="/contact">contact form</Link> opens your own email app with your message filled in. Nothing you type
           into it is sent to us or stored by this site; it only reaches us if you choose to send the email.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "The voice assistant",
+    body: (
+      <>
+        <p>
+          You can talk or type to an AI assistant on this site. It uses your microphone only after you start it and your
+          browser has asked your permission, and it closes the microphone when the conversation ends.
+        </p>
+        <p>
+          Your browser turns your speech into text. Some browsers, including Chrome, send the audio to their own speech service
+          to do this. If your browser cannot, a short recording of what you said goes through our server to Google&apos;s Gemini
+          API instead. We do not keep it.
+        </p>
+        <p>
+          The text of the conversation goes through our server to Google&apos;s Gemini API, which writes the reply. Google may use
+          these conversations, including recordings, to improve its products, and people at Google may review them. Please do not share private or confidential
+          details with the assistant.
+        </p>
+        <p>
+          We do not store conversations. The transcript stays in your browser tab and disappears when you close or reload it. To
+          prevent abuse, our server briefly counts requests by IP address in memory.
         </p>
       </>
     ),
@@ -81,7 +106,7 @@ export default function PrivacyPage() {
       label="Legal"
       title="Privacy"
       lead="This site is here to describe our work, not to watch you read it. Here is exactly what it does and does not collect."
-      updated="19 September 2026"
+      updated="1 January 2027"
       sections={sections}
     />
   );

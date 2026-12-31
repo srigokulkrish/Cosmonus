@@ -824,3 +824,15 @@
   Android launch film (vertical, from Desktop/Happenous marketing assets → `public/media/happenous/launch-vertical.mp4`,
   720p 30 fps, silent, 1.7 MB), shown whole on white. The park sunbeam photo is no longer used on /studio.
 - Owner: service cards had too much text. Each is now one sentence plus three short items per list (What you get / Technique).
+
+## [2027-01-01] feature | Voice agent with a particle orb
+- New `components/voice-agent/`, `lib/agent/`, `app/api/agent/route.ts`, `content/voice-agent.ts`: a full-size stage on
+  home (`#speak`, after Products) and a floating assistant on every page, sharing one conversation. Details in voice-agent.md.
+- Raw WebGL2, no new dependency. Gemini free tier behind a server endpoint; browser speech in and out; typing as fallback.
+- Fixed the same day: Firefox listened but never answered; speech the browser cannot transcribe now goes to Gemini as audio.
+- Owner: a woman's voice, right pronunciation, more human. Gemini speech (Sulafat) replaces the browser voice, with a pronunciation list
+  and a friendlier prompt; `public/media/voice-agent/greeting.mp3` is recorded by `scripts/record-greeting.mts`.
+- Owner: too much content and space. Stage cut from up to 860px to 580px, lead text removed, typing and transcript merged, shorter answers.
+- Fixed a loud burst at the end of the greeting (WAV metadata recorded as sound). The player now runs at the voice's own rate and fades every ending.
+- Owner: the voice kept changing. Free quotas ran out one by one and each model sounds different; a conversation now keeps one voice.
+- Privacy page gained "The voice assistant" and a new date: the site now sends conversation text to Google.

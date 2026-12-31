@@ -4,6 +4,8 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { NavProgress } from "@/components/site/NavProgress";
 import { SmoothAnchors } from "@/components/site/SmoothAnchors";
+import { AgentDock } from "@/components/voice-agent/AgentDock";
+import { AgentProvider } from "@/components/voice-agent/AgentProvider";
 import { ANIME_BOOT } from "@/lib/anime-boot";
 import { siteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -50,8 +52,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <NavProgress />
         <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <AgentProvider>
+          <main id="main">{children}</main>
+          <Footer />
+          <AgentDock />
+        </AgentProvider>
         <SmoothAnchors />
         {/* Organization + WebSite structured data */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }} />

@@ -5,7 +5,8 @@
 - **Flow:** push to a branch → Vercel builds a preview URL (shown on the GitHub commit / Vercel dashboard); merge to
   `main` → Vercel deploys production.
 - **Not published:** `raw/` (design handoff + third-party reference screenshots), `.claude/`, env files — see `.gitignore`.
-- **Env (Vercel → Settings → Environment Variables):** optional `GOOGLE_SITE_VERIFICATION` (see seo.md). No others:
+- **Env (Vercel → Settings → Environment Variables):** optional `GOOGLE_SITE_VERIFICATION` (see seo.md); `GEMINI_API_KEY` for the voice
+  agent (see voice-agent.md; without it the agent opens but says it is not connected). No others:
   the contact form opens the visitor's email app (the old site's Resend API route is gone).
 - **This folder is not the git repo.** On 2026-09-19 the site was copied into a clone of the repo on branch `redesign`
   (commit 1b92232, on top of the old site's 65ff9a6) and pushed for a preview. To keep working with git, clone the repo
