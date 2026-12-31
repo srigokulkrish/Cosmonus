@@ -767,3 +767,60 @@
 - Every Happenous Play link carries a UTM `referrer` (`utm_source=cosmonus.com`, campaign = placement) via
   `happenousOnPlay()` in `lib/site.ts`, so Play Console's store listing acquisition shows installs from this site.
 - Verified: typecheck, lint, build; the built home and Happenous pages carry the three tagged links. Not checked in a browser.
+
+## [2026-12-31] content | Studio offers services to brands
+- /studio rebuilt (no longer `SectionPage`): three detailed services — product photography, AI animated video,
+  content creation — each with "What you get" and "Good for", plus how a project runs, the practice pages, an FAQ and
+  a band to `/contact?topic=studio`. Copy in `content/studio.ts`; `studio` removed from `content/sections.ts`.
+- New contact topic "Studio: photography, video or content"; Company menu and studio menu blurbs updated.
+- typecheck and lint pass; `next build --webpack` passes. Turbopack `next build` fails fetching Plus Jakarta Sans
+  (StayOnMap) from Google Fonts here, unrelated to this change.
+
+## [2026-12-31] design | Studio redesigned as a dark, cinematic page
+- Owner: "give a whole new dimension … as a best creative studio with AI". /studio is now the one dark page:
+  full-height film hero with a cycling services line, a two-row drifting reel of our own work, a scroll-lit
+  manifesto, giant hover service list (pointer-following preview), sticky stacked service cards, a five-stage
+  "AI for range, people for taste" pipeline, one film in 16:9 / 9:16 / 1:1, practice links, dark FAQ, mesh CTA.
+- Components in `components/studio/`; copy in `content/studio.ts`; marquee/sweep keyframes + white focus ring
+  (`.studio-dark`) in globals.css. Deliberate departure from the neutral palette: blue/violet mesh tones appear
+  as gradients on this page only.
+- Header goes dark on /studio (`dark` in `components/site/Header.tsx`): solid `bg-footer` bar, white logo and
+  labels, white Contact button, so bar and page read as one surface. Every other page keeps the white bar.
+
+## [2026-12-31] design | Studio: reel removed, content image changed
+- Owner: the two-row image reel had unwanted images — removed (`components/studio/Reel.tsx`, its copy and CSS).
+- "Content creation" card now uses `/media/video/poster.avif` (figure in a magenta coat, white studio) instead of
+  the city-corners grid.
+
+## [2026-12-31] media | Studio uses the owner's own photographs
+- Six owner photos (corn on a clay stove, burger, three portraits, a lit restaurant sign) → web copies in
+  `public/media/photography/` (2400px, ~200–300 KB); originals moved to `raw/footage/photography/`.
+- Used in a new "Shot by us." bento gallery (`components/studio/Gallery.tsx`), the Product photography card (corn +
+  burger) and the Content creation card (three-frame collage); also the hover previews in the service list.
+- Third-party marks are visible (a Superdry hoodie, a "Bombay Talkies" sign); copy does not present them as clients.
+
+## [2026-12-31] content | Studio: carousels, technical copy, one use per asset
+- Owner: add image and video carousels; one lifestyle image; portraits stay portrait; replace "Good for" with
+  technical craft (shutter speed, blur, golden hour); no image or video repeated anywhere on the page.
+- `components/studio/Carousel.tsx` (scroll-snap track, prev/next, counter; slides keep their own aspect ratio).
+  "Every frame has a setting." = 4 photos with real EXIF; "Moving pictures." = 4 generated clips with ffprobe specs.
+- Exposure data read from the originals' EXIF (Sony α6700, Sigma 18–50 mm f/2.8, manual, no flash). Service
+  cards: "Good for" → "Technique"; photography card = corn (1/4 s), content card = park sunbeam (17:52).
+- Removed the bento gallery and the service-list hover previews (both repeated images). Formats now uses three
+  different clips (skate 16:9, skier 9:16, cyclist 1:1). The Red Bull spec clip is left out (third-party brand).
+- Owner: removed the "Motion blur" slide (street portrait) from the photo carousel; the photo is no longer used on /studio.
+- Carousel: added scroll-padding matching the track padding (and arrow scrolling relative to the first slide), so the first slide keeps its left margin instead of snapping to the screen edge.
+
+## [2026-12-31] media | Studio: glass product shot, photographer with camera
+- Owner added photos: DSC02485 (glass on a café table) is now the Product photography card; corn moves to the photo
+  carousel. DSC02685/02686 (owner photographing into a mirror) form a new "Behind the lens" section after the
+  manifesto (`components/studio/BehindLens.tsx`). Web copies in `public/media/photography/`; originals (and unused
+  02687/02688) in `raw/footage/photography/`. EXIF: glass 1/30 s f/2.8 ISO 4000 27 mm; mirror 1/100 s f/2.8 ISO 1250 75 mm.
+
+## [2026-12-31] content | Studio theme: the studio of the future, with a human touch
+- Owner: the theme is AI with a human touch, not "shot by a person only". "Behind the lens" now reads "The studio of
+  the future. With a human touch."
+- Content creation card retitled "Content creation." with content-focused technique; its media is the Happenous
+  Android launch film (vertical, from Desktop/Happenous marketing assets → `public/media/happenous/launch-vertical.mp4`,
+  720p 30 fps, silent, 1.7 MB), shown whole on white. The park sunbeam photo is no longer used on /studio.
+- Owner: service cards had too much text. Each is now one sentence plus three short items per list (What you get / Technique).

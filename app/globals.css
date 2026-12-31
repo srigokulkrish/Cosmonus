@@ -348,3 +348,24 @@ html.anime [data-anime="stagger"]:not([data-anime-done]) > * {
 [data-anime-settled] .anime-mask {
   overflow: visible;
 }
+
+/* Studio (/studio), the one dark page: white focus rings and the pipeline's travelling light. */
+.studio-dark :focus-visible {
+  outline-color: #fff;
+}
+@keyframes studio-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.studio-sweep {
+  animation: studio-sweep 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-sweep {
+    animation: none;
+  }
+}

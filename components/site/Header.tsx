@@ -144,7 +144,15 @@ export function Header() {
 
   const panel = menus.find((m) => m.id === open);
 
+  // /studio is the one dark page (2026-12-31): the bar goes dark with it so they read as one surface.
+  const dark = pathname === "/studio";
+
   const labelColor = (id: MenuId) => {
+    if (dark) {
+      if (open) return open === id ? "text-white" : "text-white/50";
+      if (current) return current === id ? "text-white" : "text-white/65";
+      return "text-white";
+    }
     if (open) return open === id ? "text-ink" : "text-footer-muted";
     if (current) return current === id ? "text-ink" : "text-muted";
     return "text-ink";
@@ -156,8 +164,14 @@ export function Header() {
   return (
     <LazyMotion features={domAnimation}>
       <div ref={rootRef} className="sticky top-0 z-40" onMouseLeave={scheduleClose} onMouseEnter={cancelClose}>
-        {/* White bar with a light frost; stays put while the page scrolls underneath. */}
-        <header className="bg-white/95 backdrop-blur-xl supports-[not(backdrop-filter:blur(1px))]:bg-white">
+        {/* White bar with a light frost (dark on /studio); stays put while the page scrolls underneath. */}
+        <header
+          className={`backdrop-blur-xl transition-colors duration-300 ${
+            dark
+              ? "bg-footer text-white [&_:focus-visible]:outline-white"
+              : "bg-white/95 supports-[not(backdrop-filter:blur(1px))]:bg-white"
+          }`}
+        >
           <div className="frame flex h-[60px] items-center justify-between">
             <Link href="/" aria-label="Cosmonus home" className="flex h-11 items-center lg:w-[220px]">
               <Logo />
@@ -190,14 +204,21 @@ export function Header() {
             </nav>
 
             <div className="hidden w-[220px] justify-end lg:flex">
-              <Link href="/contact" className="flex h-9 items-center rounded-lg bg-ink px-3.5 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-ink-2">
+              <Link
+                href="/contact"
+                className={`flex h-9 items-center rounded-lg px-3.5 text-[14px] font-semibold transition-colors duration-200 ${
+                  dark ? "bg-white text-ink hover:bg-white/80" : "bg-ink text-white hover:bg-ink-2"
+                }`}
+              >
                 Contact
               </Link>
             </div>
 
             <button
               type="button"
-              className="flex h-9 items-center rounded-lg bg-soft px-3.5 text-[14px] font-semibold transition-colors duration-200 hover:bg-line lg:hidden"
+              className={`flex h-9 items-center rounded-lg px-3.5 text-[14px] font-semibold transition-colors duration-200 lg:hidden ${
+                dark ? "bg-white/15 text-white hover:bg-white/25" : "bg-soft hover:bg-line"
+              }`}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               onClick={() => setMobileOpen(true)}

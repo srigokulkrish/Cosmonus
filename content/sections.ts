@@ -1,4 +1,4 @@
-// Copy for the five section landing pages (/studio, /product, /company, /intelligence, /agents).
+// Copy for the section landing pages (/product, /company, /intelligence, /agents). /studio has its own: content/studio.ts.
 // These routes were not on the boards; copy follows the boards' voice and only restates what the
 // site already says. [BRACKETED] text is an owner placeholder (media here): keep it visible.
 
@@ -27,87 +27,6 @@ export type SectionContent = {
   index: { title: string; lead?: string; items: SectionIndexItem[] };
   detail: { kind: "steps"; title: string; steps: Step[] } | { kind: "principles"; title: string; cards: BorderedCardData[] };
   band: { title: string; body: string; href: string; action: string; image?: string; imageAlt?: string };
-};
-
-export const studio: SectionContent = {
-  meta: {
-    title: "Studio: web, motion, video and generated images",
-    description: "The creative practice behind every Cosmonus product: design, motion and generative media, made in-house.",
-  },
-  hero: {
-    video: "/media/studio/banner.mp4",
-    tone: "dark",
-    title: "Ideas made visible.",
-    lead: "The creative practice behind every Cosmonus product: design, motion and generative media, made in-house.",
-  },
-  intro: {
-    label: "Studio",
-    title: "We build our own products. That changes how we make things.",
-    body: "The studio makes the sites, interfaces, films and imagery for StayOnMap, Happenous and Cosmonus itself. Because we ship the products we make them for, the work is judged by one question: does it help someone understand a place, a score or a system?",
-  },
-  index: {
-    title: "What the studio makes",
-    items: [
-      {
-        name: "Web",
-        href: "/studio/web",
-        title: "Sites and product interfaces",
-        desc: "Marketing sites, product screens and the map-heavy views our products depend on.",
-        tone: "dark",
-        asset: "[ WEB — screen capture of a Cosmonus-built interface ]", image: "/media/web/card-websites.jpg",
-      },
-      {
-        name: "Animation",
-        href: "/studio/animation",
-        title: "Motion that explains",
-        desc: "A route forming, a score resolving, an agent taking its next step.",
-        tone: "light",
-        asset: "[ ANIMATION — looping motion piece ]",
-        image: "/media/home/studio-animation.jpg",
-        alt: "A single route of light crossing a city at night to one bright point.",
-      },
-      {
-        name: "Image Generation",
-        href: "/studio/image-generation",
-        title: "Art-directed generative imagery",
-        desc: "Image models used like a camera: a brief, a point of view and a great deal of editing.",
-        tone: "mid",
-        asset: "[ IMAGE GENERATION — generated image, art-directed ]", image: "/media/image-generation/banner.webp",
-      },
-      {
-        name: "Video",
-        href: "/studio/video",
-        title: "Generated and edited film",
-        desc: "Generated and shot footage, cut and graded into launch films and loops.",
-        tone: "dark",
-        asset: "[ VIDEO — 16:9 reel ]", image: "/media/video/poster.avif",
-      },
-    ],
-  },
-  detail: {
-    kind: "steps",
-    title: "How the studio works",
-    steps: [
-      {
-        title: "Start from the question", image: "/media/studio/step-1.jpg", alt: "An open notebook with a handwritten question and a pencil sketch of a phone screen.",
-        body: "Every piece begins with what someone needs to understand, not with a format or a deliverable.",
-      },
-      {
-        title: "Make it in one place", image: "/media/studio/step-2.jpg", alt: "A designer seen from behind at a wide monitor showing a design canvas beside code.",
-        body: "Design, code, motion and film come from the same small team, so a product and its story feel like one thing.",
-      },
-      {
-        title: "Judge it where it lives", image: "/media/studio/step-3.jpg", alt: "A hand holding up a phone with a map on a busy street at dusk.",
-        body: "The work is reviewed in the product, the film or the page it was made for — not in isolation.",
-      },
-    ],
-  },
-  band: {
-    title: "What the studio makes it for.",
-    body: "StayOnMap and Happenous are where the studio's work meets the people it is for. Both are live.",
-    href: "/product",
-    action: "See the products", image: "/media/studio/band.jpg", imageAlt: "Two phones on a cafe table beside a glass of chai in the afternoon sun.",
-  },
 };
 
 export const product: SectionContent = {

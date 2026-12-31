@@ -28,6 +28,11 @@ Source: `raw/handoff/HANDOFF.md` §Tokens. Implemented as Tailwind v4 `@theme` t
 - Utilities: `sec` (120px section top), `fade`
   (hover opacity .62); `.row:hover .rowname` underlines card/row titles.
 
+## Studio exception (owner, 2026-12-31)
+- /studio is dark end to end (`bg-footer`) with oversized clamp() type, a marquee reel, sticky stacked cards and
+  Cosmonus blue/violet gradients (chips, cycling line, pipeline glow). Only this page; the rest of the site keeps the
+  neutral rules. See log 2026-12-31.
+
 ## Runway direction (owner-requested, 2026-09-19)
 The owner asked for the site to feel like runway.com: clean, simple, visually led. Measured from runway.com and applied:
 - **Width:** content runs nearly edge to edge with a 20px gutter — the same inset as header, heroes, footer and menu.

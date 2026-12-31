@@ -71,17 +71,17 @@ export const menus: Menu[] = [
       { name: "Research", href: "/company/research", desc: "What we are learning" },
       { name: "Blog", href: "/company/blog", desc: "Ideas explained in plain language" },
       { name: "Careers", href: "/company/careers", desc: "Work on the real world" },
-      { name: "Studio", href: "/studio", desc: "How we make our products" },
+      { name: "Studio", href: "/studio", desc: "Photography, AI video and content for brands" },
     ],
   },
   {
     id: "studio",
     href: "/studio",
     label: "Studio",
-    /** Not in the header or footer: Cosmonus is not a studio for hire. Its pages stay, linked from Company. */
+    /** Not in the header or footer (yet); linked from Company. Since 2026-12-31 the studio takes on brand work. */
     inNav: false,
     title: "The studio",
-    desc: "How we make our own products: design, motion and generative media, made in-house for StayOnMap, Happenous and Cosmonus.",
+    desc: "Product photography, AI animated video and content creation for brands, from the studio that makes our own products.",
     links: [
       { name: "Web", href: "/studio/web", desc: "How we design our product interfaces" },
       { name: "Animation", href: "/studio/animation", desc: "Motion inside our products" },

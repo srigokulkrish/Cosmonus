@@ -14,6 +14,15 @@ All copy is typed data in `content/`:
 - Buttons say where they go ("View open roles", "Visit StayOnMap"); never "Get started"/"Book demo".
 - Media stays as `MediaPanel` placeholders with `[ LABEL ]` until real footage exists. No stock imagery.
 
+## Studio takes on brand work (owner, 2026-12-31) — supersedes the section below for /studio
+- The studio now offers three services to brands: **product photography**, **AI animated video** and **content
+  creation**. Copy is in `content/studio.ts`; the page is `app/studio/page.tsx` + `components/studio/Services.tsx`.
+- Its band goes to `/contact?topic=studio` ("Contact the studio"); `studio` is a contact topic.
+- Still not stated, because the owner has not given them: prices, packages, clients, turnaround times, usage-rights
+  terms. FAQ answers describe process only (quote after brief; real product photographed; AI parts disclosed) — the
+  owner should confirm them. Studio is still out of the header/footer (`inNav: false`).
+- The practice pages (/studio/web, animation, image-generation, video) still describe work for our own products.
+
 ## Cosmonus is a product company, not a studio for hire (owner, 2026-11-19)
 - Never sell services: no client-brief CTAs, no "tell us about your product/interface/workflow", no pricing or packages.
   Bands on Studio, Intelligence and Agents pages point to the products or to research; the only outward contact
