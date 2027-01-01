@@ -43,7 +43,7 @@ export default function PhotographyPage() {
         <Head title={<span id="roll">{c.roll.title}</span>} lead={c.roll.lead} />
         <div className="grid12 mt-12 gap-y-12">
           <Shot p={photos.sign} sizes={wide} className="lg:col-span-8" />
-          <Shot p={photos.burger} sizes={third} className="lg:col-span-4" />
+          <Shot p={photos.sea} sizes={third} className="lg:col-span-4" />
           <Shot p={photos.sun} sizes={third} className="lg:col-span-4" />
           <Shot p={photos.park} sizes={wide} className="lg:col-span-8" />
         </div>
@@ -55,7 +55,7 @@ export default function PhotographyPage() {
           {c.receive.cuts.map((cut, i) => (
             <li key={cut.name} style={{ flexGrow: cut.ratio }} className={`min-w-0 shrink basis-0 ${i ? "" : "max-sm:!basis-full"}`}>
               <figure className="flex flex-col gap-3">
-                <Picture src={photos.glass.src} alt={i ? "" : photos.glass.alt} position={cut.position} ratio={String(cut.ratio)} sizes={i ? "(min-width: 640px) 25vw, 42vw" : "(min-width: 640px) 43vw, 100vw"} />
+                <Picture src={photos.burger.src} alt={i ? "" : photos.burger.alt} position={cut.position} ratio={String(cut.ratio)} sizes={i ? "(min-width: 640px) 25vw, 42vw" : "(min-width: 640px) 43vw, 100vw"} />
                 <figcaption className="t-small text-silver">{cut.name}</figcaption>
               </figure>
             </li>

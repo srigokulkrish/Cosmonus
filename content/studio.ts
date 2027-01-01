@@ -33,6 +33,12 @@ export const photos = {
     title: "Golden hour portrait", specs: "1/10 s · f/2.8 · ISO 50 · 75 mm", time: "17:38",
     note: "Warm, low sun filtered through the canopy. At 75 mm and f/2.8 the park falls away behind the subject.",
   },
+  sea: {
+    src: `${PH}/sea-dusk.jpg`, ratio: 2 / 3, position: "50% 45%",
+    alt: "Waves rolling in at dusk under a peach and blue sky, the colours reflected in the wet shore.",
+    title: "After sunset", specs: "1/5 s · f/2.8 · ISO 160 · 72 mm", time: "19:08",
+    note: "A fifth of a second softens the waves into brushstrokes and lets the last colour settle on the water.",
+  },
   sign: {
     src: `${PH}/sign-night.jpg`, ratio: 3 / 2, position: "50% 45%",
     alt: "A lit restaurant sign with marquee bulbs on a building front at night.",
@@ -116,12 +122,12 @@ export const photographyPage = {
   receive: {
     title: "What you receive",
     lead: "Finished photographs, cut for each place they will be seen. Here is one, four ways.",
-    /** One photograph in the shapes we deliver. `position` keeps the glass whole in each. */
+    /** One photograph in the shapes we deliver. `position` keeps the filling in view in each. */
     cuts: [
-      { name: "Website banner", ratio: 16 / 9, position: "50% 80%" },
-      { name: "Shop listing", ratio: 1, position: "50% 92%" },
-      { name: "Post", ratio: 4 / 5, position: "50% 100%" },
-      { name: "Story", ratio: 9 / 16, position: "75% 50%" },
+      { name: "Website banner", ratio: 16 / 9, position: "50% 46%" },
+      { name: "Shop listing", ratio: 1, position: "50% 62%" },
+      { name: "Post", ratio: 4 / 5, position: "50% 70%" },
+      { name: "Story", ratio: 9 / 16, position: "70% 50%" },
     ],
     items: [
       { title: "Packshots", body: "The product on its own, clean and consistent across a whole range." },
