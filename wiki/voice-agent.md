@@ -37,6 +37,8 @@ The microphone needs HTTPS or `localhost`. Your quota for each model: https://ai
 ## Look (owner, 2027-01-01: less content, less space, more appealing)
 - The orb leads. Before a conversation: one line, one button, a quiet "Type". During it: mute, main action, chat, end. No lead
   paragraph and a one-line note; the full explanation lives on the Privacy page.
+- The home card (2027-01-01): the orb's light fills the whole card; two questions to tap (`card.questions`), and `AskBar`, one field whose
+  round button talks, or sends once something is typed. The dock keeps the two buttons.
 - The card takes the height of the two product cards beside it. Typing and transcript open as one "Chat" panel over the card.
 - Page buttons appear only after a sentence has been said, so words never sit on the orb. Spoken answers aim for about 25 words.
 

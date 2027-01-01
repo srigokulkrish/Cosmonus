@@ -170,8 +170,50 @@ export function Controls({ chat, onChat, canEnd = true }: { chat: boolean; onCha
   );
 }
 
-/** The conversation in writing, with a place to type. */
-export function Chat({ onNavigate }: { onNavigate?: () => void }) {
+/** One field for both ways of asking: the round button talks until there is something typed, then sends it. */
+export function AskBar({ onAsk, onChat }: { onAsk: (text: string) => void; onChat?: () => void }) {
+  const { agent, canListen } = useAgent();
+  const [text, setText] = useState("");
+  const typed = !!text.trim();
+  const talk = canListen && !typed;
+  return (
+    <div className="flex h-14 items-center gap-1">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (typed) onAsk(text);
+        }}
+        className="flex h-14 min-w-0 flex-1 items-center gap-2 rounded-full border border-white/30 bg-black/60 pr-1.5 pl-5 transition-colors duration-200 focus-within:border-white hover:border-white/60"
+      >
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onFocus={() => agent.near(true)}
+          onBlur={() => agent.near(false)}
+          maxLength={MAX_INPUT}
+          aria-label={copy.placeholder}
+          placeholder={canListen ? copy.card.placeholder : copy.placeholder}
+          autoComplete="off"
+          enterKeyHint="send"
+          className="h-full min-w-0 flex-1 bg-transparent text-base text-white outline-none placeholder:text-white/65"
+        />
+        <button
+          type={talk ? "button" : "submit"}
+          onClick={talk ? agent.press : undefined}
+          aria-label={talk ? copy.start : "Send"}
+          title={talk ? copy.start : "Send"}
+          className="btn flex size-11 shrink-0 items-center justify-center rounded-full bg-violet text-white hover:bg-violet-deep focus-visible:outline-white"
+        >
+          <Icon key={talk ? "mic" : "send"} name={talk ? "mic" : "send"} />
+        </button>
+      </form>
+      {onChat && <IconButton name="type" label="Chat and transcript" onClick={onChat} />}
+    </div>
+  );
+}
+
+/** The conversation in writing, with a place to type unless there is one beside it. */
+export function Chat({ onNavigate, input = true }: { onNavigate?: () => void; input?: boolean }) {
   const { agent, messages } = useAgent();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -198,9 +240,11 @@ export function Chat({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         ))}
       </div>
-      <div className="shrink-0 p-3">
-        <TextInput autoFocus />
-      </div>
+      {input && (
+        <div className="shrink-0 p-3">
+          <TextInput autoFocus />
+        </div>
+      )}
     </div>
   );
 }

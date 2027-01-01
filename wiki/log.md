@@ -881,3 +881,6 @@
 - The orb sits on black everywhere.
 - Home: Products, Solutions and Studio moved below the product cards as three large names with a picture that follows the pointer (`components/home/Divisions.tsx`).
 - Happenous header: the earlier photograph is back in place of the drawn map, at the owner's request.
+
+## [2027-01-01] design | Ask Cosmonus AI, reworked
+- The orb lights the whole card; the description is replaced by two questions to tap and one field for typing or talking.
