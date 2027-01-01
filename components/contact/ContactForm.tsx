@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { contact as copy } from "@/content/contact";
+import { track } from "@/lib/analytics";
 import { enquiryEmail, enquiryFields, enquiryMax, enquiryProblems, needs, times, type Enquiry, type EnquiryField, type Need } from "@/lib/contact";
 import { site } from "@/lib/site";
 import { toTopic, topics, type Topic } from "./topics";
@@ -70,6 +71,8 @@ export function ContactForm({ topic = "general" }: { topic?: Topic }) {
     if (status === 200) {
       setState("ready");
       setSentTo(v.email);
+      // What was asked for, never who asked or what they wrote.
+      track("generate_lead", { kind: asking, needs: chosen.join(",") || "none" });
       return;
     }
     const own = enquiryEmail(v, chosen, when, arrived.label);

@@ -2,11 +2,11 @@
 
 export const about = {
   meta: {
-    title: "About Cosmonus, an Indian technology company",
-    description: "What Cosmonus is, what it builds and how to work with it: an independent Indian technology company with its own products, business solutions and a Studio.",
+    title: "About Cosmonus, a technology company in Chennai",
+    description: "What Cosmonus is, what it builds and how to work with it: an independent technology company in Chennai with its own products, solutions and a Studio.",
   },
   title: "We build for the world outside the screen.",
-  lead: "Cosmonus is an independent Indian technology company. We make our own products, design and build for others, and run a creative studio.",
+  lead: "Cosmonus is an independent technology company based in Chennai, India. We make our own products, design and build for others, and run a creative studio.",
   belief: "Most software understands text. Very little of it understands a street, a home, or a group of people deciding what to do this evening. Cosmonus exists to close that gap.",
   divisions: {
     title: "Three divisions, one team",
@@ -35,7 +35,8 @@ export const about = {
     ],
   },
   faq: [
-    { q: "What is Cosmonus?", a: "Cosmonus is an independent Indian technology company, registered as Cosmonus Pvt Ltd and founded by Sri Gokul Krishnan. It builds its own products, designs and develops software and AI systems for businesses, and runs a creative studio." },
+    { q: "What is Cosmonus?", a: "Cosmonus is an independent technology company based in Chennai, India, registered as Cosmonus Pvt Ltd and founded by Sri Gokul Krishnan. It builds its own products, designs and develops software and AI systems for businesses, and runs a creative studio." },
+    { q: "Where is Cosmonus based, and who does it work with?", a: "Cosmonus is based in Chennai, Tamil Nadu, India. It works with companies anywhere, in India and abroad." },
     { q: "What does Cosmonus build?", a: "Two products of its own, both live: StayOnMap, for renting a home without a broker, and Happenous, for finding activities and people nearby. For businesses it builds websites, web and mobile applications, custom software and AI systems." },
     { q: "What is StayOnMap?", a: "StayOnMap is a map-based rental platform in India. Owners list homes free, tenants see the rent on every pin and talk to owners directly, and nobody pays a commission. It is live on the web and Android in 47 cities." },
     { q: "What is Happenous?", a: "Happenous is a social app built around activities. People find something happening nearby, such as a run or a board-game night, and go with the people doing it. It is free and live on Android in twenty Indian cities, with iPhone coming soon." },

@@ -40,4 +40,4 @@ These are laboratory figures. Real Core Web Vitals come from Search Console once
 1. Owner actions in owner-actions.md: Search Console first, because every later decision needs its data.
 2. Case study pages for StayOnMap and Happenous as design and engineering work. We have no client work, so these are the proof.
 3. The 90-day calendar (content-calendar.md).
-4. Local pages only if the owner confirms a real base in a city.
+4. Chennai is now on the commercial pages. Do not add a page per city: there is one real place.

@@ -49,6 +49,10 @@ const sections: LegalSection[] = [
           {site.legal} unless noted otherwise.
         </p>
         <p>You are welcome to link to any page and to quote short passages with credit. For anything more, ask us first.</p>
+        <p>
+          Search engines and AI assistants may read this site to answer questions and link to it. You may not use its content to train AI
+          models without our written permission.
+        </p>
       </>
     ),
   },

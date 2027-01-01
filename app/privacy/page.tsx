@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/site/LegalPage";
+import { CookieChoice } from "@/components/site/Analytics";
+import { GA_ID } from "@/lib/analytics";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -56,10 +58,33 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "analytics",
     title: "Cookies and analytics",
     body: (
       <>
-        <p>We do not set cookies for advertising or analytics, and we do not build profiles of visitors.</p>
+        {GA_ID ? (
+          <>
+            <p>
+              If you allow it, we use Google Analytics to learn which pages people read and how they found us. Nothing from Google
+              Analytics loads, and none of its cookies are set, until you choose Allow. The site works the same if you decline.
+            </p>
+            <p>
+              With your permission, Google receives the pages you open, the site or search that sent you, your approximate location, and your
+              device and browser type. It also counts actions such as scrolling, pressing a link, starting a form, and sending the contact form,
+              with the kind of help asked for. We never send it your name, email address, phone number or
+              message. Advertising features are switched off.
+            </p>
+            <p>
+              The cookies are called _ga and _ga_ followed by an identifier, and last up to two years. Google explains{" "}
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how it uses this information</a>.
+              Your browser remembers your answer. To change it, and remove the cookies, press{" "}
+              <CookieChoice className="text-fg underline underline-offset-4" />.
+            </p>
+            <p>We do not use advertising cookies.</p>
+          </>
+        ) : (
+          <p>We do not set cookies for advertising or analytics, and we do not build profiles of visitors.</p>
+        )}
         <p>
           Like any website, this one is served by a hosting provider, which may keep short-lived technical logs (such as IP
           address, browser type and the page requested) to deliver pages, keep the service secure and fix faults. We do not
@@ -109,7 +134,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy"
-      lead="This site is here to describe our work, not to watch you read it. Here is exactly what it does and does not collect."
+      lead="Here is exactly what this site collects, what it does not, and what it asks you about first."
       updated="1 January 2027"
       sections={sections}
     />

@@ -13,36 +13,43 @@ Read from the official pages on 2027-01-01. Check them again before changing `ap
 | Crawler | Purpose | Follows robots.txt | Today |
 | --- | --- | --- | --- |
 | Googlebot | Search, AI Overviews, AI Mode | Yes | Allowed |
-| Google-Extended | Setting for Gemini training and grounding, not a crawler | Yes | Allowed |
+| Google-Extended | Setting for Gemini training and grounding, not a crawler | Yes | **Refused** |
 | Bingbot | Bing and Copilot | Yes | Allowed |
 | OAI-SearchBot | ChatGPT search results | Yes | Allowed |
 | ChatGPT-User | A person asked ChatGPT to open a page | May not | Allowed |
-| GPTBot | OpenAI model training | Yes | Allowed |
+| GPTBot | OpenAI model training | Yes | **Refused** |
 | PerplexityBot | Perplexity results, not training | Yes | Allowed |
 | Perplexity-User | A person asked Perplexity | Generally not | Allowed |
 | Claude-SearchBot, Claude-User | Claude search, and a person asking | Yes | Allowed |
-| ClaudeBot | Anthropic model training | Yes | Allowed |
+| ClaudeBot | Anthropic model training | Yes | **Refused** |
+| `__usage_ai-training` | One shared "no training" signal (an IETF draft). Anthropic honours it since October 2026; Google says early 2027 | | **Refused** |
+| Applebot-Extended, Meta-ExternalAgent, Amazonbot, CCBot, Bytespider | Training, or data sold on for it | By their own pages, except Bytespider, which we could not confirm | **Refused** |
 
 Sources: [OpenAI](https://developers.openai.com/api/docs/bots.md), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md),
 [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler).
 
-**Training is the owner's choice.** It has always been allowed here, and that has not changed. To refuse it and stay in AI search, disallow `GPTBot`, `ClaudeBot` and
-`Google-Extended` only. Never block `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot` or Googlebot, or `/_next/`, which the pages need to render.
+**Training is refused (owner, 2027-01-01).** `app/robots.ts` and the Terms say so. AI search stays open, so assistants can still answer about us and link here.
+- This is a request that well-behaved crawlers follow, not a lock, and it cannot undo what was collected before.
+- Refusing Google-Extended also limits how the Gemini app uses our pages. It does not affect Google Search.
+- Meta-ExternalAgent and Amazonbot do other jobs as well as training; refusing them may cost a little visibility there. Meta-WebIndexer and Amzn-SearchBot stay allowed.
+- **Gap:** the voice assistant sends our copy to Gemini's free tier, which Google may use to improve its products. A paid key closes it.
+
+Never block `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot` or Googlebot, or `/_next/`, which the pages need to render.
 
 ## One company, stated the same way
-- Use this sentence: "Cosmonus is an independent Indian technology company." Legal name Cosmonus Pvt Ltd; founder Sri Gokul Krishnan; www.cosmonus.com.
+- Use this sentence: "Cosmonus is an independent technology company based in Chennai, India." Legal name Cosmonus Pvt Ltd; founder Sri Gokul Krishnan; www.cosmonus.com.
 - In the data: `Organization` (`#organization`) has Cosmonus Studio (`#studio`) as a department and StayOnMap and Happenous under it. Services, apps, posts and films
   all point to those ids.
 - Every outside profile should use the same name, sentence and link (owner-actions.md).
 
 ## Where the answers are
-`/company/about` answers nine questions: what Cosmonus is, builds and offers, each product, the Studio, what is live, and how to work with us. Each commercial page answers
+`/company/about` answers ten questions: what Cosmonus is, builds and offers, each product, the Studio, what is live, and how to work with us. Each commercial page answers
 its own. They are plain HTML inside `<details>`, readable without script. `FAQPage` data stays, though Google stopped showing FAQ results in 2026: it is harmless.
 
 `/llms.txt` is built from the same copy, so it cannot go out of date. It is a convenience for tools that look for one.
 
 ## Structured data rules
-- Only what the page shows. No ratings, reviews, prices for work, areas served or awards: we have none to state.
+- Only what the page shows. No ratings, reviews, prices for work, street address or awards: we have none to state.
 - Google shows an app result only with a rating. We have none, so we do not expect one. Never invent it.
 - `Article` data on research notes has no date because we do not know them.
 

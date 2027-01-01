@@ -48,7 +48,7 @@ const pages = [...menus.flatMap((m) => [`${m.href}: ${m.label}`, ...m.links.map(
 
 function build(): string {
   return [
-    `# ${site.name}\n${site.tagline}\n${site.description}\nLegal name: ${site.legal}. Founder: ${site.founder.name}.`,
+    `# ${site.name}\n${site.tagline}\n${site.description}\nLegal name: ${site.legal}. Based in ${site.place.city}, ${site.place.region}, ${site.place.country}; works with companies anywhere. Founder: ${site.founder.name}.`,
     `# Contact\nThe contact page is /contact. Email: ${site.contactEmail}. The form asks what the visitor needs, a message, a name and an email address, and optionally when, a budget, a link, a company and a phone number, and sends them to the team. Topics: a technology project (design, development or AI), a Studio project (photography, film or content for brands), help with StayOnMap or Happenous, a partnership, joining the team, press, something else.`,
     "# Divisions\nProducts: technology Cosmonus builds and owns. Solutions: digital products and intelligent systems it designs and develops for businesses. Studio: creative production for brands.",
     "# Status\nStayOnMap: live, web and Android, India. Happenous: live on Android, iPhone soon. Trust Score: live in StayOnMap. Happenous' For You list and Recognition: live, worked out by written rules, not AI. Spatial Intelligence: research. Agents: research and experiments; none is a Cosmonus product yet, though building agents for a business is a service. There are no published client projects.",

@@ -33,13 +33,14 @@ export const solutions: Solution[] = [
     ],
     example: { name: "StayOnMap", href: "/product/stayonmap", body: "Rent and property type sit on every map pin, so a city of homes can be read at a glance." },
     meta: {
-      title: "Product design and UI/UX design company",
-      description: "Product design, UI/UX design and digital experience design from the team behind StayOnMap and Happenous. Real content, every state, ready to build.",
+      title: "UI/UX and product design company in Chennai",
+      description: "Product design, UI/UX design and digital experience design from a team in Chennai, for companies anywhere. By the makers of StayOnMap and Happenous.",
     },
     faq: [
       { q: "What does product design include?", a: "Working out what the product should do and for whom, then the user flows and a clickable prototype. UI/UX design takes it further, into finished screens for phone and desktop, with the empty, loading and error states, and a component library." },
       { q: "Do you build what you design?", a: "We can. Design and engineering work as one team here. If you have your own developers, they can work from the finished screens and the component library." },
       { q: "Can you improve a product that already exists?", a: "Yes. Often people can use a product, but not without help. We look at where they get stuck, and redesign those flows before anything else." },
+      { q: "Do we have to be in Chennai to work with you?", a: "No. We design from Chennai for companies anywhere. You see real screens and clickable prototypes as the work goes on, wherever you are." },
       { q: "Do you design for accessibility?", a: "Yes. Contrast, text size and keyboard use are part of the work, and anything that moves has a still version for people who turn motion off." },
     ],
     title: "Design that survives contact with the real world.",
@@ -58,12 +59,13 @@ export const solutions: Solution[] = [
     ],
     example: { name: "Happenous", href: "/product/happenous", body: "An Android app live in twenty Indian cities, with check-in codes that change every five minutes." },
     meta: {
-      title: "Web, mobile app and custom software development",
-      description: "Website development, web applications, mobile apps and custom software for businesses, from the team that built and runs StayOnMap and Happenous.",
+      title: "Software, web and app development in Chennai",
+      description: "Website development, web and mobile apps and custom software from a team in Chennai, for companies anywhere. We built and run StayOnMap and Happenous.",
     },
     faq: [
       { q: "What kinds of software do you develop?", a: "Four kinds: websites, web applications, mobile applications, and custom software built around the way a business works. Many projects join two of them, such as an app and the system behind it." },
       { q: "Have you built a mobile app that people use?", a: "Yes, our own. Happenous is live on Google Play for Android in twenty Indian cities, and StayOnMap runs on the web and Android. We have no client apps to show yet." },
+      { q: "Do you only develop for companies in Chennai?", a: "No. We are based in Chennai and develop for companies anywhere, in India and abroad." },
       { q: "When does custom software make sense?", a: "When nothing on the shelf fits the way you work, and a spreadsheet has become the system. If an existing tool would do the job, that is the cheaper answer and we will say so." },
       { q: "What happens to our search results if you rebuild our website?", a: "Nobody can promise a ranking. What we do is keep old links working with redirects, make every page readable by search engines, and set up titles, sharing previews and speed." },
     ],
@@ -84,13 +86,14 @@ export const solutions: Solution[] = [
     ],
     example: { name: "both our products", href: "/solutions/intelligence#products", body: "StayOnMap turns twelve ratings of a home into one score. Happenous orders what is on near you by rules anyone can follow." },
     meta: {
-      title: "AI development company: agents and integration",
-      description: "AI integration, AI agents, workflow automation and explainable scoring for businesses. Built with limits, a record of each step and a person who checks.",
+      title: "AI development company in Chennai, India",
+      description: "AI agents, AI integration and workflow automation from a team in Chennai, for companies anywhere. Built with limits, records and a person who checks.",
     },
     faq: [
       { q: "Does Cosmonus develop AI agents?", a: "Yes, for businesses. We build narrow agents: one task, a clear finish, a set list of tools, and a person who checks the result. Our own work on agents is still research, and neither of our products runs on one today." },
       { q: "What is the difference between workflow automation and an AI agent?", a: "Automation follows steps that can be written down, and runs them the same way each time. An agent is for a task that takes judgement but follows a pattern someone can describe. Automation is cheaper and more predictable, so we look there first." },
       { q: "Can you add AI to a product we already have?", a: "Yes. We choose one task that needs language, speech or vision, pick a model for it, and add limits and a fallback, so the product keeps working when the model does not." },
+      { q: "Where is your AI team based?", a: "In Chennai, India, with the rest of Cosmonus. We work with companies anywhere." },
       { q: "Do your own products use AI?", a: "StayOnMap and Happenous make their scores and rankings with written rules, not an AI model, because rules did the job. The voice assistant on this site does use a language model." },
     ],
     title: "Intelligence you can check.",
@@ -127,6 +130,7 @@ export const solutionsPage = {
   },
   faq: [
     { q: "Do you have client work you can show?", a: "Not yet. What we can show is our own: StayOnMap and Happenous, both live, and this site. You can use all three today and judge the work directly." },
+    { q: "Where are you, and where do you work?", a: "We are based in Chennai, India, and we work with companies anywhere. Everything can start from a message on the contact page." },
     { q: "What does a project cost?", a: "It depends on the scope, so we quote after the first conversation. You see the quote before any work starts." },
     { q: "Can you work with our existing product or team?", a: "Yes. Tell us what you have and where it hurts. Some projects are a whole product, others are one feature inside one." },
     { q: "Do we need AI?", a: "Often not. If a plain rule does the job reliably, we will say so and build that instead." },

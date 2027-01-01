@@ -71,7 +71,7 @@ export function siteJsonLd() {
         description: site.description,
         slogan: site.tagline,
         email: site.contactEmail,
-        address: { "@type": "PostalAddress", addressCountry: "IN" },
+        address: { "@type": "PostalAddress", addressLocality: site.place.city, addressRegion: site.place.region, addressCountry: "IN" },
         contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: site.contactEmail, url: `${site.url}/contact` },
         knowsAbout: ["Product design", "UI/UX design", "Web application development", "Mobile application development", "Custom software development", "AI integration", "AI agents", "Workflow automation", "Spatial intelligence", "Product photography", "AI video production"],
         department: { "@type": "Organization", "@id": `${site.url}/#studio`, name: "Cosmonus Studio", url: `${site.url}/studio`, parentOrganization: { "@id": org } },
@@ -149,7 +149,7 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
 
 const ORG = { "@id": `${site.url}/#organization` };
 
-/** What a page offers businesses. No price, area or rating: none has been given, so none is claimed. */
+/** What a page offers businesses. No price or rating: none has been given, so none is claimed. */
 export function serviceJsonLd({ name, description, path, items, studio = false }: { name: string; description: string; path: string; items: { name: string; body: string }[]; studio?: boolean }) {
   return {
     "@context": "https://schema.org",
@@ -160,6 +160,8 @@ export function serviceJsonLd({ name, description, path, items, studio = false }
     description,
     url: `${site.url}${path}`,
     provider: studio ? { "@id": `${site.url}/#studio` } : ORG,
+    // We work with companies anywhere (owner, 2027-01-01).
+    areaServed: { "@type": "Place", name: "Worldwide" },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name,

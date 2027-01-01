@@ -5,7 +5,7 @@
 - **Flow:** push to a branch → Vercel builds a preview URL (shown on the GitHub commit / Vercel dashboard); merge to
   `main` → Vercel deploys production.
 - **Not published:** `raw/` (design handoff + third-party reference screenshots), `.claude/`, env files — see `.gitignore`.
-- **Env (Vercel → Settings → Environment Variables):** optional `GOOGLE_SITE_VERIFICATION` (see seo.md); `GEMINI_API_KEY` for the voice
+- **Env (Vercel → Settings → Environment Variables):** optional `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` (see seo.md); `NEXT_PUBLIC_GA_ID` for Google Analytics (read at build: redeploy after setting it); `GEMINI_API_KEY` for the voice
   agent (see voice-agent.md; without it the agent opens but says it is not connected). The contact form needs
   `RESEND_API_KEY` and `CONTACT_TO_EMAIL`, the same names the old site used; optional `CONTACT_FROM_EMAIL` (an address on a domain
   verified in Resend; without it Resend's test sender delivers only to the Resend account's own address). Missing or failing, the

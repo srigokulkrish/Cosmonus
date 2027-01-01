@@ -9,6 +9,8 @@ Where the notes below disagree with those pages, those pages are right.
 - `lib/seo.ts`: `serviceJsonLd`, `appJsonLd`, `videoJsonLd`, `photosJsonLd`, `faqJsonLd`. `faq` lists sit in `content/*.ts`.
 - `app/sitemap.ts`: change `PAGES_UPDATED` when the main pages change in substance. Priority and changefreq are gone: Google ignores them.
 - `app/llms.txt/route.ts` is built from the copy. `Post.metaTitle` is a shorter search title.
+- `site.place` is Chennai. No street address has been given: never invent one.
+- Analytics: Google Analytics after consent, when `NEXT_PUBLIC_GA_ID` is set ([measurement](seo/measurement.md)). AI training is refused in `app/robots.ts`.
 - Links to our products: `stayOnMap("<placement>")` and `happenousOnPlay("<placement>")`, never a bare URL.
 
 Set up 2026-09-19 to match (and extend) the tags on the original cosmonus.com. There is no git history in this

@@ -1,7 +1,13 @@
 # Measuring it
 
-The site sets no analytics cookies and its privacy page says so. Nothing was switched on. Any tool below marked "needs approval" also
-needs the privacy page changed **before** it starts.
+**Google Analytics 4 is approved (owner, 2027-01-01) and built, waiting for its ID.** No account had ever been connected: there was no tag on this site, StayOnMap or Happenous.
+
+- **To start it:** in Vercel set `NEXT_PUBLIC_GA_ID` to the measurement ID (G-…) and redeploy. The question, the "Cookie choices" link and the privacy text all appear with it.
+- **Consent:** nothing from Google loads until someone presses Allow. So Analytics counts only those who agree; Search Console counts everyone who came from Google.
+- **Code:** `lib/analytics.ts`, `components/site/Analytics.tsx`.
+- **Events:** `generate_lead` (`kind`, `needs`), `product_click` (`product`, `placement`), `email_click`. In GA4, mark `generate_lead` as a key event and add those four details as custom dimensions.
+- **Who is writing to us** is answered by the contact form. Analytics shows groups and sources, never a name, and sending it names or addresses breaks Google's rules and our privacy page.
+- In GA4, set data retention to 14 months and keep Google signals off.
 
 | What | Where | State |
 | --- | --- | --- |
@@ -11,7 +17,7 @@ needs the privacy page changed **before** it starts.
 | Happenous store visits and installs, by button | Play Console → Store listing acquisition | Working: `happenousOnPlay()` |
 | StayOnMap visits, by button | StayOnMap's own analytics, `utm_source=cosmonus.com` | Links tagged with `stayOnMap()`. Whether StayOnMap reads them is unchecked |
 | Enquiries, project or Studio | The inbox: each message carries what was asked for | Working |
-| Visits, and referrals from chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com | Vercel Web Analytics or GA4 | **Needs approval.** Prefer a tool without cookies; GA4 would need a consent banner |
+| Visits, and referrals from chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com | GA4 → Traffic acquisition | Built. Needs the ID |
 
 ## Monthly sheet
 Indexed pages out of 37 · impressions and clicks, with and without our name · position for each primary phrase in page-map.md · enquiries by kind, and how many were a real fit ·

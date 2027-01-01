@@ -2,9 +2,18 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 
 /**
- * Everything public may be crawled, by search engines and AI services alike; only the API is closed. Which AI crawlers
- * index, retrieve or train, and how to close one of them, is in wiki/seo/ai-search.md.
+ * Search engines and AI search may read everything public. Training AI models on it is refused (owner, 2027-01-01).
+ * `__usage_ai-training` is the shared signal from the IETF draft; the rest name each company's training crawler. Never add
+ * Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot or Claude-User here: they bring readers. See wiki/seo/ai-search.md.
  */
+const TRAINING = ["__usage_ai-training", "GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "Meta-ExternalAgent", "Amazonbot", "CCBot", "Bytespider"];
+
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/", disallow: "/api/" }, sitemap: `${site.url}/sitemap.xml` };
+  return {
+    rules: [
+      { userAgent: "*", allow: "/", disallow: "/api/" },
+      { userAgent: TRAINING, disallow: "/" },
+    ],
+    sitemap: `${site.url}/sitemap.xml`,
+  };
 }

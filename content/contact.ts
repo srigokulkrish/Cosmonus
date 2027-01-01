@@ -1,6 +1,7 @@
 /** Words on /contact. What each `?topic=` asks for is in components/contact/topics.ts; the choices are in lib/contact.ts. */
 export const contact = {
   lead: "Tell us what you need. The more we know, the better our first reply. A person reads every message.",
+  place: "We are in Chennai, India, and work with companies anywhere.",
   direct: "Or write to",
   needs: "What do you need?",
   needsHint: "Choose as many as you like.",

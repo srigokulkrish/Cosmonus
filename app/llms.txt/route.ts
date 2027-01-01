@@ -16,7 +16,7 @@ export function GET() {
   const body = [
     `# ${site.name}`,
     `> ${site.description}`,
-    `Legal name: ${site.legal}. Website: ${site.url}. Contact: ${site.contactEmail}.`,
+    `Legal name: ${site.legal}. Based in ${site.place.city}, ${site.place.country}. Works with companies anywhere. Website: ${site.url}. Contact: ${site.contactEmail}. This content may be read and cited, but not used to train AI models.`,
     ...menus.map((m) => `## ${m.label}\n${m.overview ? `${link(m.overview, m.href, m.desc)}\n` : ""}${m.links.map((l) => link(l.name, l.href, l.desc)).join("\n")}`),
     `## Questions and answers\n${about.faq.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}`,
     `## Research areas\n${areas.map((a) => link(a.title, areaPath(a), `${a.status}. ${a.lead}`)).join("\n")}`,

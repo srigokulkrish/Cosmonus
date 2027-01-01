@@ -910,3 +910,7 @@
 - Titles and descriptions on the commercial pages use the words people search; questions and answers on About, Solutions and Studio pages; visible breadcrumbs.
 - Structured data for services, both apps, photographs and the launch film. `/llms.txt`, an honest sitemap, a useful 404, and tagged StayOnMap links.
 - Research and plans in `wiki/seo/`. No analytics were added. "Solutions" keeps its name; the brief called it Services.
+
+## [2027-01-01] feature | Chennai, no AI training, and Google Analytics with consent
+- The site says Cosmonus is based in Chennai and works with companies anywhere (owner), in copy, titles and data.
+- `robots.txt` and the Terms refuse AI training; AI search stays open. Google Analytics is built, loads only after Allow, and waits for `NEXT_PUBLIC_GA_ID`.

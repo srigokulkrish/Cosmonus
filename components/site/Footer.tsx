@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { menus, site } from "@/lib/site";
+import { CookieChoice } from "./Analytics";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -11,7 +12,7 @@ export function Footer() {
             <Link href="/" aria-label="Cosmonus home" className="flex h-11 items-center">
               <Logo className="h-5 w-[154px]" />
             </Link>
-            <p className="t-body text-dim">{site.tagline}</p>
+            <p className="t-body text-dim">{site.tagline}<span className="block">{site.place.city}, {site.place.country}</span></p>
             <a href={`mailto:${site.contactEmail}`} className="link flex min-h-11 items-center">
               {site.contactEmail}
             </a>
@@ -36,6 +37,7 @@ export function Footer() {
           <Link href="/contact" className="py-2 hover:text-fg">Contact</Link>
           <Link href="/privacy" className="py-2 hover:text-fg">Privacy</Link>
           <Link href="/terms" className="py-2 hover:text-fg">Terms</Link>
+          <CookieChoice className="py-2 hover:text-fg" />
         </div>
       </div>
     </footer>

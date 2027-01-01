@@ -80,8 +80,8 @@ export const photos = {
 
 export const studioPage = {
   meta: {
-    title: "Creative production studio: photo, film, content",
-    description: "Cosmonus Studio is a creative production studio for brands: product photography, AI video and animated film, and ongoing content. People direct and finish it.",
+    title: "Creative production studio in Chennai",
+    description: "Cosmonus Studio is a creative production studio in Chennai: product photography, AI video, animated film and content, made for brands anywhere.",
   },
   hero: { title: "AI for range. People for taste.", lead: "Cosmonus Studio makes photography, film and content for brands that want to be looked at twice." },
   disciplines: [
@@ -104,6 +104,7 @@ export const studioPage = {
   },
   faq: [
     { q: "What do you need from us to start?", a: "A short brief: what the product is, who it is for, where the work will be used and when you need it. Brand guidelines, work you liked and work you did not are all useful. For photography, we also need the product itself." },
+    { q: "Where is the Studio?", a: "In Chennai, India. We make work for brands anywhere." },
     { q: "Will we know what was made with AI?", a: "Yes. We tell you which parts of a project are generated. People write the brief, choose every shot and finish the cut." },
     { q: "How is a project priced?", a: "Every project is quoted after the brief, from the scope: how many products, frames, films or posts, and in how many formats. You see the quote before any work starts." },
     { q: "What formats do you deliver?", a: "Whatever the channels need: high-resolution stills for web and print, images sized for each marketplace and social platform, and video in 16:9, 9:16 and 1:1." },
@@ -113,8 +114,8 @@ export const studioPage = {
 
 export const photographyPage = {
   meta: {
-    title: "Product and commercial photography",
-    description: "Product photography for online stores, marketplaces and ads: packshots, lifestyle scenes and close-ups, shot in real light and retouched by Cosmonus Studio.",
+    title: "Product photography in Chennai",
+    description: "Product photography in Chennai for online stores, marketplaces and ads: packshots, lifestyle scenes and close-ups, shot in real light by Cosmonus Studio.",
   },
   title: "Real light, real products.",
   lead: "We photograph the product itself, so what a customer sees is what arrives. No flash, full manual, retouched for stores, marketplaces and ads.",
@@ -145,6 +146,7 @@ export const photographyPage = {
   },
   faq: [
     { q: "Do you photograph the actual product?", a: "Yes. We need the product itself, so what a customer sees is what arrives. We shoot in full manual without flash, then retouch." },
+    { q: "Do you only work with brands in Chennai?", a: "No. The Studio is in Chennai, and we work with brands anywhere. Tell us where the product is, and we will agree how to shoot it." },
     { q: "What kinds of product photography do you do?", a: "Packshots that are consistent across a range, lifestyle scenes where the product belongs, and close-ups of texture, material and finish." },
     { q: "Are any of your pictures made with AI?", a: "Only when a brief needs somewhere that does not exist, and we always tell you which pictures are generated. The product itself is photographed." },
     { q: "What sizes will we receive?", a: "High-resolution pictures for web and print, and versions cut for each marketplace and social platform you use, such as a banner, a square listing, a post and a story." },

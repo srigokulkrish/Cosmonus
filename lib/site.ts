@@ -79,7 +79,9 @@ export const site = {
   tagline: "Building Real-World Intelligence.",
   legal: "Cosmonus Pvt Ltd",
   description:
-    "Cosmonus is an independent Indian technology company. We build our own products, StayOnMap and Happenous, design and develop digital products and intelligent systems for businesses, and make photography, film and content in our Studio.",
+    "Cosmonus is an independent technology company based in Chennai, India. We build our own products, StayOnMap and Happenous, design and develop digital products and intelligent systems for businesses, and make photography, film and content in our Studio.",
+  /** Where we work from (owner, 2027-01-01). No street address has been given: never invent one. */
+  place: { city: "Chennai", region: "Tamil Nadu", country: "India" },
   contactEmail: "hello@cosmonus.com",
   /** SEO facts carried over from the original cosmonus.com's tags and structured data. */
   twitter: "@cosmonus",

@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact: start a project or ask us anything",
-  description: "Talk to Cosmonus about a technology project, a Studio project, StayOnMap or Happenous, a partnership or joining the team.",
+  description: "Talk to Cosmonus in Chennai, India, about a technology or Studio project, StayOnMap or Happenous, a partnership or joining the team.",
   path: "/contact",
 });
 
@@ -21,6 +21,7 @@ export default function ContactPage() {
         <h1 className="t-h1 metal lg:!text-[clamp(44px,4.9vw,76px)]">{home.contact.title}</h1>
         <p className="t-lead max-w-[34ch] text-dim">{contact.lead}</p>
         <p className="t-body">
+          <span className="block pb-4 text-dim">{contact.place}</span>
           <span className="block text-dim">{contact.direct}</span>
           <a href={`mailto:${site.contactEmail}`} className="link inline-flex min-h-11 items-center text-[clamp(20px,1.8vw,26px)] tracking-[-0.02em]">{site.contactEmail}</a>
         </p>
