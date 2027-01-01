@@ -929,3 +929,9 @@
 - Products: two full-width chapters, no comparison table. StayOnMap: a real map of Chennai to drag, five steps on real screens, fraud checks drawn, 47 cities plotted. Happenous: people doing things together, no running; Hosts, Crews and Buddies on real screens; twenty cities plotted.
 - About: a section on the founder with their own portrait. Profiles are the ones linked from srigokulkrishnan.com, except LinkedIn, whose address the owner gave; also in the Organization data.
 - The Happenous scene is now people walking on the beach (`meet`), and every drawn map is real Chennai. Unused drawings and copy removed.
+
+## [2027-01-01] fix | StayOnMap's neighbourhood and map screens
+- Both were browser captures cut off mid-page under the phone's corners. Captured again from the live app, starting on a whole card, with the phone's status bar and home bar drawn round them.
+
+## [2027-01-01] design | A real map under the cities
+- Owner: "add maps here, a small dot is enough". StayOnMap's 47 cities and Happenous's twenty now sit on a map of India as small dots.

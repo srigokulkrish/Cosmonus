@@ -53,7 +53,7 @@ Two exceptions: a real app screen inside `Device` keeps the app's own colours, a
 - `components/ui/Device.tsx` holds one real screen (975 × 2110, `public/media/app`). `ScreenTour` walks through several beside their steps, once, and stops for good when touched.
 - Every map is Chennai from OpenStreetMap (`public/media/maps`), and every one carries "© OpenStreetMap contributors". Homes on it are examples and say so.
 - `LiveMap` (StayOnMap hero): drag, choose a pin, choose what to show. Stations, groceries, hospitals and schools are real (`components/stayonmap/places.ts`); the card's distances are worked out from them.
-- `CityMap`: a product's cities at their real coordinates (`content/cities.ts`). It draws no coastline or border on purpose.
+- `CityMap`: small dots at the cities' real coordinates (`content/cities.ts`) on `public/media/maps/india.webp`: coast, rivers, roads and towns from Natural Earth (public domain). It draws no borders on purpose. Pointing at a state or a dot lights it.
 - The products are never compared with each other. Each has its own ground, colour and picture: StayOnMap a map and green, Happenous people and orange.
 
 ## Avoid

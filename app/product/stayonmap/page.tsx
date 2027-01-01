@@ -68,7 +68,7 @@ export default function StayOnMapPage() {
               {c.neighbourhood.points.map((p) => <div key={p.title} className="flex flex-col gap-1.5 border-t border-line py-5"><dt className="text-[19px] tracking-[-0.015em]">{p.title}</dt><dd className="t-body text-dim">{p.body}</dd></div>)}
             </dl>
           </div>
-          <div className="relative flex justify-center lg:col-span-4 lg:-mt-[220px] lg:justify-start"><Device src="/media/app/stayonmap-nearby.jpg" label={c.journey.steps[2].label} className="w-[280px] lg:w-[310px]" /></div>
+          <div className="relative flex justify-center lg:col-span-4 lg:-mt-[220px] lg:justify-start"><Device src="/media/app/stayonmap-around.jpg" label={c.journey.steps[2].label} className="w-[310px] lg:w-[330px]" /></div>
         </div>
       </section>
 

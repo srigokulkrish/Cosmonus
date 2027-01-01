@@ -75,9 +75,9 @@ export const stayonmap = {
   journey: {
     title: "From the map to the front door",
     steps: [
-      { title: "Discover a location", body: "Start with the streets you want to live in. Turn on metro lines, IT zones or traffic, and the homes move with the map.", src: "/media/app/stayonmap-map.jpg", label: "StayOnMap's map of Anna Nagar and Choolaimedu in Chennai, with metro lines and a 2 BHK at ₹10K on its pin." },
+      { title: "Discover a location", body: "Start with the streets you want to live in. Turn on metro lines, IT zones or traffic, and the homes move with the map.", src: "/media/app/stayonmap-search.jpg", label: "StayOnMap's map of Choolaimedu in Chennai, with the metro line and a 2 BHK at ₹10K on its pin." },
       { title: "Explore the homes there", body: "Tap a pin for the rent, the deposit and the distance to the nearest metro and groceries.", src: "/media/app/stayonmap-home.jpg", label: "A home opened from its pin: ₹10K a month, 2 BHK in Choolaimedu, metro 1.1 km, groceries 247 m." },
-      { title: "Understand the neighbourhood", body: "Read what is around the address: transport, shops, clinics, banks, air. Each card says how sure it is and what it does not know.", src: "/media/app/stayonmap-nearby.jpg", label: "StayOnMap's neighbourhood cards: nearest metro station Shenoy Nagar 1.1 km, five bus stops, groceries, pharmacy and banks nearby." },
+      { title: "Understand the neighbourhood", body: "Read what is around the address: transport, shops, clinics, banks, air. Each card says how sure it is and what it does not know.", src: "/media/app/stayonmap-around.jpg", label: "StayOnMap's neighbourhood cards: nearest metro station Shenoy Nagar 1.1 km, five bus stops, groceries, pharmacy and banks nearby." },
       { title: "Talk to the owner", body: "Message the person who owns the home. Nobody sits in between, and nobody takes a commission.", src: "/media/app/stayonmap-owner.jpg", label: "A listing with two buttons: Message, and Request a visit." },
       { title: "Arrange a visit", body: "Pick a day and a time. The owner confirms, and you go and see it.", src: "/media/app/stayonmap-visit.jpg", label: "A visit requested for tomorrow at 10:00 AM; the owner will confirm." },
     ],

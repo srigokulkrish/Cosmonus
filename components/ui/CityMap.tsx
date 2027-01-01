@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import type { City } from "@/content/cities";
 
-// Cities are plotted from their latitude and longitude. No coastline or border is drawn.
-const W = [68.5, 92.5], N = [8, 31.6];
+// The map is public/media/maps/india.webp: coast, rivers, roads and towns from Natural Earth (public domain), covering exactly this
+// box, so a city's latitude and longitude put it in its place. It draws no borders on purpose.
+const W = [67, 94.5], N = [6.5, 33];
 const SQUASH = Math.cos((20 * Math.PI) / 180);
 const WIDE = (W[1] - W[0]) * SQUASH, TALL = N[1] - N[0];
 
@@ -17,14 +19,15 @@ export function CityMap({ groups, tone, named }: { groups: { state?: string; cit
   const lit = (state: string | undefined, name: string) => on === null || on === state || on === name;
   return (
     <div className="grid12 items-center gap-y-10">
-      <div aria-hidden="true" className="relative mx-auto w-full max-w-[640px] lg:col-span-8" style={{ aspectRatio: WIDE / TALL }}>
+      <div aria-hidden="true" className="relative w-full overflow-hidden rounded-[4px] bg-bg-2 max-sm:-mx-[clamp(20px,4vw,60px)] max-sm:w-auto max-sm:rounded-none lg:col-span-8" style={{ aspectRatio: WIDE / TALL }}>
+        <Image src="/media/maps/india.webp" alt="" fill quality={85} sizes="(width >= 64rem) 66vw, 100vw" className="object-cover" />
         {groups.flatMap((g) => g.cities.map(([name, lat, lng]) => {
           const bright = lit(g.state, name), side = named[name];
           const say = on === name || (side && bright) || (on !== null && on === g.state && g.cities.length < 5);
           return (
-            <span key={name} className={`absolute transition-opacity duration-300 ${say ? "z-10" : ""}`} style={{ left: `${((lng - W[0]) * SQUASH * 100) / WIDE}%`, top: `${((N[1] - lat) * 100) / TALL}%`, opacity: bright ? 1 : 0.22 }}>
-              <span className={`absolute size-2.5 -translate-1/2 rounded-full transition-transform duration-300 lg:size-3 ${on !== null && bright ? "scale-150" : ""}`} style={{ background: tone, boxShadow: `0 0 0 5px color-mix(in srgb, ${tone} 22%, transparent)` }} />
-              {say && <span className={`absolute z-10 -translate-y-1/2 text-[13px] [text-shadow:0_0_4px_#070707,0_0_4px_#070707,0_0_8px_#070707] whitespace-nowrap lg:text-[15px] ${side === "left" ? "right-3.5" : "left-3.5"}`}>{name}</span>}
+            <span key={name} onPointerEnter={() => setOn(name)} onPointerLeave={(e) => e.pointerType === "mouse" && setOn(null)} className={`absolute size-4 -translate-1/2 transition-opacity duration-300 ${say ? "z-10" : ""}`} style={{ left: `${((lng - W[0]) * SQUASH * 100) / WIDE}%`, top: `${((N[1] - lat) * 100) / TALL}%`, opacity: bright ? 1 : 0.3 }}>
+              <span className={`absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full ring-2 ring-black/60 transition-transform duration-300 lg:size-2 ${on !== null && bright ? "scale-150" : ""}`} style={{ background: tone }} />
+              {say && <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-[12px] font-medium whitespace-nowrap [text-shadow:0_0_3px_#101314,0_0_3px_#101314,0_0_8px_#101314] lg:text-[14px] ${side === "left" ? "right-4" : "left-4"}`}>{name}</span>}
             </span>
           );
         }))}
