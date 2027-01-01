@@ -74,7 +74,7 @@ export function LiveMap() {
   return (
     <div ref={box} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onScroll={(e) => e.currentTarget.scrollTo(0, 0)} className={`sx-map !absolute inset-0 !h-full touch-pan-y !rounded-none select-none [container-type:size] ${held ? "cursor-grabbing" : "cursor-grab"}`}>
       <div ref={stage} className={`absolute top-1/2 left-1/2 aspect-[2/1] w-[max(118cqw,300cqh)] lg:w-[max(118cqw,236cqh)] ${held ? "" : "transition-transform duration-700 ease-out"}`} style={{ transform: `translate(calc(-50% + ${pan.x}px), calc(-50% + ${pan.y}px))` }}>
-        <Image src="/media/maps/chennai.webp" alt="" fill preload quality={85} sizes="(width >= 64rem) max(118vw, 1700px), 1000px" draggable={false} className="turn object-cover" />
+        <Image src="/media/maps/chennai.webp" alt="" fill preload quality={85} sizes="(width >= 64rem) max(118vw, 1700px), 1000px" draggable={false} className="object-cover" />
         {areas.map(([n, x, y]) => <span key={n} aria-hidden="true" style={{ left: `${x}%`, top: `${y}%` }} className="area">{n}</span>)}
         <span aria-hidden="true" style={{ left: "36.5%", top: "76%" }} className="area wood">Guindy National Park</span>
         <span aria-hidden="true" style={{ left: "90%", top: "58%" }} className="area sea">Bay of Bengal</span>
@@ -83,7 +83,7 @@ export function LiveMap() {
             {l.at.map(([x, y], i) => <span key={i} className="spot" style={{ left: `${x}%`, top: `${y}%` }}>{l.id === "stations" && <Icon name="train-front" />}</span>)}
           </div>
         ))}
-        <svg aria-hidden="true" viewBox="0 0 200 100" className="pointer-events-none absolute inset-0 h-full w-full"><path key={at} pathLength={1} d={`M${home.x * 2} ${home.y}L${sx * 2} ${sy}`} className="route" fill="none" stroke="var(--brand-700)" strokeWidth={2} vectorEffect="non-scaling-stroke" /></svg>
+        <svg aria-hidden="true" viewBox="0 0 200 100" className="pointer-events-none absolute inset-0 h-full w-full"><path key={at} pathLength={1} d={`M${home.x * 2} ${home.y}L${sx * 2} ${sy}`} className="route" fill="none" stroke="#74e2ba" strokeWidth={2} vectorEffect="non-scaling-stroke" /></svg>
         <div role="group" aria-label="Example homes on a map of Chennai. Choose one to see it.">
           {homes.map((h, i) => (
             <button key={h.pin} type="button" aria-pressed={i === at} aria-label={`${h.pin}, ${h.title}`} onClick={() => setAt(i)} style={{ left: `${h.x}%`, top: `${h.y}%`, "--i": i } as CSSProperties} className={`pin t-${h.type} cursor-pointer transition-[scale,box-shadow,background-color] duration-200 before:absolute before:-inset-2 hover:scale-110 ${i === at ? "sel" : ""}`}>

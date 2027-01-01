@@ -37,7 +37,7 @@ export function AgentCard() {
   const idle = status === "idle";
   const fresh = idle && !messages.length && !notice;
   return (
-    <article ref={ref} id="speak" tabIndex={-1} aria-labelledby="speak-title" className="on-dark relative isolate grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[4px] bg-black outline outline-1 -outline-offset-1 outline-line lg:row-span-3 lg:grid-rows-subgrid">
+    <article ref={ref} id="speak" tabIndex={-1} aria-labelledby="speak-title" className="relative isolate grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[4px] bg-black outline outline-1 -outline-offset-1 outline-line lg:row-span-3 lg:grid-rows-subgrid">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(#000_56%,rgb(0_0_0/0.35)_72%)]"><Orb signal={agent.signal} size="full" lift={0.36} /></div>
       <div className="relative h-(--card-art)">
         <OrbButton className="absolute inset-0 m-auto size-[62%]" />

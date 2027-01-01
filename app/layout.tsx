@@ -9,14 +9,12 @@ import { AgentDock } from "@/components/voice-agent/AgentDock";
 import { AgentProvider } from "@/components/voice-agent/AgentProvider";
 import { siteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 // One family for everything: see wiki/design-system.md.
 const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host", display: "swap" });
 
-// The browser bar's colour is set with the look: lib/theme.ts.
-export const viewport: Viewport = { colorScheme: "dark light" };
+export const viewport: Viewport = { themeColor: "#080808", colorScheme: "dark" };
 
 // Site-wide SEO (mirrors the original cosmonus.com). Each page adds its own title, description, canonical and
 // share tags through pageMetadata() in lib/seo.ts.
@@ -46,9 +44,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={host.variable} suppressHydrationWarning>
+    <html lang="en" className={host.variable}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-violet focus:px-5 focus:py-3 focus:text-white">
           Skip to content
         </a>

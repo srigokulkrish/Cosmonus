@@ -20,14 +20,14 @@ export function CityMap({ groups, tone, named }: { groups: { state?: string; cit
   return (
     <div className="grid12 items-center gap-y-10">
       <div aria-hidden="true" className="relative w-full overflow-hidden rounded-[4px] bg-bg-2 max-sm:-mx-[clamp(20px,4vw,60px)] max-sm:w-auto max-sm:rounded-none lg:col-span-8" style={{ aspectRatio: WIDE / TALL }}>
-        <Image src="/media/maps/india.webp" alt="" fill quality={85} sizes="(width >= 64rem) 66vw, 100vw" className="turn object-cover" />
+        <Image src="/media/maps/india.webp" alt="" fill quality={85} sizes="(width >= 64rem) 66vw, 100vw" className="object-cover" />
         {groups.flatMap((g) => g.cities.map(([name, lat, lng]) => {
           const bright = lit(g.state, name), side = named[name];
           const say = on === name || (side && bright) || (on !== null && on === g.state && g.cities.length < 5);
           return (
             <span key={name} onPointerEnter={() => setOn(name)} onPointerLeave={(e) => e.pointerType === "mouse" && setOn(null)} className={`absolute size-4 -translate-1/2 transition-opacity duration-300 ${say ? "z-10" : ""}`} style={{ left: `${((lng - W[0]) * SQUASH * 100) / WIDE}%`, top: `${((N[1] - lat) * 100) / TALL}%`, opacity: bright ? 1 : 0.3 }}>
-              <span className={`absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full ring-2 ring-(color:--ring) transition-transform duration-300 lg:size-2 ${on !== null && bright ? "scale-150" : ""}`} style={{ background: tone }} />
-              {say && <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-[12px] font-medium whitespace-nowrap [text-shadow:0_0_3px_var(--halo),0_0_3px_var(--halo),0_0_8px_var(--halo)] lg:text-[14px] ${side === "left" ? "right-4" : "left-4"}`}>{name}</span>}
+              <span className={`absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full ring-2 ring-black/60 transition-transform duration-300 lg:size-2 ${on !== null && bright ? "scale-150" : ""}`} style={{ background: tone }} />
+              {say && <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-[12px] font-medium whitespace-nowrap [text-shadow:0_0_3px_#101314,0_0_3px_#101314,0_0_8px_#101314] lg:text-[14px] ${side === "left" ? "right-4" : "left-4"}`}>{name}</span>}
             </span>
           );
         }))}

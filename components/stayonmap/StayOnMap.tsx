@@ -85,7 +85,7 @@ const HERO_CLUSTERS: Cluster[] = [
 function MapBase() {
   return (
     <>
-      <Image src="/media/maps/adyar.webp" alt="" fill quality={85} sizes="(width >= 64rem) 50vw, 100vw" className="turn object-cover" />
+      <Image src="/media/maps/adyar.webp" alt="" fill quality={85} sizes="(width >= 64rem) 50vw, 100vw" className="object-cover" />
       <span className="from">© OpenStreetMap contributors</span>
     </>
   );

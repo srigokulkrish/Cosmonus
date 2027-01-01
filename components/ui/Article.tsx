@@ -19,7 +19,7 @@ function withLinks(text: string): ReactNode {
 /** The reading column for research notes and blog posts. */
 export function Article({ sections }: { sections: ArticleSection[] }) {
   return (
-    <div className="flex max-w-[42rem] flex-col gap-6 text-[19px] leading-[1.62] tracking-[-0.008em] text-prose">
+    <div className="flex max-w-[42rem] flex-col gap-6 text-[19px] leading-[1.62] tracking-[-0.008em] text-[#cfcfd4]">
       {sections.map((s, i) => (
         <section key={i} className="flex flex-col gap-6">
           {s.heading && <h2 className="t-h3 mt-8 text-fg lg:!text-[32px]">{s.heading}</h2>}

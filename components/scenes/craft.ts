@@ -130,19 +130,17 @@ layout(location=0) in vec3 a_p; layout(location=1) in vec3 a_n; layout(location=
 uniform mat4 u_cam; uniform mat3 u_turn; uniform vec3 u_at; uniform float u_size;
 out vec3 v_w, v_n; out float v_paint;
 void main(){ v_w=u_at+u_turn*a_p*u_size; v_n=u_turn*a_n; v_paint=a_paint; gl_Position=u_cam*vec4(v_w,1.0); }`;
-// In the light look the canvas is turned over by CSS (.turn in globals.css), so the craft is drawn turned over, to come out right.
 const BODY_F = /* glsl */ `#version 300 es
 precision highp float;
 ${CLEAR}
-in vec3 v_n; in float v_paint; uniform float u_ink; out vec4 o;
+in vec3 v_n; in float v_paint; out vec4 o;
 void main(){
   if(clear()<0.5) discard;
   vec3 v=normalize(u_eye-v_w), n=normalize(v_n); if(dot(n,v)<0.0) n=-n;
   vec3 sun=normalize(vec3(-0.45,0.75,0.5));
   float day=max(0.0,dot(n,sun)), rim=pow(1.0-max(0.0,dot(n,v)),3.0), shine=pow(max(0.0,dot(n,normalize(sun+v))),40.0);
   float c=v_paint*(0.2+0.3*max(0.0,-n.y)+0.85*day)+0.28*shine+0.22*rim;
-  float paper=clamp(v_paint*(0.3+0.5*day)+0.25*shine,0.0,0.93);
-  o=vec4(mix(vec3(min(c,1.0))*vec3(0.97,0.985,1.0),vec3((1.0-paper/1.013)/1.4),u_ink),1.0);
+  o=vec4(min(c,1.0)*vec3(0.97,0.985,1.0),1.0);
 }`;
 const TRAIL_V = /* glsl */ `#version 300 es
 layout(location=0) in vec3 a_p; layout(location=1) in vec2 a_q; uniform mat4 u_cam; out vec3 v_w; out vec2 v_q;
@@ -178,7 +176,7 @@ export function craft(middle: (tall: boolean) => [number, number], z: number, ra
       }
       gl.linkProgram(p);
       const at = (n: string) => gl.getUniformLocation(p, n);
-      return { p, cam: at("u_cam"), eye: at("u_eye"), mid: at("u_mid"), r: at("u_r"), turn: at("u_turn"), at: at("u_at"), size: at("u_size"), ink: at("u_ink") };
+      return { p, cam: at("u_cam"), eye: at("u_eye"), mid: at("u_mid"), r: at("u_r"), turn: at("u_turn"), at: at("u_at"), size: at("u_size") };
     };
     const body = link(BODY_V, BODY_F), trail = link(TRAIL_V, TRAIL_F);
     const model = (data: Float32Array | number, parts: number[]) => {
@@ -198,7 +196,6 @@ export function craft(middle: (tall: boolean) => [number, number], z: number, ra
       draw({ cam, eye, t, tall, still }) {
         const { at: loop, long } = tall ? loops.tall : loops.wide, [mx, my] = middle(tall), mid: Vec3 = [mx, my, z];
         const place = (u: number): Vec3 => { const p = on(loop, u); return [p[0] + mx, p[1] + my, p[2] + z]; };
-        const ink = document.documentElement.dataset.theme === "light" ? 1 : 0;
         // Held still, the capsule is over the open side of the page.
         const lap = still ? 0.27 : t / LAP;
         for (const c of fleet) {
@@ -234,7 +231,6 @@ export function craft(middle: (tall: boolean) => [number, number], z: number, ra
           gl.uniformMatrix3fv(body.turn, false, [...right, ...up, ...ahead]);
           gl.uniform3f(body.at, ...here);
           gl.uniform1f(body.size, size);
-          gl.uniform1f(body.ink, ink);
           gl.disable(gl.BLEND);
           gl.enable(gl.DEPTH_TEST);
           gl.bindVertexArray(c.vao);

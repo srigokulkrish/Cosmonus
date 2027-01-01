@@ -31,7 +31,7 @@ export default function StudioPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Studio", path: "/studio" }])} />
       <JsonLd data={faqJsonLd(c.faq)!} />
       <JsonLd data={serviceJsonLd({ name: "Creative production", description: c.meta.description, path: "/studio", items: c.disciplines, studio: true })} />
-      <header className="on-dark relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden">
+      <header className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden">
         <Film first src="/media/studio/showreel.mp4" poster="/media/studio/showreel.jpg" label="A showreel of Studio work: a rally car in a skate park, a fashion film, a city street, an animated haircut and corn roasting over a fire" className="!absolute inset-0 -z-10 [&>button]:top-4 [&>button]:bottom-auto" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
         <div className="shell grid12 pointer-events-none items-end gap-y-6 pt-40 pb-16">
@@ -53,7 +53,7 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section aria-labelledby="film" className="on-dark relative isolate mt-[clamp(72px,9vw,150px)] flex min-h-[min(92svh,900px)] items-end overflow-hidden">
+      <section aria-labelledby="film" className="relative isolate mt-[clamp(72px,9vw,150px)] flex min-h-[min(92svh,900px)] items-end overflow-hidden">
         <Film src="/media/animation/card-motion-identity.mp4" poster="/media/animation/haircut.jpg" label="An animated short: a nervous man with long hair gets a very quick haircut" className="!absolute inset-0 -z-10 [&>button]:top-4 [&>button]:bottom-auto" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/25 to-transparent" />
         <div className="shell pointer-events-none pt-60 pb-16 *:pointer-events-auto"><Discipline id="film" d={film} bright /></div>

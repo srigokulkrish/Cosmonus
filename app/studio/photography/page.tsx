@@ -32,7 +32,7 @@ export default function PhotographyPage() {
       <JsonLd data={photosJsonLd([...c.roll.items, photos.sea])} />
       <JsonLd data={faqJsonLd(c.faq)!} />
       {/* The night behind the fire is the page's own black, so the photograph needs no frame. */}
-      <header className="on-dark relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-black">
+      <header className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-black">
         <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[62%]">
           <Picture first src={photos.corn.src} alt={photos.corn.alt} position="50% 82%" sizes="(min-width: 1024px) 62vw, 100vw" className="h-full" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-r from-black to-transparent to-45% max-lg:hidden" />
@@ -69,7 +69,7 @@ export default function PhotographyPage() {
         </ul>
         <div className="mt-[clamp(36px,4.5vw,64px)]"><Steps items={c.receive.items} numbered={false} /></div>
       </section>
-      <section className="on-dark relative isolate flex min-h-[92svh] items-end overflow-hidden">
+      <section className="relative isolate flex min-h-[92svh] items-end overflow-hidden">
         <Picture drift src={photos.sea.src} alt={photos.sea.alt} position={photos.sea.position} sizes="(max-aspect-ratio: 3/2) 140vh, 100vw" className="!absolute inset-0 -z-10" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-bg via-black/45 to-transparent" />
         <div className="shell grid12 items-end gap-y-6 pt-40 pb-16">
@@ -82,7 +82,7 @@ export default function PhotographyPage() {
       </section>
       <Faq items={c.faq} />
       {/* The camera turns on the visitor: out of focus as they arrive, then sharp. */}
-      <section className="on-dark relative isolate overflow-hidden bg-black lg:flex lg:min-h-[96svh] lg:items-end">
+      <section className="relative isolate overflow-hidden bg-black lg:flex lg:min-h-[96svh] lg:items-end">
         <div className="relative h-[min(110vw,62svh)] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[64%]">
           <FocusPull src={photos.photographer.src} alt={photos.photographer.alt} sizes="(min-width: 1024px) 64vw, 110vw" className="absolute inset-0" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-t from-black to-transparent to-40% lg:bg-linear-to-r lg:from-0% lg:to-45%" />

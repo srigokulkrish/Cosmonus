@@ -141,7 +141,7 @@ export default function HomePage() {
       </section>
 
       <section>
-        <div className="on-dark relative isolate flex min-h-[92svh] items-end overflow-hidden">
+        <div className="relative isolate flex min-h-[92svh] items-end overflow-hidden">
           <Film src="/media/studio/banner.mp4" poster="/media/studio/poster.avif" label="A rally car sliding around the bowl of a concrete skate park" className="!absolute inset-0 -z-10" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-bg via-black/35 to-transparent" />
           <div className="shell grid12 pointer-events-none items-end gap-y-6 pt-40 pb-16">

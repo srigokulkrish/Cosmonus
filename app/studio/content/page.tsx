@@ -18,7 +18,7 @@ export default function ContentPage() {
       <JsonLd data={videoJsonLd({ name: "Happenous launch film for Android", description: c.launch.body, src: c.launch.film.src, poster: "/media/happenous/launch-poster.jpg", uploaded: "2027-01-01", seconds: 60 })} />
       <JsonLd data={faqJsonLd(c.faq)!} />
       {/* A feed, standing still long enough to read: two films and two stills, each tall. */}
-      <header className="on-dark relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden">
+      <header className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden">
         <div className="absolute inset-0 -z-10 grid grid-cols-3 gap-1.5 lg:grid-cols-4 lg:gap-3">
           <Film first src="/media/video/sport-skiing.mp4" poster="/media/video/sport-skiing.jpg" label="A snowboarder jumping from a snowy ridge" button="top-3 right-3" />
           <Picture first src="/media/video/shot-2.jpg" alt="A woman in a magenta suit against a blue wall." position="47% 50%" sizes="178vh" />

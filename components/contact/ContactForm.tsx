@@ -10,9 +10,9 @@ import { site } from "@/lib/site";
 import { toTopic, topics, type Topic } from "./topics";
 
 /** The label sits inside the box, above what is typed, and the whole box can be pressed. */
-const box = "field flex cursor-text flex-col gap-1 rounded-[10px] border border-edge bg-(--box) px-4 pt-3 pb-2.5 transition-[border-color,background-color,box-shadow] duration-200 hover:border-dim";
-const control = "w-full bg-transparent text-[18px] text-fg outline-none placeholder:text-hint";
-const Star = () => <span aria-hidden="true" className="text-violet-text"> *</span>;
+const box = "field flex cursor-text flex-col gap-1 rounded-[10px] border border-edge bg-bg-2 px-4 pt-3 pb-2.5 transition-[border-color,background-color,box-shadow] duration-200 hover:border-dim";
+const control = "w-full bg-transparent text-[18px] text-fg outline-none placeholder:text-[#85858f]";
+const Star = () => <span aria-hidden="true" className="text-[#a79bff]"> *</span>;
 const chip = "flex min-h-11 cursor-pointer items-center rounded-full border border-edge px-5 text-base transition-colors duration-200 hover:border-fg has-checked:border-violet has-checked:bg-violet has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-fg";
 
 /** What the link that brought someone here already tells us. */

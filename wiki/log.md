@@ -958,3 +958,6 @@
 ## [2027-01-01] design | Two spacecraft on the home page
 - Owner: "left side of the globe is kinda empty, I would like to add rockets or space ship flying over". A crewed capsule and a rounded spaceplane fly one loop: out from behind the Earth, across the open left side, in front of it and round.
 - `components/scenes/craft.ts`: solid, lit shapes, not points, through the engine's new `extra`. A plain rocket was tried first and read as a missile over real countries.
+
+## [2027-01-01] design | The light look removed
+- Owner: "remove the light mode, it doesn't look good at all". The button, the second set of colours and the privacy line are gone; it never went live. The spacecraft stay.

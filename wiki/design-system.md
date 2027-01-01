@@ -17,15 +17,9 @@ belongs to the voice orb**. Cosmonus violet is for buttons and selected things o
   twice asked for less content and less empty space: keep `sec` at its present size or smaller.
 - Media is square-cornered (0–4px). Buttons are pills.
 
-## Dark and light (owner, 2027-01-01: "add a light variation too")
-- Dark is what everybody starts on. The sun/moon button (header; on phones inside the menu; words in the footer) sets `data-theme="light"` on `<html>`, kept in the browser only (`lib/theme.ts`). A script in `<body>` sets it before the first paint, and owns the `theme-color` tag: do not put `themeColor` back in `viewport`.
-- Every colour is a token with two values in `globals.css`. Never write a hex in a component: it will be wrong in one of the two.
-- `on-dark` keeps a block dark in both looks. Use it wherever words sit on a film or photograph, and on the assistant.
-- `turn` inverts a canvas or a dark map in light. Scenes become ink on paper, so a new scene needs no second version; look at it in both.
-- `.sx` and `.hx` go back to the apps' own light colours. Grounds: `bg-stayonmap`, `bg-happenous`. City dots: `--dot-*`.
-
-- Anything solid in a scene (`craft.ts`) must be drawn pre-inverted in light, because `turn` inverts the whole canvas.
-- Spacecraft on the home page must read as peaceful: no finned rocket flying level, no sharp nose with twin tails.
+## One look (owner, 2027-01-01)
+- The site is dark only. A light version was built and the owner turned it down: "doesn't look good at all". Do not offer it again.
+- Spacecraft on the home page (`craft.ts`) must read as peaceful: no finned rocket flying level, no sharp nose with twin tails.
 
 ## Alignment (owner, 2027-01-01: "in many pages there is no alignment")
 From 1024px everything starts on one of three lines: columns 1, 5 and 9 of `grid12`. Header, footer, headings, lists and pictures

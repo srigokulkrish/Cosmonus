@@ -56,7 +56,7 @@ export default function HappenousPage() {
           {c.doing.photos.map((f) => (
             <li key={f.src} className={`zoom group relative ${f.span}`}>
               <Picture src={`/media/happenous/people/${f.src}.jpg`} alt={f.alt} sizes={f.span.includes("col") ? "(width >= 64rem) 66vw, 100vw" : "(width >= 64rem) 33vw, (width >= 40rem) 50vw, 100vw"} position={f.position} className="h-full" />
-              <p className="on-dark pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-5 pt-20 pb-4 text-[18px] sm:text-[21px] tracking-[-0.02em]">{f.title}{f.where && <span className="text-silver">, {f.where}</span>}</p>
+              <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-5 pt-20 pb-4 text-[18px] sm:text-[21px] tracking-[-0.02em]">{f.title}{f.where && <span className="text-silver">, {f.where}</span>}</p>
             </li>
           ))}
         </ul>
@@ -116,7 +116,7 @@ export default function HappenousPage() {
 
       <section id="cities" className="shell sec">
         <Head title="Where it is happening" lead="Happenous is open in twenty cities. iPhone is coming soon." link={{ href: c.hero.primary.href, label: "Get it on Google Play" }} />
-        <div className="mt-[clamp(32px,4vw,56px)]"><CityMap tone="var(--dot-happenous)" groups={[{ cities: happenousCities }]} named={{ "Delhi NCR": "right", Mumbai: "left", Kolkata: "right", Chennai: "right", Bengaluru: "left", Hyderabad: "right", Guwahati: "left", Ahmedabad: "right", Kochi: "left" }} /></div>
+        <div className="mt-[clamp(32px,4vw,56px)]"><CityMap tone="#ff5a1f" groups={[{ cities: happenousCities }]} named={{ "Delhi NCR": "right", Mumbai: "left", Kolkata: "right", Chennai: "right", Bengaluru: "left", Hyderabad: "right", Guwahati: "left", Ahmedabad: "right", Kochi: "left" }} /></div>
       </section>
       <Faq items={c.faq.items} />
       <Closing scene="meet" title={c.close.loud.join(" ")} body={c.close.body} href={c.close.href} action={c.close.action} second={{ href: "/product/stayonmap", label: "See StayOnMap" }} />

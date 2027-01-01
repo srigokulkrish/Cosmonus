@@ -85,7 +85,6 @@ const sections: LegalSection[] = [
         ) : (
           <p>We do not set cookies for advertising or analytics, and we do not build profiles of visitors.</p>
         )}
-        <p>If you switch this site between dark and light, your browser remembers that. It is not sent to us.</p>
         <p>
           Like any website, this one is served by a hosting provider, which may keep short-lived technical logs (such as IP
           address, browser type and the page requested) to deliver pages, keep the service secure and fix faults. We do not
