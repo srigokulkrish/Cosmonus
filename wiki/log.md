@@ -943,3 +943,6 @@
 ## [2027-01-01] design | New scenes: flow instead of figures
 - Owner: "i still dont like the clumsy particle animation", and Contact had none. Seven scenes replaced: StayOnMap (real Chennai streets at night, `public/media/maps/chennai-streets.bin`), Products (two ribbons), Happenous (lights that find each other), Design (one changing form), Intelligence (scattered to sorted), Content (a beat in water), Careers (a flock). Contact opens with threads meeting beside its headline.
 - Engine: `fine`, `focus`, `hue` and `middle`. The walker and rider are gone from `figures.ts`.
+
+## [2027-01-01] design | A simpler home skyline
+- Owner: "homepage particle can you simplify". The city lost its street grid, floors, trees, river and traffic. What is left is a skyline, at the top and the end of the page.

@@ -80,7 +80,7 @@ Motion answers a person, explains something, or carries the eye. CSS plus one sm
   moves, in threads and clouds packed close enough to read as one: `flow.ts`, with `fine: true` (no twinkle, soft focus by depth, phones draw every second point).
   `homes` is `streets.ts`: Chennai's real streets from OpenStreetMap, so its page carries the credit (`credit` on `Closing`). `both` and `homes` and `meet` wear the products' own colours; the company's scenes stay white.
   `engine.ts` draws; `city.ts`, `scenes.ts`, `flow.ts` and `streets.ts` say what; `figures.ts` has only the zoetrope's runner.
-- Home hero: `components/scenes/city.ts`, a WebGL2 point-cloud city. Pauses off screen, has a pause button, drops points
+- Home hero: `components/scenes/city.ts`, one skyline of fine upright light that fades before the ground, so the words stand on black. No streets, floors or traffic (owner: "simplify"). Pauses off screen, has a pause button, drops points
   if frames run long, still under reduced motion, and a photograph where WebGL2 is missing.
 - `.arrive` (large media opens as it enters) and `.read` (a statement brightens as you read) are scroll-driven CSS, no script.
 - `Film` plays only while visible, with a pause button, and never by itself under reduced motion or Save-Data.
