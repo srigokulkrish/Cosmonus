@@ -119,7 +119,7 @@ export const notes: Note[] = [
     area: "Studio",
     status: "Published",
     title: "A new Cosmonus site, made in our own studio",
-    summary: "We rebuilt this site around what Cosmonus does: the products we own, the services we offer, and the Studio.",
+    summary: "We rebuilt this site around what Cosmonus does: the products we own, the solutions we offer, and the Studio.",
     cover: { image: "/media/research/cover-rebuilt-site.jpg", alt: "The Cosmonus home page: a city drawn in points of light behind the words Building Real-World Intelligence." },
     body: [
       {
@@ -130,7 +130,7 @@ export const notes: Note[] = [
       {
         heading: "How it is organised",
         paragraphs: [
-          "Products is where StayOnMap and Happenous live, the things people use. Services is what we design and develop for businesses: design, development and intelligence. Studio is creative production: photography, animated film and content for brands.",
+          "Products is where StayOnMap and Happenous live, the things people use. Solutions is what we design and develop for businesses: design, development and intelligence. Studio is creative production: photography, animated film and content for brands.",
           "Company holds the rest: who we are, the blog, careers, and this research section.",
         ],
       },

@@ -3,7 +3,7 @@ import { areaPath, areas } from "@/content/areas";
 import { about, careers } from "@/content/company";
 import { happenous, productsPage, stayonmap } from "@/content/products";
 import { notes } from "@/content/research";
-import { services, servicesPage } from "@/content/services";
+import { solutions, solutionsPage } from "@/content/solutions";
 import { contentPage, filmPage, photographyPage, studioPage } from "@/content/studio";
 import { menus, site } from "@/lib/site";
 
@@ -50,13 +50,13 @@ function build(): string {
   return [
     `# ${site.name}\n${site.tagline}\n${site.description}\nLegal name: ${site.legal}. Founder: ${site.founder.name}.`,
     `# Contact\nThe contact page is /contact. Email: ${site.contactEmail}. The form opens the visitor's own email app. Topics: a technology project (design, development or AI), a Studio project (photography, film or content for brands), help with StayOnMap or Happenous, a partnership, joining the team, press, something else.`,
-    "# Divisions\nProducts: technology Cosmonus builds and owns. Services: digital products and intelligent systems it designs and develops for businesses. Studio: creative production for brands.",
-    "# Status\nStayOnMap: live, web and Android, India. Happenous: live on Android, iPhone soon. Trust Score: live in StayOnMap. Spatial Intelligence: research. Agents: research and experiments; none is a Cosmonus product yet, though building agents for a business is a service. There are no published client projects.",
+    "# Divisions\nProducts: technology Cosmonus builds and owns. Solutions: digital products and intelligent systems it designs and develops for businesses. Studio: creative production for brands.",
+    "# Status\nStayOnMap: live, web and Android, India. Happenous: live on Android, iPhone soon. Trust Score: live in StayOnMap. Happenous' For You list and Recognition: live, worked out by written rules, not AI. Spatial Intelligence: research. Agents: research and experiments; none is a Cosmonus product yet, though building agents for a business is a service. There are no published client projects.",
     section("StayOnMap", "/product/stayonmap", stayonmap),
     section("Happenous", "/product/happenous", happenous),
     section("Products together", "/product", productsPage),
-    section("Services", "/services", servicesPage),
-    ...services.map((s) => `${section(`${s.name} services`, s.href, [s.title, s.lead, s.line])}\n${s.offerings.map((o) => `${o.name}: ${o.body} You receive: ${o.receive}.`).join("\n")}`),
+    section("Solutions", "/solutions", solutionsPage),
+    ...solutions.map((s) => `${section(`${s.name} solutions`, s.href, [s.title, s.lead, s.line])}\n${s.offerings.map((o) => `${o.name}: ${o.body} It covers: ${o.covers.join(", ")}. Right when: ${o.when} You receive: ${o.receive}.`).join("\n")}`),
     ...areas.map((a) => section(`${a.title} (${a.status})`, areaPath(a), a)),
     section("Studio, for brands", "/studio", studioPage),
     section("Studio photography", "/studio/photography", photographyPage),

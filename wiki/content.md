@@ -1,7 +1,7 @@
 # Content
 
 All copy is typed data in `content/`:
-`home.ts` · `services.ts` · `studio.ts` · `areas.ts` (6 research areas) · `products.ts` · `company.ts` (About, Research, Blog, Careers) · `research.ts` (notes) ·
+`home.ts` · `solutions.ts` · `studio.ts` · `areas.ts` (6 research areas) · `products.ts` · `company.ts` (About, Research, Blog, Careers) · `research.ts` (notes) ·
 `blog.ts` (posts) · `sections.ts` (5 landing pages). Nav/footer text and site constants: `lib/site.ts`. Home copy is inline in
 `app/page.tsx` and `components/home/StudioTabs.tsx`.
 
@@ -15,10 +15,16 @@ All copy is typed data in `content/`:
 - Media stays as `MediaPanel` placeholders with `[ LABEL ]` until real footage exists. No stock imagery.
 
 ## Three divisions (owner, 2027-01-01) — supersedes the two sections below where they disagree
-- **Products** we build and own, **Services** we offer businesses (design, development, intelligence), **Studio** for brands.
+- **Products** we build and own, **Solutions** we offer businesses (never call them services) (design, development, intelligence), **Studio** for brands.
 - We have no client work to show. Say so, and use StayOnMap, Happenous and this site as the proof. No clients, prices or timelines.
-- Services may offer AI agents and automation; our own work in those areas is still labelled research.
-- What each service includes and delivers was written for the build and is waiting for the owner's check.
+- Solutions may offer AI agents and automation; our own work in those areas is still labelled research.
+- What each solution covers, suits and delivers was written for the build and is waiting for the owner's check.
+
+## Intelligence is in both products (owner, 2027-01-01)
+- StayOnMap: StayScore, listing checks, sourced facts about the area.
+- Happenous, from its repository (`discover.ts`, `recognition.ts`, `social.ts`): For You is a fixed, explainable score (interests, past check-ins,
+  a Buddy hosting, distance, how soon, a little for new ones). No AI model, no popularity. Do not publish the weights or say which counts most.
+- Never describe Happenous's internal abuse checks on this site: they are not announced to its users.
 
 ## Studio takes on brand work (owner, 2026-12-31) — supersedes the section below for /studio
 - The studio now offers three services to brands: **product photography**, **AI animated video** and **content

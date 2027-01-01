@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProofArt, ServiceArt } from "@/components/services/Art";
+import { ProofArt, SolutionArt } from "@/components/solutions/Art";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Closing, Faq, Head, PageTitle, Side, Steps } from "@/components/ui/Blocks";
 import { ButtonLink, SmartLink } from "@/components/ui/Button";
-import { services, servicesPage as c } from "@/content/services";
+import { solutions, solutionsPage as c } from "@/content/solutions";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/services" });
+export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/solutions" });
 
-export default function ServicesPage() {
+export default function SolutionsPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Solutions", path: "/solutions" }])} />
       <JsonLd data={faqJsonLd(c.faq)!} />
       <PageTitle title={c.title} lead={c.lead}><ButtonLink href="/contact?topic=project">Start a project</ButtonLink></PageTitle>
-      <section aria-label="Service areas" className="shell flex flex-col gap-y-[clamp(40px,5vw,72px)]">
-        {services.map((s, i) => (
+      <section aria-label="Solution areas" className="shell flex flex-col gap-y-[clamp(40px,5vw,72px)]">
+        {solutions.map((s, i) => (
           <article key={s.id}>
             <div className="grid12 gap-y-6">
               <Link href={s.href} tabIndex={-1} aria-hidden="true" className={`lg:col-span-8 ${i % 2 ? "lg:order-2" : ""}`}>
-                <div className="h-[clamp(400px,38vw,560px)] overflow-hidden rounded-[4px]"><ServiceArt id={s.id} /></div>
+                <div className="h-[clamp(400px,38vw,560px)] overflow-hidden rounded-[4px]"><SolutionArt id={s.id} /></div>
               </Link>
               <div className="flex flex-col items-start justify-between gap-8 lg:col-span-4">
                 <div className="flex flex-col gap-4">

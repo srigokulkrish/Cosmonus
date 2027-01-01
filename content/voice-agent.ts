@@ -20,7 +20,7 @@ export const voiceAgent = {
     [/\s[—–]\s/g, ", "],
   ] as [RegExp, string][],
   /** The card beside the products on the home page. */
-  card: { title: "Ask Cosmonus AI", body: "Talk or type. It knows our products, services and Studio, and answers out loud." },
+  card: { title: "Ask Cosmonus AI", body: "Talk or type. It knows our products, solutions and Studio, and answers out loud." },
   launcher: "Talk to Cosmonus",
   /** Always on screen, so keep it one line. The full explanation is on the Privacy page. */
   privacy: "Uses Google Gemini. AI can be wrong.",

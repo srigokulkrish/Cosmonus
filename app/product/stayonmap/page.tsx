@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/site/JsonLd";
+import { ResearchArt } from "@/components/stayonmap/ResearchArt";
 import { DrawnMap, Example, FactPanel, FilterChips, SceneTile, SearchBar, StayScorePanel, Sx } from "@/components/stayonmap/StayOnMap";
 import { Closing, Faq, Head, Read, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
-import { Picture } from "@/components/ui/Picture";
 import { stayonmap as c } from "@/content/products";
 import { notes } from "@/content/research";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
@@ -60,12 +60,11 @@ export default function StayOnMapPage() {
         </div>
       </section>
 
-      {[{ s: c.neighbourhood, link: undefined, panel: <FactPanel />, photo: "/media/spatial/card-surroundings.jpg", alt: "An apartment block from above with a park, shops and a road around it." }, { s: c.reading, link: c.reading.link, panel: <StayScorePanel />, photo: "/media/trust-score/step-1.jpg", alt: "A person at a building's gate at dusk, checking a phone." }].map(({ s, link, panel, photo, alt }, i) => (
+      {[{ s: c.neighbourhood, link: undefined, panel: <FactPanel />, map: true }, { s: c.reading, link: c.reading.link, panel: <StayScorePanel />, map: false }].map(({ s, link, panel, map }, i) => (
         <section key={s.label} className="shell grid12 items-start gap-y-10 pb-[clamp(60px,7.5vw,120px)]">
-          <div className={`relative flex min-h-[560px] items-center justify-center p-6 lg:sticky lg:top-24 lg:col-span-8 ${i ? "lg:order-2" : ""}`}>
-            <Picture src={photo} alt={alt} sizes="(min-width: 1024px) 50vw, 100vw" className="!absolute inset-0" />
-            <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
-            <Sx className="relative w-full max-w-[380px] [&_.panel]:w-full"><div role="img" aria-label={s.figure}>{panel}</div><p className="mt-3 text-center text-sm !text-white">Example</p></Sx>
+          <div className={`relative flex min-h-[560px] items-center justify-center overflow-hidden rounded-[4px] bg-stayonmap p-6 lg:sticky lg:top-24 lg:col-span-8 ${i ? "lg:order-2" : ""}`}>
+            {map && <Sx className="!absolute inset-0 [&_.sx-map]:!h-full [&_.sx-map]:!rounded-none"><DrawnMap pins={[{ x: 14, y: 24, type: "apartment", label: "₹24K · 3BHK", sel: true }]} clusters={[]} /></Sx>}
+            <Sx className="relative w-full max-w-[380px] [&_.panel]:w-full"><div role="img" aria-label={s.figure}>{panel}</div><p className="mt-3 text-center text-sm !text-dim">Example</p></Sx>
           </div>
           <div className={`flex flex-col items-start gap-6 lg:col-span-4`}>
             <h2 className="t-side">{s.title.join(" ")}</h2>
@@ -104,7 +103,7 @@ export default function StayOnMapPage() {
           {notes.filter((n) => n.kind !== "Company news").map((n) => (
             <li key={n.slug}>
               <Link href={`/company/research/${n.slug}`} className="group flex flex-col gap-4">
-                <Picture src={n.cover.image} alt="" ratio="3 / 2" mono sizes="(min-width: 1024px) 33vw, 100vw" />
+                <ResearchArt slug={n.slug} />
                 <h3 className="t-h3 link">{n.title}</h3>
                 <p className="t-body text-dim">{n.summary}</p>
                 <p className="t-small">{n.kind}, {n.status.toLowerCase()}</p>

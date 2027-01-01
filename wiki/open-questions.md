@@ -1,7 +1,7 @@
 # Open questions for the owner
 
 ## Rebuild (2027-01-01)
-- Is the Services copy right: what each service includes and what clients receive (`content/services.ts`)?
+- Is the Solutions copy right: what each covers, when it suits and what clients receive (`content/solutions.ts`)?
 - Gemini's free natural voice allows about ten replies a day per model; after that visitors hear their device's voice. Accept, or pay?
 - About 80 pictures and films in `public/media` are no longer used. Keep or remove?
 

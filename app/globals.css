@@ -15,6 +15,14 @@
   /* Form edges: 3:1 against the background, which --color-line is not. */
   --color-edge: #6b6b72;
   --color-silver: #c9ccd2;
+  /* Cosmonus violet, the original brand colour (owner, 2027-01-01): buttons and whatever is selected. Nothing else. */
+  --color-violet: #635bff;
+  --color-violet-deep: #4f46e5;
+  /* The products' own button colours, read from stayonmap.com and happenous.com. */
+  --color-stayonmap-brand: #0d8a5f;
+  --color-stayonmap-deep: #0a7350;
+  --color-happenous-brand: #fc4c02;
+  --color-happenous-deep: #d84000;
   /* The ground each product's drawings stand on. */
   --color-stayonmap: #0b1612;
   --color-happenous: #1d110b;
@@ -246,3 +254,10 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* A range input in our colours: browsers turn the empty track white beside a violet accent. `--v` is how full it is. */
+.slider { appearance: none; background: transparent; }
+.slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--color-violet) var(--v), var(--color-edge) var(--v)); }
+.slider::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--color-violet) var(--v), var(--color-edge) var(--v)); }
+.slider::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--color-fg); }
+.slider::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--color-fg); }

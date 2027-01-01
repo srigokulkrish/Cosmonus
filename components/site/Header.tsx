@@ -93,7 +93,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2 lg:col-span-2 lg:justify-self-end">
-          <Link href="/contact" className="inline-flex h-11 items-center rounded-full bg-fg px-5 text-base font-medium tracking-[-0.01em] text-bg transition-colors duration-200 hover:bg-silver">
+          <Link href="/contact" className="inline-flex h-11 items-center rounded-full bg-violet px-5 text-base font-medium tracking-[-0.01em] text-white transition-colors duration-200 hover:bg-violet-deep">
             Contact
           </Link>
           <button type="button" onClick={() => sheet.current?.showModal()} aria-haspopup="dialog" className="h-11 rounded-full border border-edge px-5 text-base lg:hidden">
@@ -158,7 +158,7 @@ export function Header() {
             </div>
           ))}
           <div className="border-t border-line pt-7">
-            <Link href="/contact" onClick={() => sheet.current?.close()} className="flex h-13 items-center justify-center rounded-full bg-fg text-[17px] font-medium text-bg">
+            <Link href="/contact" onClick={() => sheet.current?.close()} className="flex h-13 items-center justify-center rounded-full bg-violet text-[17px] font-medium text-white">
               Contact
             </Link>
           </div>

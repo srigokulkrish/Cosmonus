@@ -1,7 +1,7 @@
 // The site's map and constants. The header, mobile menu, footer, sitemap and voice agent all read from here.
 
 export type MenuLink = { name: string; href: string; desc: string };
-export type MenuId = "products" | "services" | "studio" | "company";
+export type MenuId = "products" | "solutions" | "studio" | "company";
 export type Menu = {
   id: MenuId;
   label: string;
@@ -28,15 +28,15 @@ export const menus: Menu[] = [
     ],
   },
   {
-    id: "services",
-    label: "Services",
-    href: "/services",
+    id: "solutions",
+    label: "Solutions",
+    href: "/solutions",
     desc: "Digital products and intelligent systems we design and develop.",
-    overview: "All services",
+    overview: "All solutions",
     links: [
-      { name: "Design", href: "/services/design", desc: "Product, interface and digital experience design" },
-      { name: "Development", href: "/services/development", desc: "Websites, web and mobile apps, custom software" },
-      { name: "Intelligence", href: "/services/intelligence", desc: "AI integration, automation and agents" },
+      { name: "Design", href: "/solutions/design", desc: "Product, interface and digital experience design" },
+      { name: "Development", href: "/solutions/development", desc: "Websites, web and mobile apps, custom software" },
+      { name: "Intelligence", href: "/solutions/intelligence", desc: "AI integration, automation and agents" },
     ],
   },
   {
@@ -68,7 +68,7 @@ export const menus: Menu[] = [
 /** Which menu a path belongs to, so the header can mark it. The research areas sit under Company. */
 export function menuForPath(pathname: string): MenuId | null {
   const seg = pathname.split("/")[1];
-  const map: Record<string, MenuId> = { product: "products", services: "services", studio: "studio", company: "company", intelligence: "company", agents: "company" };
+  const map: Record<string, MenuId> = { product: "products", solutions: "solutions", studio: "studio", company: "company", intelligence: "company", agents: "company" };
   return map[seg] ?? null;
 }
 

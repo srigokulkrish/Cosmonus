@@ -13,7 +13,7 @@ export function PostGrid({ posts }: { posts: CardPost[] }) {
     <section aria-label="Posts" className="shell sec">
       <div role="group" aria-label="Show posts about" className="mb-10 flex flex-wrap gap-2">
         {[null, ...tags].map((t) => (
-          <button key={t ?? "all"} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={`h-11 rounded-full border px-5 text-base transition-colors duration-200 ${tag === t ? "border-fg bg-fg text-bg" : "border-edge hover:border-fg"}`}>{t ?? "All posts"}</button>
+          <button key={t ?? "all"} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={`h-11 rounded-full border px-5 text-base transition-colors duration-200 ${tag === t ? "border-violet bg-violet text-white" : "border-edge hover:border-fg"}`}>{t ?? "All posts"}</button>
         ))}
       </div>
       <p className="sr-only" aria-live="polite">{shown.length} posts</p>

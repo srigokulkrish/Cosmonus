@@ -1,12 +1,12 @@
 # Site map
 
-Navigation: Products, Services, Studio, Company, Contact (`lib/site.ts`). Copy is in `content/`.
+Navigation: Products, Solutions, Studio, Company, Contact (`lib/site.ts`). Copy is in `content/`.
 
 | Route | Built by |
 | --- | --- |
 | `/` | `app/page.tsx`, `components/home/*`, `content/home.ts` |
 | `/product`, `/product/{stayonmap,happenous}` | `app/product/*`, `components/{stayonmap,happenous}/*`, `content/products.ts` |
-| `/services`, `/services/{design,development,intelligence}` | `app/services/*`, `components/services/*`, `content/services.ts` |
+| `/solutions`, `/solutions/{design,development,intelligence}` | `app/solutions/*`, `components/solutions/*`, `content/solutions.ts`. Called Services until 2027-01-01; `/services` redirects |
 | `/studio`, `/studio/{photography,animation,content}` | `app/studio/*`, `components/studio/*`, `content/studio.ts` |
 | `/company/{about,careers}` | `app/company/*`, `content/company.ts` |
 | `/company/research`, `/company/research/[slug]` | `content/research.ts` |

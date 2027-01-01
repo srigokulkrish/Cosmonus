@@ -1,6 +1,6 @@
 // The six research areas: what our products rest on, and what we are still working out. Each says how far it has got.
 // The pages are /intelligence/[slug] and /agents/[slug], rendered by components/research/AreaPage.tsx. What we offer
-// businesses lives in content/services.ts; these pages are the thinking behind it.
+// businesses lives in content/solutions.ts; these pages are the thinking behind it.
 
 import { getNote } from "@/content/research";
 
@@ -102,6 +102,7 @@ export const areas: Area[] = [
       ],
     },
     related: [
+      { name: "Happenous", href: "/product/happenous", desc: "No score for people. Reviews open only between those who checked in to the same activity." },
       { name: "StayOnMap", href: "/product/stayonmap", desc: "Twelve review ratings weighted into one StayScore per home, and a separate risk score that suspends a listing once serious reports cross the line." },
       { name: "Spatial Intelligence", href: "/intelligence/spatial", desc: "Where a home really is, compared with where it says it is." },
       noteLink("a-score-with-its-reasons", "The principle TrustScore is designed around, and what it costs."),

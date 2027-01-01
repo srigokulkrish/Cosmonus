@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SmartLink } from "./Button";
+import { ButtonLink, SmartLink } from "./Button";
 
 /** A section's opening: a title across two thirds, and a line or a link in the last one. */
 export function Head({ title, lead, link }: { title: ReactNode; lead?: string; link?: { href: string; label: string } }) {
@@ -137,9 +137,7 @@ export function Closing({ title, body, href, action, second }: { title: string; 
         <div className="flex flex-col items-start gap-6 lg:col-span-4">
           {body && <p className="t-lead text-dim">{body}</p>}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <SmartLink href={href} className="inline-flex min-h-12 items-center rounded-full bg-fg px-6 text-base font-medium text-bg transition-colors duration-200 hover:bg-silver">
-              {action}
-            </SmartLink>
+            <ButtonLink href={href}>{action}</ButtonLink>
             {second && <TextLink {...second} />}
           </div>
         </div>

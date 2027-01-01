@@ -83,7 +83,7 @@ export function ContactForm({ initialTopic = "general" }: { initialTopic?: Topic
         <legend className="t-h3 mb-5 p-0">What is it about?</legend>
         <div className="flex flex-wrap gap-2">
           {topics.map((t) => (
-            <label key={t.value} className="flex min-h-11 cursor-pointer items-center rounded-full border border-edge px-5 text-base transition-colors duration-200 hover:border-fg has-checked:border-fg has-checked:bg-fg has-checked:text-bg has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-fg">
+            <label key={t.value} className="flex min-h-11 cursor-pointer items-center rounded-full border border-edge px-5 text-base transition-colors duration-200 hover:border-fg has-checked:border-violet has-checked:bg-violet has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-fg">
               <input type="radio" name="topic" value={t.value} checked={topic === t.value} onChange={() => setTopic(t.value)} className="sr-only" />
               {t.label}
             </label>

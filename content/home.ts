@@ -6,7 +6,7 @@ export const home = {
   },
   divisions: [
     { name: "Products", href: "/product", body: "Technology we build and own. StayOnMap for finding a home, Happenous for finding something to do." },
-    { name: "Services", href: "/services", body: "Digital products and intelligent systems we design and develop for businesses." },
+    { name: "Solutions", href: "/solutions", body: "Digital products and intelligent systems we design and develop for businesses." },
     { name: "Studio", href: "/studio", body: "Photography, animated film and content, made for brands." },
   ],
   products: {
@@ -15,7 +15,7 @@ export const home = {
     stayonmap: { title: "StayOnMap", body: "Find a home without a broker. Every home is on the map with its rent on the pin, and you talk to the owner directly.", facts: "Web and Android, 47 cities, no commission" },
     happenous: { title: "Happenous", body: "Find a run, a board game or a Sunday ride nearby, and go with the people doing it. It starts with an activity, not a profile.", facts: "Android, twenty cities, iPhone coming soon" },
   },
-  services: { title: "What we design and build for businesses", lead: "The same team that makes our products, working on yours." },
+  solutions: { title: "Solutions we design and build for businesses", lead: "The same team that makes our products, working on yours." },
   studio: {
     title: "AI for range. People for taste.",
     lead: "Cosmonus Studio makes photography, film and content for brands. Machines help us explore more. People choose what is worth keeping.",

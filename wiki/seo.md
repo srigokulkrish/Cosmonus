@@ -76,7 +76,7 @@ it only when set. After launch: submit https://www.cosmonus.com/sitemap.xml in S
 /approach and /about → /company/about, /careers → /company/careers, /research(/*) → /company/research,
 /support → /contact, /technology → /company/research. /contact, /privacy and /terms kept their paths.
 
-2027 rebuild: /studio/web → /services/design, /studio/image-generation → /studio/photography, /studio/video → /studio/animation,
+2027 rebuild: /services and everything under it → /solutions, /studio/web → /solutions/design, /studio/image-generation → /studio/photography, /studio/video → /studio/animation,
 /intelligence, /agents → /company/research, /company → /company/about.
 
 ## Differences from the old site

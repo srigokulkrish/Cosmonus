@@ -11,7 +11,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // The 2027 rebuild: sections that were merged or renamed.
-      { source: "/studio/web", destination: "/services/design", permanent: true },
+      // Services became Solutions (owner, 2027-01-01).
+      { source: "/services", destination: "/solutions", permanent: true },
+      { source: "/services/:path*", destination: "/solutions/:path*", permanent: true },
+      { source: "/studio/web", destination: "/solutions/design", permanent: true },
       { source: "/studio/image-generation", destination: "/studio/photography", permanent: true },
       { source: "/studio/video", destination: "/studio/animation", permanent: true },
       { source: "/intelligence", destination: "/company/research", permanent: true },

@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { StageArt } from "@/components/services/Art";
+import { StageArt } from "@/components/solutions/Art";
+import { ActivityCard, Hx } from "@/components/happenous/Happenous";
 import { JsonLd } from "@/components/site/JsonLd";
-import { Offerings } from "@/components/services/Offerings";
+import { Offerings } from "@/components/solutions/Offerings";
 import { DrawnMap, ListingCard, Sx } from "@/components/stayonmap/StayOnMap";
 import { Closing, Head, PageTitle, Rows, Side } from "@/components/ui/Blocks";
-import { designPage as c, getService, servicesPage } from "@/content/services";
+import { designPage as c, getSolution, solutionsPage } from "@/content/solutions";
+import { happenous } from "@/content/products";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-const s = getService("design");
+const s = getSolution("design");
 export const metadata: Metadata = pageMetadata({ ...s.meta, path: s.href });
 
 export default function DesignPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }, { name: s.name, path: s.href }])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Solutions", path: "/solutions" }, { name: s.name, path: s.href }])} />
       <PageTitle title={s.title} lead={s.lead} />
       <Offerings items={s.offerings} />
       {/* A real interface taken apart: the design argument is the page's centrepiece. */}
@@ -40,6 +42,15 @@ export default function DesignPage() {
           </ol>
         </div>
       </section>
+      <section className="shell grid12 items-start gap-y-10 pb-[clamp(60px,7.5vw,120px)]">
+        <div className="flex flex-col gap-5 lg:sticky lg:top-28 lg:col-span-4">
+          <h2 className="t-side">{c.activity.title}</h2>
+          <p className="t-body text-dim">{c.activity.lead}</p>
+          <Hx><ActivityCard a={happenous.happening.examples[0]} /></Hx>
+          <p className="t-small text-dim">{happenous.forYou.note}</p>
+        </div>
+        <div className="lg:col-span-8"><Rows items={c.activity.notes} /></div>
+      </section>
       <section className="shell">
         <h2 className="t-h2">{c.frames.title}</h2>
         <ol className="mt-12 thirds list-none gap-y-10 p-0">
@@ -53,7 +64,7 @@ export default function DesignPage() {
         </ol>
       </section>
       <section className="shell sec"><Side title={c.avoid.title}><Rows items={c.avoid.items} /></Side></section>
-      <Closing {...servicesPage.closing} second={{ href: "/services/development", label: "See Development" }} />
+      <Closing {...solutionsPage.closing} second={{ href: "/solutions/development", label: "See Development" }} />
     </>
   );
 }

@@ -22,6 +22,7 @@ export const productsPage = {
       ["Available on", "Web and Android", "Android, iPhone coming soon"],
       ["Where", "47 cities across seven Indian states", "Twenty Indian cities"],
       ["Cost", "Free to list and to browse, no commission", "Free"],
+      ["Intelligence", "StayScore, listing checks and sourced facts about the area", "For You, ordered by rules you can follow, and Recognition from check-ins"],
       ["How trust works", "Scores from people who lived there, and a separate risk level", "Check-in on the day, and reviews only from people who came"],
     ],
   },
@@ -313,6 +314,24 @@ export const happenous = {
     ],
     more: "and about forty more",
     note: "Examples of what people host, not live listings."
+  },
+  // From discover.ts, recognition.ts and social.ts in the Happenous repository: fixed rules, no AI, no popularity.
+  forYou: {
+    title: "For You, and why",
+    lead: "For You puts what is on near you in an order that suits you. It follows fixed rules, not an AI model, so there is always a reason.",
+    example: {
+      c: "sky", icon: "bike", category: "Cycling", when: "Sunday · 5:30 AM", title: "Sunday ride along the coast", where: "Thiruvanmiyur",
+      crew: [{ initial: "A", hue: "teal" }, { initial: "V", hue: "violet" }, { initial: "J", hue: "rose" }], more: 4, state: "7 going",
+    } satisfies ActivityExample as ActivityExample,
+    note: "An example, not a live listing.",
+    reasons: [
+      { title: "Your interests", body: "You pick at least three when you start. They count, even for things you have never tried." },
+      { title: "What you have been to", body: "Check in to a few rides, and rides move up." },
+      { title: "Who is hosting", body: "An activity hosted by one of your Buddies moves up. Company is a good reason to go." },
+      { title: "How near, how soon", body: "Closer and sooner count in its favour." },
+      { title: "What never counts", body: "Popularity. An activity is not pushed up because a crowd has joined it." },
+    ],
+    people: "Find Buddies works the same way: people you have met at an activity come first, then people who like what you like. Only public profiles are suggested.",
   },
   how: {
     label: "How it works",

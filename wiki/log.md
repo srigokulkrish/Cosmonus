@@ -859,3 +859,9 @@
 ## [2027-01-01] design | No generated photographs on home, Happenous or Services
 - Replaced by drawn products, real code from this site and the live orb (`components/services/Art.tsx`, `OrbPicture`); the careers picture on home and the robot arm on Intelligence are now type only.
 - Kept: the Studio's work, and the owner's own film on `/services/development`.
+
+## [2027-01-01] design | Solutions, brand-coloured buttons, and intelligence in both products
+- Services is now Solutions everywhere, at `/solutions`; `/services` redirects. Each offering says what it covers and when it suits.
+- Buttons: Cosmonus violet, StayOnMap green, Happenous orange.
+- New: "For You, and why" on Happenous, "At work in both our products" and "A rule, a model or a person?" on Intelligence, a Happenous example on Design and Development.
+- StayOnMap page has no photographs left.

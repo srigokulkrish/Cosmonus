@@ -11,7 +11,7 @@ export function AreaPage({ area: a }: { area: Area }) {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Research", path: "/company/research" }, { name: a.title, path: areaPath(a) }])} />
       <div className="shell pt-6"><Link href="/company/research#areas" className="link t-small inline-flex min-h-11 items-center text-dim">Research areas</Link></div>
-      <PageTitle title={a.title} lead={a.lead}><p className="t-small flex items-center gap-2.5"><span aria-hidden="true" className={`size-2 rounded-full ${a.status.startsWith("Live") ? "bg-fg" : "border border-dim"}`} />{a.status}</p></PageTitle>
+      <PageTitle title={a.title} lead={a.lead}><p className="t-small flex items-center gap-2.5"><span aria-hidden="true" className={`size-2 rounded-full ${a.status.startsWith("Live") ? "bg-violet" : "border border-dim"}`} />{a.status}</p></PageTitle>
       <Picture first src={a.image} alt="" mono className="h-[clamp(300px,60svh,660px)]" />
       <section className="shell sec"><Side title={a.intro.title}><p className="t-lead max-w-[46rem] text-dim">{a.intro.body}</p></Side></section>
       <section aria-label="What it covers" className="shell">
@@ -25,7 +25,7 @@ export function AreaPage({ area: a }: { area: Area }) {
         <h2 className="t-h2 mb-10">Where it connects</h2>
         <LinkRows items={a.related.map((r) => ({ href: r.href, title: r.name, body: r.desc }))} />
       </section>
-      <Closing title="Have a problem shaped like this?" href="/contact?topic=project" action="Talk to us" second={{ href: "/services/intelligence", label: "See what we offer" }} />
+      <Closing title="Have a problem shaped like this?" href="/contact?topic=project" action="Talk to us" second={{ href: "/solutions/intelligence", label: "See what we offer" }} />
     </>
   );
 }

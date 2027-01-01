@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ActivityCard, CheckInDemo, Phone, HostDemo, Hx, SceneTile } from "@/components/happenous/Happenous";
 import { JsonLd } from "@/components/site/JsonLd";
-import { Closing, Faq, Head, Read, Side, TextLink } from "@/components/ui/Blocks";
+import { Closing, Faq, Head, Read, Rows, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
 import { happenous as c } from "@/content/products";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
@@ -46,6 +46,22 @@ export default function HappenousPage() {
           <Hx className="thirds mt-12 gap-y-5">{c.happening.examples.map((a) => <ActivityCard key={a.title} a={a} />)}</Hx>
           <p className="t-small mt-5 text-dim">{c.happening.note}</p>
           <p className="t-h3 mt-12 max-w-[34em] text-dim">{c.happening.categories.map((k) => k.name).join(", ")} <span className="text-fg">{c.happening.more}.</span></p>
+        </div>
+      </section>
+
+      {/* The intelligence in Happenous (owner, 2027-01-01). */}
+      <section id="for-you" className="scroll-mt-16 border-t border-line">
+        <div className="shell sec grid12 items-start gap-y-10">
+          <div className="flex flex-col gap-5 lg:sticky lg:top-24 lg:col-span-4">
+            <h2 className="t-side">{c.forYou.title}</h2>
+            <p className="t-body text-dim">{c.forYou.lead}</p>
+            <Hx><ActivityCard a={c.forYou.example} /></Hx>
+            <p className="t-small text-dim">{c.forYou.note}</p>
+          </div>
+          <div className="flex flex-col gap-8 lg:col-span-8">
+            <Rows items={c.forYou.reasons} />
+            <p className="t-body max-w-[46rem] text-dim">{c.forYou.people}</p>
+          </div>
         </div>
       </section>
 

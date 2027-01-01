@@ -4,8 +4,8 @@ The 2027-01-01 rebuild, from the owner's brief. It replaces the Runway-style lig
 (before `f7e0b3a`). Implemented as Tailwind v4 `@theme` tokens and utilities in `app/globals.css`.
 
 ## The idea
-The company is monochrome. **Colour belongs to the work** (the products' interfaces, Studio pictures and films) and **gold
-belongs to the voice orb**. Nothing else gets an accent.
+The company is monochrome with violet buttons. **Colour belongs to the work** (the products' interfaces, Studio pictures and films) and **gold
+belongs to the voice orb**. Cosmonus violet is for buttons and selected things only.
 
 ## Tokens
 - `bg #080808` · `bg-2 #111111` · `surface #181818` · `fg #F5F5F5` · `dim #A1A1AA` · `line #292929` · `silver #C9CCD2`.
@@ -25,6 +25,12 @@ all use them, and one gutter (`--gut`).
 - Spans are 4, 8 or 12. Do not use 5, 6 or 7, or `col-start`. Exceptions: the two large product tiles on `/product` are halves, and
   the Studio reel scrolls sideways.
 
+## Buttons (owner, 2027-01-01)
+- `primary`: Cosmonus violet `#635BFF`, white text (4.7:1). Also the chosen filter or topic, slider fill, the live dot and the voice button.
+- Buttons that open a product wear its colour, read from the live sites: StayOnMap `#0D8A5F`, Happenous `#FC4C02`. `ButtonLink` picks
+  this from the address, so nothing to remember. White on them is under 4.5:1, so they are set at 19px bold (large text, 3:1).
+- `secondary`: outline. Links stay white and underlined.
+
 ## No white panels (owner, 2027-01-01)
 Nothing on the site sits on a white or pale ground. The StayOnMap and Happenous drawings are dark versions made for this site;
 the real apps are light. Their colours are tokens at the top of `stayonmap.css` and `happenous.css`, with the neutral scale
@@ -32,8 +38,8 @@ reversed: low numbers are surfaces, high numbers are text. Pin colours and activ
 The one exception is the Happenous launch film on `/studio/content`: it is a published film, shown as it is.
 
 ## Show the product, not a scene (owner, 2027-01-01: the product cards "look AI generated")
-Applies to home, `/product`, `/product/happenous` and all of `/services`. Pictures there are the drawn products, our own code, or the live
-orb (`components/services/Art.tsx`), on the grounds `bg-stayonmap` and `bg-happenous`. No generated scenes of people or streets; where a
+Applies to home, `/product`, `/product/happenous` and all of `/solutions`, and the StayOnMap page. Pictures there are the drawn products, our own code, or the live
+orb (`components/solutions/Art.tsx`), on the grounds `bg-stayonmap` and `bg-happenous`. No generated scenes of people or streets; where a
 picture only set a mood, use type instead. The owner's own footage and the Studio's labelled work stay. The real screens in `raw/footage/product-screens` are light, and carry Google's map and a member's name.
 
 ## Avoid

@@ -11,7 +11,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Film } from "@/components/ui/Film";
 import { AgentCard } from "@/components/voice-agent/AgentCard";
 import { home as c } from "@/content/home";
-import { services } from "@/content/services";
+import { solutions } from "@/content/solutions";
 import { pageMetadata } from "@/lib/seo";
 import { happenousOnPlay, site } from "@/lib/site";
 
@@ -109,9 +109,9 @@ export default function HomePage() {
       </section>
 
       <section className="shell sec">
-        <Head title={c.services.title} lead={c.services.lead} link={{ href: "/services", label: "All services" }} />
+        <Head title={c.solutions.title} lead={c.solutions.lead} link={{ href: "/solutions", label: "All solutions" }} />
         <div className="mt-[clamp(32px,4vw,56px)] border-b border-line">
-          {services.map((s) => (
+          {solutions.map((s) => (
             <article key={s.id} className="grid12 gap-y-6 border-t border-line py-8 lg:py-10">
               <h3 className="lg:col-span-4">
                 <Link href={s.href} className="link t-side">{s.name}</Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 const start = { Safety: 4.5, Cleanliness: 4, Water: 2.5, Owner: 5 };
 type Key = keyof typeof start;
@@ -25,7 +25,7 @@ export function ScoreDemo({ note }: { note: string }) {
         {keys.map((k) => (
           <div key={k} className="flex flex-col gap-2">
             <label htmlFor={`score-${k}`} className="flex justify-between text-[19px]"><span>{k}</span><span className="tabular-nums text-dim">{r[k].toFixed(1)}</span></label>
-            <input id={`score-${k}`} type="range" min={1} max={5} step={0.5} value={r[k]} onChange={(e) => setR({ ...r, [k]: +e.target.value })} className="h-8 w-full cursor-pointer accent-white" />
+            <input id={`score-${k}`} type="range" min={1} max={5} step={0.5} value={r[k]} onChange={(e) => setR({ ...r, [k]: +e.target.value })} style={{ "--v": `${((r[k] - 1) / 4) * 100}%` } as CSSProperties} className="slider h-8 w-full cursor-pointer" />
           </div>
         ))}
         <p className="t-small text-dim">{note}</p>

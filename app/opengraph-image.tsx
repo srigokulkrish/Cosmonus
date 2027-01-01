@@ -28,7 +28,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 84, lineHeight: 1.02, letterSpacing: "-0.03em", maxWidth: 900 }}>Building Real-World Intelligence.</div>
           <div style={{ fontSize: 30, opacity: 0.82, maxWidth: 900 }}>
-            Products. Services. Studio.
+            Products. Solutions. Studio.
           </div>
         </div>
       </div>

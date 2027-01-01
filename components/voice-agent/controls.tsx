@@ -133,7 +133,7 @@ export function Controls({ chat, onChat, canEnd = true }: { chat: boolean; onCha
           <button
             type="button"
             onClick={agent.press}
-            className="flex h-12 items-center gap-2.5 rounded-full bg-fg pr-5 pl-4 text-base font-semibold text-bg transition-colors duration-200 hover:bg-white focus-visible:outline-white"
+            className="flex h-12 items-center gap-2.5 rounded-full bg-violet pr-5 pl-4 text-base font-medium text-white transition-colors duration-200 hover:bg-violet-deep focus-visible:outline-white"
           >
             <Icon name="mic" />
             {messages.length ? copy.resume : copy.start}
@@ -160,7 +160,7 @@ export function Controls({ chat, onChat, canEnd = true }: { chat: boolean; onCha
         onClick={agent.press}
         aria-label={label}
         title={label}
-        className="mx-1 flex size-14 items-center justify-center rounded-full bg-fg text-bg transition-colors duration-200 hover:bg-white focus-visible:outline-white"
+        className="mx-1 flex size-14 items-center justify-center rounded-full bg-violet text-white transition-colors duration-200 hover:bg-violet-deep focus-visible:outline-white"
       >
         <Icon name={status === "listening" ? "check" : canListen && status === "speaking" ? "mic" : "stop"} size={22} />
       </button>

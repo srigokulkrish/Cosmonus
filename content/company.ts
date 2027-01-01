@@ -3,7 +3,7 @@
 export const about = {
   meta: {
     title: "About Cosmonus: building real-world intelligence",
-    description: "Cosmonus is an independent technology company with three divisions: products we own, services we offer and a creative studio, joined by research in the open.",
+    description: "Cosmonus is an independent technology company with three divisions: products we own, solutions we offer and a creative studio, joined by research in the open.",
   },
   title: "We build for the world outside the screen.",
   lead: "Cosmonus is an independent technology company. We make our own products, design and build for others, and run a creative studio.",
@@ -12,7 +12,7 @@ export const about = {
     title: "Three divisions, one team",
     items: [
       { title: "Products", body: "StayOnMap helps people find a home without a broker. Happenous helps them find something to do, and people to do it with. We build them, own them and run them.", href: "/product", action: "See the products" },
-      { title: "Services", body: "Design, development and intelligence for businesses, from the people who make our own products.", href: "/services", action: "See the services" },
+      { title: "Solutions", body: "Design, development and intelligence for businesses, from the people who make our own products.", href: "/solutions", action: "See the solutions" },
       { title: "Studio", body: "Photography, animated film and content for brands. AI for range, people for taste.", href: "/studio", action: "See the Studio" },
     ],
   },

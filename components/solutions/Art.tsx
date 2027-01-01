@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { Hx, Phone } from "@/components/happenous/Happenous";
+import { ActivityCard, Hx, Phone } from "@/components/happenous/Happenous";
 import { ChatPanel, DrawnMap, FactPanel, ListingCard, StayScorePanel, Sx, VisitPicker } from "@/components/stayonmap/StayOnMap";
+import { happenous } from "@/content/products";
 import { OrbPicture } from "@/components/voice-agent/OrbPicture";
 
-/** The Services pictures: our own products and code, never a photographed or generated scene. Each fills its parent. */
+/** The Solutions pictures: our own products and code, never a photographed or generated scene. Each fills its parent. */
 
 /** Two panels side by side once there is room, one before that. */
 function Panels({ label, one, two }: { label: string; one: ReactNode; two: ReactNode }) {
@@ -17,7 +18,7 @@ function Panels({ label, one, two }: { label: string; one: ReactNode; two: React
   );
 }
 
-/* Lines from components/services/ScoreDemo.tsx, the score on /services/intelligence. Keep the two the same. */
+/* Lines from components/solutions/ScoreDemo.tsx, the score on /solutions/intelligence. Keep the two the same. */
 const CODE = `const start = { Safety: 4.5, Cleanliness: 4, Water: 2.5, Owner: 5 };
 type Key = keyof typeof start;
 
@@ -36,12 +37,28 @@ function Code() {
   );
 }
 
-const SERVICE: Record<string, ReactNode> = {
+const SOLUTION: Record<string, ReactNode> = {
   design: <Panels label="Two StayOnMap screens, simplified: choosing a time to visit, and a chat with the owner that ends in a rental agreement." one={<VisitPicker />} two={<ChatPanel />} />,
   development: <Code />,
-  intelligence: <Panels label="Two StayOnMap panels, simplified: a StayScore with its ratings, and facts about the area marked measured, calculated or estimated." one={<StayScorePanel />} two={<FactPanel rows={5} />} />,
+  intelligence: (
+    <div role="img" aria-label="Intelligence in both products, simplified: a StayScore with its ratings on StayOnMap, and a suggested activity on Happenous." className="@container h-full bg-bg-2">
+      <div className="flex h-full items-center justify-center gap-6 p-5">
+        <Sx className="w-full max-w-[320px]"><StayScorePanel /></Sx>
+        <Hx className="hidden w-full max-w-[320px] @min-[640px]:block"><ActivityCard a={happenous.forYou.example} /></Hx>
+      </div>
+    </div>
+  ),
 };
-export const ServiceArt = ({ id }: { id: string }) => SERVICE[id];
+export const SolutionArt = ({ id }: { id: string }) => SOLUTION[id];
+
+/** The two halves of "At work in both our products". */
+export function ProductIntelligenceArt({ id }: { id: "stayonmap" | "happenous" }) {
+  return id === "stayonmap" ? (
+    <div className="h-[460px] overflow-hidden rounded-[4px]"><Panels label="A StayScore, simplified: 4.4 out of 5 with its ratings." one={<StayScorePanel />} two={<FactPanel rows={5} />} /></div>
+  ) : (
+    <div role="img" aria-label="The Happenous list of activities, simplified, in the order For You puts them." className="relative h-[460px] overflow-hidden rounded-[4px] bg-happenous"><Hx className="absolute inset-x-0 top-9 flex justify-center"><Phone /></Hx></div>
+  );
+}
 
 const MAP_PINS = [
   { x: 24, y: 28, type: "apartment", label: "₹18K · 2BHK" },
