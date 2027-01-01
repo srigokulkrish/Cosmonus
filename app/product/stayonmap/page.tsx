@@ -108,7 +108,7 @@ export default function StayOnMapPage() {
       </section>
       <section id="cities" className="shell sec">
         <Head title={c.cities.title} lead={c.cities.lead} link={{ href: c.hero.primary.href, label: "Look in your city" }} />
-        <div className="mt-[clamp(32px,4vw,56px)]"><CityMap tone="#2bc48f" groups={stayonmapCities} named={{ Delhi: "right", Mumbai: "left", Kolkata: "right", Chennai: "right", Mangaluru: "left", Hyderabad: "left", Ahmedabad: "right", Nagpur: "right" }} /></div>
+        <div className="mt-[clamp(32px,4vw,56px)]"><CityMap tone="var(--dot-stayonmap)" groups={stayonmapCities} named={{ Delhi: "right", Mumbai: "left", Kolkata: "right", Chennai: "right", Mangaluru: "left", Hyderabad: "left", Ahmedabad: "right", Nagpur: "right" }} /></div>
       </section>
       {/* The questions this product raised, and how far each has got (moved here from the home page, owner 2027-01-01). */}
       <section id="research" className="shell">

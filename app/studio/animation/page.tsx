@@ -14,7 +14,7 @@ export default function FilmPage() {
     <>
       <JsonLd data={serviceJsonLd({ name: "AI video production", description: c.meta.description, path: "/studio/animation", items: c.kinds.items.map((i) => ({ name: i.title, body: i.body })), studio: true })} />
       <JsonLd data={faqJsonLd(c.faq)!} />
-      <section aria-label={c.reel.title} className="bg-black"><Screening clips={c.reel.clips} /></section>
+      <section aria-label={c.reel.title} className="on-dark bg-black pb-8"><Screening clips={c.reel.clips} /></section>
       <PageTitle title={c.title} lead={c.lead} trail={[{ name: "Studio", path: "/studio" }, { name: "Animation and video", path: "/studio/animation" }]} />
       <section className="sec-t border-t border-line">
         <div className="shell"><Head title={c.shots.title} lead={c.shots.lead} /></div>

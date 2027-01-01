@@ -950,3 +950,7 @@
 ## [2027-01-01] design | Two scenes on the home page
 - Owner: "top give me a different particle, bottom give me a different one". The skyline is gone: the page opens on Earth at night and ends on a ring of threads.
 - Then: "below particle can be related to space". The ring of threads became Saturn.
+
+## [2027-01-01] design | A light look
+- Owner: "add a light variation too for the site". Every page now has a light version behind a button in the header, the phone menu and the footer. Dark stays the default and is unchanged.
+- Scenes and maps are inverted in light; films and photographs with words on them stay dark; the product drawings use the apps' real light colours. The privacy page says the browser remembers the choice.

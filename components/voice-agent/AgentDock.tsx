@@ -63,7 +63,7 @@ export function AgentDock() {
           requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
         }}
         aria-label={copy.launcher}
-        className={`fade-in group fixed right-4 bottom-4 z-30 flex items-center rounded-full border border-white/15 bg-black text-white transition-opacity duration-300 sm:right-6 sm:bottom-6 ${atEnd ? "invisible opacity-0" : ""}`}
+        className={`on-dark fade-in group fixed right-4 bottom-4 z-30 flex items-center rounded-full border border-white/15 bg-black text-white transition-opacity duration-300 sm:right-6 sm:bottom-6 ${atEnd ? "invisible opacity-0" : ""}`}
       >
         <span className="max-w-0 overflow-hidden text-base font-medium whitespace-nowrap transition-[max-width,padding] duration-500 group-hover:max-w-[180px] group-hover:pl-6 group-focus-visible:max-w-[180px] group-focus-visible:pl-6">
           {copy.launcher}
@@ -84,7 +84,7 @@ export function AgentDock() {
       onKeyDown={(e) => {
         if (e.key === "Escape") close();
       }}
-      className="fade-in fixed inset-x-3 bottom-3 z-30 flex max-h-[calc(100svh-84px)] flex-col overflow-hidden rounded-[20px] border border-white/15 bg-black text-white outline-none sm:right-6 sm:bottom-6 sm:left-auto sm:w-[340px]"
+      className="on-dark fade-in fixed inset-x-3 bottom-3 z-30 flex max-h-[calc(100svh-84px)] flex-col overflow-hidden rounded-[20px] border border-white/15 bg-black text-white outline-none sm:right-6 sm:bottom-6 sm:left-auto sm:w-[340px]"
     >
       <IconButton name="close" label="Close the assistant" onClick={close} className="absolute top-1.5 right-1.5 z-10" />
       {chat && (

@@ -108,7 +108,7 @@ export function Scene({ name = "globe", arrive = false }: { name?: SceneName; ar
       {failed ? name === "globe" && (
         <Image src="/media/home/poster.avif" alt="" fill unoptimized className="mono object-cover opacity-60" />
       ) : (
-        <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000" />
+        <canvas ref={ref} aria-hidden="true" className="turn absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000" />
       )}
       {!failed && !still && (
         <button type="button" onClick={toggle} aria-label={paused ? "Play the background animation" : "Pause the background animation"} className={`absolute ${arrive ? "top-21" : "top-3"} right-[clamp(20px,4vw,60px)] z-10 flex size-11 items-center justify-center rounded-full text-dim transition-colors duration-200 hover:text-fg`}>

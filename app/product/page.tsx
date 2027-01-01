@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/product" });
 type Product = { line: string; where: string; points: { title: string; body: string }[] };
 const Points = ({ items }: { items: Product["points"] }) => (
   <dl data-reveal="list" className="thirds gap-y-6">
-    {items.map((i) => <div key={i.title} className="border-t border-white/25 pt-4"><dt className="text-[19px] tracking-[-0.015em]">{i.title}</dt><dd className="t-body mt-1 text-silver">{i.body}</dd></div>)}
+    {items.map((i) => <div key={i.title} className="border-t border-fg/25 pt-4"><dt className="text-[19px] tracking-[-0.015em]">{i.title}</dt><dd className="t-body mt-1 text-silver">{i.body}</dd></div>)}
   </dl>
 );
 const Words = ({ name, href, product, children, className = "" }: { name: string; href: string; product: Product; children: ReactNode; className?: string }) => (
@@ -36,7 +36,7 @@ export default function ProductsPage() {
 
       {/* StayOnMap stands on its map. */}
       <section aria-label="StayOnMap" className="relative isolate overflow-hidden bg-stayonmap">
-        <Image src="/media/maps/chennai.webp" alt="" fill preload quality={85} sizes="(width >= 64rem) 100vw, 250vw" className="-z-10 object-cover object-[70%_50%]" />
+        <Image src="/media/maps/chennai.webp" alt="" fill preload quality={85} sizes="(width >= 64rem) 100vw, 250vw" className="turn -z-10 object-cover object-[70%_50%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-stayonmap via-stayonmap/80 to-stayonmap/20 max-lg:bg-stayonmap/70" />
         <div className="shell grid12 items-center gap-y-12 pt-[clamp(56px,6vw,96px)]">
           <Words name="StayOnMap" href="/product/stayonmap" product={c.stayonmap} className="lg:col-span-8"><ButtonLink href={stayOnMap("product-index")}>Open StayOnMap</ButtonLink></Words>

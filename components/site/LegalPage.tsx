@@ -17,7 +17,7 @@ export function LegalPage({ title, lead, updated, sections }: { title: string; l
       {sections.map((s) => (
         <section key={s.title} id={s.id} className="scroll-mt-24 grid12 gap-y-4 border-t border-line py-10">
           <h2 className="t-h3 lg:col-span-4">{s.title}</h2>
-          <div className="t-body flex max-w-[64ch] flex-col gap-4 text-[#cfcfd4] lg:col-span-8 [&_a]:text-fg [&_a]:underline [&_a]:underline-offset-4">{s.body}</div>
+          <div className="t-body flex max-w-[64ch] flex-col gap-4 text-prose lg:col-span-8 [&_a]:text-fg [&_a]:underline [&_a]:underline-offset-4">{s.body}</div>
         </section>
       ))}
     </article>

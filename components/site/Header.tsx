@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { menuForPath, menus, type MenuId } from "@/lib/site";
 import { HomeLink } from "./HomeLink";
+import { ThemeButton } from "./ThemeButton";
 
 /**
  * Each label is a link to its overview; its panel opens on hover, or from the small button beside it for keyboard and touch.
@@ -113,6 +114,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2 lg:col-span-2 lg:justify-self-end">
+          <ThemeButton className="max-lg:hidden" />
           <Link href="/contact" className="btn inline-flex h-11 items-center rounded-full bg-violet px-5 text-white hover:bg-violet-deep">
             Contact
           </Link>
@@ -142,7 +144,7 @@ export function Header() {
               {menu.links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className="group flex flex-col gap-1.5">
-                    <span className="text-[30px] leading-tight tracking-[-0.03em] text-silver transition-colors duration-200 group-hover:text-white">{l.name}</span>
+                    <span className="text-[30px] leading-tight tracking-[-0.03em] text-silver transition-colors duration-200 group-hover:text-fg">{l.name}</span>
                     <span className="t-small text-dim">{l.desc}</span>
                   </Link>
                 </li>
@@ -154,9 +156,12 @@ export function Header() {
       <dialog ref={sheet} aria-label="Menu" className="sheet m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-bg text-fg backdrop:bg-bg">
         <div className="shell flex h-[72px] items-center justify-between">
           <HomeLink onClick={() => sheet.current?.close()} />
-          <button type="button" onClick={() => sheet.current?.close()} className="h-11 rounded-full border border-edge px-5 text-base">
-            Close
-          </button>
+          <div className="flex items-center gap-2">
+            <ThemeButton />
+            <button type="button" onClick={() => sheet.current?.close()} className="h-11 rounded-full border border-edge px-5 text-base">
+              Close
+            </button>
+          </div>
         </div>
         <nav aria-label="Mobile" className="shell pt-4 pb-12">
           {menus.map((m, i) => (

@@ -94,7 +94,7 @@ export const ProofArt = ({ art }: { art: Proof }) => PROOF[art];
 const STAGE = {
   sketch: (
     <div role="img" aria-label="A listing card as a rough outline: a box for the photo and lines for the words." className="flex h-full items-center justify-center bg-bg-2 p-5">
-      <svg viewBox="0 0 280 262" className="w-[280px] max-w-full" fill="none" stroke="#a1a1aa" strokeWidth="1.5" strokeLinecap="round">
+      <svg viewBox="0 0 280 262" className="w-[280px] max-w-full" fill="none" stroke="var(--color-dim)" strokeWidth="1.5" strokeLinecap="round">
         <path d="M14 3 C90 1 190 4 266 2 C275 3 278 8 277 17 C279 90 276 170 278 246 C277 256 272 260 263 259 C180 261 90 258 15 260 C6 259 2 254 3 245 C1 170 4 90 2 16 C3 8 6 3 14 3Z" />
         <path d="M3 158 C90 156 190 160 277 157" />
         <path d="M5 6 C90 55 190 108 275 155 M274 6 C190 52 90 108 6 155" strokeDasharray="5 7" opacity=".6" />

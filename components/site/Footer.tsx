@@ -2,6 +2,7 @@ import Link from "next/link";
 import { menus, site } from "@/lib/site";
 import { CookieChoice } from "./Analytics";
 import { HomeLink } from "./HomeLink";
+import { ThemeButton } from "./ThemeButton";
 
 export function Footer() {
   return (
@@ -36,6 +37,7 @@ export function Footer() {
           <Link href="/privacy" className="py-2 hover:text-fg">Privacy</Link>
           <Link href="/terms" className="py-2 hover:text-fg">Terms</Link>
           <CookieChoice className="py-2 hover:text-fg" />
+          <ThemeButton words className="py-2 hover:text-fg" />
         </div>
       </div>
     </footer>

@@ -15,14 +15,29 @@
   --shadow-md: 0 10px 30px -10px rgb(0 0 0 / 0.7);
   --shadow-float: 0 24px 60px -20px rgb(0 0 0 / 0.8);
   --sx-sans: var(--font-sx-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --note: #33290a; --note-ink: #f5d565; --guess: #33240a; --guess-ink: #f6bf66;
+  --tag: rgb(8 8 8 / 0.82); --seam: #0b0c0c; --halo: #17191a; --place: #a9b0b3; --wood: #7fae90; --sea: #6d9ab3; --from: #8b9294;
+  --tile: #131516; --tile-jade: #0c1f18; --tile-warm: #171614;
   font-family: var(--sx-sans);
   color: var(--s-800);
+}
+/* In the light look, the app's own colours (its tailwind.config.js). */
+:root[data-theme="light"] .sx:not(.on-dark *) {
+  --card: #ffffff; --land: #eceaea; --road: #ffffff;
+  --brand-50: #edfaf7; --brand-100: #d0f3e8; --brand-200: #9de5cc; --brand-500: #12a374; --brand-600: #0a7d55; --brand-700: #0a6e4b; --brand-800: #085539;
+  --s-50: #f7f7f6; --s-100: #efeeeb; --s-200: #dddbd6; --s-300: #bdb9b0; --s-400: #8f8b82; --s-500: #66625a;
+  --s-600: #524e47; --s-700: #312e28; --s-800: #1c1a16; --s-900: #0d0c0a;
+  --shadow-md: 0 8px 24px -12px rgb(28 26 22 / 0.3);
+  --shadow-float: 0 18px 44px -20px rgb(28 26 22 / 0.35), 0 2px 6px rgb(28 26 22 / 0.06);
+  --note: #fdf0c4; --note-ink: #6f5200; --guess: #fdebd0; --guess-ink: #7a4a00;
+  --tag: rgb(255 255 255 / 0.9); --seam: #ffffff; --halo: #f3f1f1; --place: #4b5255; --wood: #2f6a45; --sea: #2b6685; --from: #565d60;
+  --tile: #e9e8e6; --tile-jade: #dcebe4; --tile-warm: #ecebe7;
 }
 .sx h1, .sx h2, .sx h3, .sx .card .name { font-family: var(--sx-sans); font-weight: 700; letter-spacing: -0.025em; }
 .sx .icon { width: 1em; height: 1em; flex-shrink: 0; }
 .sx ul, .sx ol { margin: 0; padding: 0; list-style: none; }
 .sx p { margin: 0; }
-.sx .example { position: absolute; z-index: 5; left: 12px; bottom: 12px; padding: 3px 8px; border-radius: 6px; background: rgb(8 8 8 / 0.82); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--s-500); }
+.sx .example { position: absolute; z-index: 5; left: 12px; bottom: 12px; padding: 3px 8px; border-radius: 6px; background: var(--tag); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--s-500); }
 
 /* ---------------------------------------------------------------- the drawn map */
 .sx-map { position: relative; overflow: hidden; background: var(--land); }
@@ -35,7 +50,7 @@
 .sx .pin .icon { width: 12px; height: 12px; stroke-width: 2.5; }
 .sx .pin.sel { background: color-mix(in srgb, var(--c) 78%, #000); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent), 0 4px 14px color-mix(in srgb, var(--c) 50%, transparent); scale: 1.06; }
 .sx .cluster {
-  position: absolute; z-index: 2; translate: -50% -50%; padding: 5px 12px; border-radius: 999px; border: 2px solid #0b0c0c;
+  position: absolute; z-index: 2; translate: -50% -50%; padding: 5px 12px; border-radius: 999px; border: 2px solid var(--seam);
   background: var(--brand-600); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 12px rgb(13 138 95 / 0.35);
 }
 .sx .you { position: absolute; z-index: 2; width: 16px; height: 16px; translate: -50% -50%; border: 3px solid #fff; border-radius: 50%; background: #0b0c0c; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.14); }
@@ -55,7 +70,7 @@
 .sx .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--dot); }
 .sx .b-verified { background: var(--brand-50); color: var(--brand-700); --dot: var(--brand-600); }
 .sx .b-community { background: var(--brand-100); color: var(--brand-800); --dot: var(--brand-500); }
-.sx .b-review { background: #33290a; color: #f5d565; --dot: #eab308; }
+.sx .b-review { background: var(--note); color: var(--note-ink); --dot: #eab308; }
 .sx .b-low { background: var(--s-100); color: var(--s-600); --dot: var(--s-400); }
 .sx .card { width: min(280px, 100%); overflow: hidden; border: 1px solid var(--s-100); border-radius: 16px; background: var(--card); box-shadow: var(--shadow-md); }
 .sx .card .ph { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--s-100), var(--s-200)); color: var(--s-300); }
@@ -102,7 +117,7 @@
 .sx .prov { flex-shrink: 0; padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 600; }
 .sx .prov.m { background: var(--brand-50); color: var(--brand-700); }
 .sx .prov.d { background: var(--s-100); color: var(--s-600); }
-.sx .prov.e { background: #33240a; color: #f6bf66; }
+.sx .prov.e { background: var(--guess); color: var(--guess-ink); }
 
 /* ---------------------------------------------------------------- visit picker */
 .sx .days { display: flex; gap: 6px; }
@@ -133,16 +148,16 @@
 .sx .who small { display: block; font-size: 11px; color: var(--s-500); }
 
 /* ---------------------------------------------------------------- stage tiles */
-.sx-vis { position: relative; display: flex; align-items: center; justify-content: center; height: 330px; padding: 20px; overflow: hidden; border-radius: 4px; background: var(--c, #131516); }
-.sx-vis.jade { --c: #0c1f18; }
-.sx-vis.warm { --c: #171614; }
+.sx-vis { position: relative; display: flex; align-items: center; justify-content: center; height: 330px; padding: 20px; overflow: hidden; border-radius: 4px; background: var(--c, var(--tile)); }
+.sx-vis.jade { --c: var(--tile-jade); }
+.sx-vis.warm { --c: var(--tile-warm); }
 .sx-vis.map { padding: 0; }
 .sx-vis.map .sx-map { position: absolute; inset: 0; border-radius: 0; }
 
 /* ---------------------------------------------------------------- the real map (public/media/maps, drawn from OpenStreetMap) */
-.sx .area { position: absolute; translate: -50% -50%; font-size: 13px; font-weight: 500; white-space: nowrap; color: #a9b0b3; text-shadow: 0 0 4px #17191a, 0 0 4px #17191a, 0 0 8px #17191a; pointer-events: none; }
-.sx .area.wood { color: #7fae90; } .sx .area.sea { color: #6d9ab3; }
-.sx .spot { position: absolute; display: flex; align-items: center; justify-content: center; width: 9px; height: 9px; translate: -50% -50%; border: 2px solid #17191a; border-radius: 50%; background: #74e2ba; color: #0b1612; pointer-events: none; }
-.sx .spot:has(.icon) { width: 20px; height: 20px; background: #dfe5e7; }
+.sx .area { position: absolute; translate: -50% -50%; font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--place); text-shadow: 0 0 4px var(--halo), 0 0 4px var(--halo), 0 0 8px var(--halo); pointer-events: none; }
+.sx .area.wood { color: var(--wood); } .sx .area.sea { color: var(--sea); }
+.sx .spot { position: absolute; display: flex; align-items: center; justify-content: center; width: 9px; height: 9px; translate: -50% -50%; border: 2px solid var(--halo); border-radius: 50%; background: var(--brand-700); color: var(--halo); pointer-events: none; }
+.sx .spot:has(.icon) { width: 20px; height: 20px; background: var(--s-800); }
 .sx .spot .icon { width: 11px; height: 11px; stroke-width: 2.5; }
-.sx-map .from { position: absolute; right: 8px; bottom: 5px; z-index: 1; font-size: 10.5px; color: #8b9294; }
+.sx-map .from { position: absolute; right: 8px; bottom: 5px; z-index: 1; font-size: 10.5px; color: var(--from); }
