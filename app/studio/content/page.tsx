@@ -3,8 +3,7 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { JsonLd } from "@/components/site/JsonLd";
 import { LaunchFilm } from "@/components/studio/LaunchFilm";
 import { MonthReel } from "@/components/studio/MonthReel";
-import { Faq, Head, TextLink } from "@/components/ui/Blocks";
-import { ButtonLink } from "@/components/ui/Button";
+import { Closing, Faq, Head } from "@/components/ui/Blocks";
 import { Film } from "@/components/ui/Film";
 import { Picture } from "@/components/ui/Picture";
 import { contentPage as c, photos } from "@/content/studio";
@@ -50,20 +49,7 @@ export default function ContentPage() {
         </ul>
       </section>
       <Faq items={c.faq} />
-      <section className="relative isolate flex min-h-[92svh] items-end overflow-hidden">
-        <Picture drift src="/media/video/shot-6.jpg" alt="The silhouette of a dancer in front of an orange disc on green." sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" className="!absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%] bg-linear-to-t from-bg from-5% via-black/65 via-45% to-transparent" />
-        <div className="shell grid12 items-end gap-y-6 pt-40 pb-16">
-          <h2 data-reveal="" className="t-display lg:col-span-8">{c.closing.title}</h2>
-          <div className="flex flex-col items-start gap-6 lg:col-span-4 lg:pb-2">
-            <p className="t-lead">{c.closing.body}</p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <ButtonLink href={c.closing.href}>{c.closing.action}</ButtonLink>
-              <TextLink href="/studio/photography" label="See photography" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <Closing scene="ride" {...c.closing} second={{ href: "/studio/photography", label: "See photography" }} />
     </>
   );
 }

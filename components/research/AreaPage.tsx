@@ -1,9 +1,12 @@
 import Link from "next/link";
+import type { SceneName } from "@/components/scenes/Scene";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Closing, LinkRows, PageTitle, Rows, Side, Steps } from "@/components/ui/Blocks";
 import { Picture } from "@/components/ui/Picture";
 import { areaPath, type Area } from "@/content/areas";
 import { breadcrumbJsonLd } from "@/lib/seo";
+
+const SCENE: Record<string, SceneName> = { spatial: "terrain", "trust-score": "homes", workflow: "code", automation: "tower", experiments: "galaxy", systems: "network" };
 
 /** One research area: how we think about it, how it works and how far it has got. */
 export function AreaPage({ area: a }: { area: Area }) {
@@ -25,7 +28,7 @@ export function AreaPage({ area: a }: { area: Area }) {
         <h2 className="t-h2 mb-10">Where it connects</h2>
         <LinkRows items={a.related.map((r) => ({ href: r.href, title: r.name, body: r.desc }))} />
       </section>
-      <Closing title="Have a problem shaped like this?" href="/contact?topic=project" action="Talk to us" second={{ href: "/solutions/intelligence", label: "See what we offer" }} />
+      <Closing scene={SCENE[a.slug] ?? "network"} title="Have a problem shaped like this?" href="/contact?topic=project" action="Talk to us" second={{ href: "/solutions/intelligence", label: "See what we offer" }} />
     </>
   );
 }

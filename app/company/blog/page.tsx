@@ -58,7 +58,7 @@ export default function BlogPage() {
         </Link>
       </div>
       <PostGrid posts={rest.map((p) => ({ slug: p.slug, tag: p.tag, title: p.title, summary: p.summary, cover: p.cover, minutes: readingTime(p) }))} />
-      <Closing title="Want to put this to work?" href="/solutions/intelligence" action="See our AI solutions" second={{ href: "/company/research", label: "Read our research" }} />
+      <Closing scene="ocean" title="Want to put this to work?" href="/solutions/intelligence" action="See our AI solutions" second={{ href: "/company/research", label: "Read our research" }} />
     </>
   );
 }

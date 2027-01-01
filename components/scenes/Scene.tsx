@@ -2,15 +2,17 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { CityEngine } from "./city-engine";
+import type { SceneEngine } from "./engine";
+
+export type SceneName = "city" | keyof typeof import("./scenes").scenes;
 
 /**
- * The city of light. Loads after the words, stops off screen, and holds still under reduced motion. At the top of the page
+ * A scene made of light. Loads after the words, stops off screen, and holds still under reduced motion. At the top of the page
  * scrolling lifts away from it. With `arrive`, at the end, scrolling comes down to it and it is built as it is reached.
  */
-export function City({ arrive = false }: { arrive?: boolean }) {
+export function Scene({ name = "city", arrive = false }: { name?: SceneName; arrive?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const engine = useRef<CityEngine | undefined>(undefined);
+  const engine = useRef<SceneEngine | undefined>(undefined);
   const [failed, setFailed] = useState(false);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
@@ -33,11 +35,12 @@ export function City({ arrive = false }: { arrive?: boolean }) {
     const load = () => {
       if (loading) return;
       loading = true;
-      void import("./city-engine").then(({ CityEngine: Engine }) => {
+      const plan = name === "city" ? import("./city").then((m) => m.city) : import("./scenes").then((m) => m.scenes[name]);
+      void Promise.all([import("./engine"), plan]).then(([{ SceneEngine: Engine }, scene]) => {
         if (gone) return;
         setStill(calm);
         try {
-          engine.current = new Engine(canvas, { share: coarse ? 0.45 : arrive ? 0.85 : 1, maxDpr: coarse ? 1.5 : 1.75, still: calm });
+          engine.current = new Engine(canvas, scene, { share: coarse ? 0.45 : arrive ? 0.85 : 1, maxDpr: coarse ? 1.5 : 1.75, still: calm });
           engine.current.scrolled(calm && arrive ? 0 : height());
           engine.current.resize();
           run();
@@ -83,7 +86,7 @@ export function City({ arrive = false }: { arrive?: boolean }) {
       engine.current?.destroy();
       engine.current = undefined;
     };
-  }, [arrive]);
+  }, [arrive, name]);
 
   const toggle = () => {
     held.current = !held.current;
@@ -94,13 +97,13 @@ export function City({ arrive = false }: { arrive?: boolean }) {
 
   return (
     <>
-      {failed ? (
+      {failed ? name === "city" && (
         <Image src="/media/home/poster.avif" alt="" fill unoptimized className="mono object-cover opacity-60" />
       ) : (
         <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000" />
       )}
       {!failed && !still && (
-        <button type="button" onClick={toggle} aria-label={paused ? "Play the city animation" : "Pause the city animation"} className="absolute top-3 right-[clamp(20px,4vw,60px)] z-10 flex size-11 items-center justify-center rounded-full text-dim transition-colors duration-200 hover:text-fg">
+        <button type="button" onClick={toggle} aria-label={paused ? "Play the background animation" : "Pause the background animation"} className={`absolute ${arrive ? "top-21" : "top-3"} right-[clamp(20px,4vw,60px)] z-10 flex size-11 items-center justify-center rounded-full text-dim transition-colors duration-200 hover:text-fg`}>
           <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
             <path d={paused ? "M3.5 1.5v11l8.5-5.5z" : "M3 2h3v10H3zM8 2h3v10H8z"} />
           </svg>

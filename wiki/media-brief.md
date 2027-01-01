@@ -118,6 +118,15 @@ Animated diagrams are the most engaging option here: one idea per loop, drawn on
 | Product card — Happenous | Candid outdoor footage of people doing an activity together (a run, a game, a workshop) | Video loop | Human warmth next to the map card |
 | Research cards | Use the research note covers (see Research) | Stills | |
 
+### Films re-encoded from their masters (2027-01-01) — replaces the recipe and targets below
+Owner: the films looked pixelated. The 2026-09 encodes were too tight. The originals were still in git history (and the launch film in the owner's Happenous
+folder); they now sit in `raw/footage/masters/` (gitignored).
+- Two files per film: `x.av1.mp4` (SVT-AV1, 10-bit, CRF 28–41) and `x.mp4` (H.264, CRF 20–25, at most 7 Mbps). `Film` offers AV1 first. Adding a film means adding both,
+  or listing it in `H264_ONLY` in `components/ui/Film.tsx`.
+- Cycling and snowboarding went from 720 to 1080 wide; the launch film from 720 × 1280 to 1080 × 1920. The showreel was re-cut from the masters, shot for shot.
+- **Still limited by their source:** the magenta fashion film and the haircut were generated at 1280 × 720 (enlarged to 1080 here, which adds no detail), and
+  `company/banner.mp4` (the crossing) has no better original. Re-export these three at 1080p or 4K for a real gain.
+
 ### Video weight — re-encoded, 173 MB → 38 MB (2026-09-25)
 `public/media` was **173 MB**; it is now **38 MB**. Banners are served as plain MP4s (no adaptive streaming), so
 the file size is what a visitor downloads. Every video was re-encoded except `company/banner.mp4`, which already

@@ -17,7 +17,7 @@ export function Divisions({ items }: { items: Division[] }) {
               <h2 className={`t-h1 transition-colors duration-200 ${on === i ? "" : "lg:text-dim"}`}>{d.name}</h2>
               <p className="t-body max-w-[46ch] text-dim group-hover:text-fg">{d.body}</p>
               {/* On a phone there is nothing to point with, so each name carries its own picture. */}
-              <div aria-hidden="true" className="relative mt-3 h-76 overflow-hidden rounded-[4px] lg:hidden">{d.art}</div>
+              <div aria-hidden="true" className="relative mt-3 h-[440px] overflow-hidden rounded-[4px] lg:hidden">{d.art}</div>
             </Link>
           </li>
         ))}

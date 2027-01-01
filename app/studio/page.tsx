@@ -77,7 +77,7 @@ export default function StudioPage() {
       </section>
       <section className="shell sec-t"><Side title={c.pipeline.title}><Steps items={c.pipeline.stages} /></Side></section>
       <Faq title="Questions brands ask" items={c.faq} />
-      <Closing {...c.closing} />
+      <Closing scene="lens" {...c.closing} />
     </>
   );
 }

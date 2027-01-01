@@ -3,6 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+/** Films with no AV1 copy, because no better original exists. Every other `x.mp4` has an `x.av1.mp4` beside it. */
+const H264_ONLY = new Set(["/media/company/banner.mp4"]);
+
 /**
  * A muted, looping film that fills its box. It is requested only when near the screen (never under Save-Data or on 2G),
  * plays only while visible, and always has a pause button. Under reduced motion it waits for a press on play.
@@ -78,7 +81,6 @@ export function Film({
       {poster && <Image src={poster} alt="" fill sizes="100vw" unoptimized preload={first} className={look} style={style} />}
       <video
         ref={ref}
-        src={near ? src : undefined}
         aria-label={label}
         role="img"
         muted
@@ -95,7 +97,11 @@ export function Film({
         onPause={() => setPlaying(false)}
         className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${look} ${ready ? "opacity-100" : "opacity-0"}`}
         style={style}
-      />
+      >
+        {/* AV1 first: nearer the original at a third of the size. H.264 for browsers without it. */}
+        {near && !H264_ONLY.has(src) && <source src={src.replace(/\.mp4$/, ".av1.mp4")} type='video/mp4; codecs="av01.0.09M.10"' />}
+        {near && <source src={src} type="video/mp4" />}
+      </video>
       <button
         type="button"
         onClick={toggle}

@@ -52,7 +52,7 @@ export default function SolutionsPage() {
       </section>
       <section className="shell"><Side title={c.process.title}><Steps items={c.process.steps} /></Side></section>
       <Faq items={c.faq} />
-      <Closing {...c.closing} />
+      <Closing scene="tower" {...c.closing} />
     </>
   );
 }

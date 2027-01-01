@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { City } from "@/components/home/City";
+import { Scene } from "@/components/scenes/Scene";
 import { Divisions } from "@/components/home/Divisions";
 import { Hx, Phone } from "@/components/happenous/Happenous";
-import { StageArt } from "@/components/solutions/Art";
+import { SolutionsArt } from "@/components/solutions/Art";
 import { DrawnMap, ListingCard, Sx } from "@/components/stayonmap/StayOnMap";
 import { Gallery } from "@/components/studio/Gallery";
 import { selected } from "@/components/studio/works";
@@ -38,15 +38,16 @@ function ProductCard({ name, body, facts, art, children }: { name: string; body:
   );
 }
 
+/** Each shows what its name means: our two apps, the working side of a product, and the Studio's own photographer. */
 const divisionArt: Record<string, ReactNode> = {
   Products: (
-    <div className="grid h-full grid-cols-2">
-      <Sx className="h-full [&_.sx-map]:!h-full"><DrawnMap pins={[{ x: 42, y: 24, type: "apartment", label: "₹18K · 2BHK" }, { x: 58, y: 52, type: "apartment", label: "₹24K · 3BHK", sel: true }, { x: 34, y: 76, type: "house", label: "₹32K" }]} clusters={[]} /></Sx>
-      <div className="relative h-full overflow-hidden bg-happenous"><Hx className="absolute top-[12%] left-5"><Phone /></Hx></div>
+    <div className="grid h-full grid-rows-2">
+      <Sx className="h-full overflow-hidden [&_.sx-map]:!h-full"><DrawnMap pins={[{ x: 22, y: 30, type: "apartment", label: "₹18K · 2BHK" }, { x: 52, y: 58, type: "apartment", label: "₹24K · 3BHK", sel: true }, { x: 80, y: 34, type: "house", label: "₹32K" }]} clusters={[]} /></Sx>
+      <div className="relative h-full overflow-hidden bg-happenous"><Hx className="absolute inset-x-0 top-8 flex justify-center"><Phone /></Hx></div>
     </div>
   ),
-  Solutions: <div className="grid h-full lg:grid-rows-2"><div className="max-lg:hidden"><StageArt stage="sketch" /></div><StageArt stage="real" /></div>,
-  Studio: <Picture src={photos.sign.src} alt="" sizes="(width >= 64rem) 42vw, 100vw" position={photos.sign.position} className="h-full" />,
+  Solutions: <SolutionsArt />,
+  Studio: <Picture src={photos.photographer.src} alt="" sizes="(width >= 64rem) 42vw, 100vw" position="42% 50%" className="h-full" />,
 };
 
 export default function HomePage() {
@@ -54,7 +55,7 @@ export default function HomePage() {
     <>
       <section className="relative isolate flex min-h-[calc(100svh-72px)] flex-col justify-end overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <City />
+          <Scene />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-bg from-8% to-transparent" />
         </div>
         <div className="shell grid12 pointer-events-none items-end gap-y-8 pb-[clamp(36px,5vw,72px)] max-sm:pb-24">
@@ -166,7 +167,7 @@ export default function HomePage() {
       {/* The page ends where it began: the same city, built as you arrive. */}
       <section className="relative isolate flex min-h-[96svh] items-end overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <City arrive />
+          <Scene arrive />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-bg to-transparent" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-linear-to-t from-bg from-15% via-bg/80 via-60% to-transparent" />
         </div>

@@ -914,3 +914,9 @@
 ## [2027-01-01] feature | Chennai, no AI training, and Google Analytics with consent
 - The site says Cosmonus is based in Chennai and works with companies anywhere (owner), in copy, titles and data.
 - `robots.txt` and the Terms refuse AI training; AI search stays open. Google Analytics is built, loads only after Allow, and waits for `NEXT_PUBLIC_GA_ID`.
+
+## [2027-01-01] design | Every page ends in its own scene; sharper films; hover pictures; logo
+- `Closing` takes a `scene`: fourteen point-cloud scenes on one engine, from runners and cyclists to contour hills. Content creation's dancer photograph gave way to the ride.
+- Films rebuilt from masters found in git history, AV1 with an H.264 fallback. See `media-brief.md`.
+- Home, Products / Solutions / Studio: each picture now shows what its name means, and Studio shows our photographer.
+- The logo goes back to the top when you are already on the home page (`HomeLink`).

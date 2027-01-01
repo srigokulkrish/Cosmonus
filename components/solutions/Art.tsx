@@ -37,6 +37,14 @@ function Code() {
   );
 }
 
+/** All of Solutions in one picture: the code, and the screen it becomes. */
+export const SolutionsArt = () => (
+  <div className="grid h-full lg:grid-rows-[1fr_auto]">
+    <pre className="hidden items-center overflow-hidden bg-bg-2 lg:flex px-[clamp(20px,2.4vw,36px)] font-mono text-[clamp(11px,0.95vw,14px)] leading-[1.8] text-silver"><code>{CODE.split("\n").slice(3, 7).join("\n")}</code></pre>
+    <div className="bg-stayonmap"><Sx className="flex h-full items-center justify-center p-5 lg:py-7"><div className="w-full max-w-[300px]"><StayScorePanel /></div></Sx></div>
+  </div>
+);
+
 const SOLUTION: Record<string, ReactNode> = {
   design: <Panels label="Two StayOnMap screens, simplified: choosing a time to visit, and a chat with the owner that ends in a rental agreement." one={<VisitPicker />} two={<ChatPanel />} />,
   development: <Code />,

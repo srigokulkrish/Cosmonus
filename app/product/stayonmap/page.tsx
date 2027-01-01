@@ -117,7 +117,7 @@ export default function StayOnMapPage() {
         </ul>
       </section>
       <Faq items={c.faq.items} />
-      <Closing title={c.close.title} body="Browse homes across seven states, request a visit and talk to the owner directly." href={c.close.href} action={c.close.action} second={{ href: "/product/happenous", label: "See Happenous" }} />
+      <Closing scene="homes" title={c.close.title} body="Browse homes across seven states, request a visit and talk to the owner directly." href={c.close.href} action={c.close.action} second={{ href: "/product/happenous", label: "See Happenous" }} />
     </>
   );
 }

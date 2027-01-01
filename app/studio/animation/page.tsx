@@ -45,7 +45,7 @@ export default function FilmPage() {
         </div>
       </section>
       <Faq items={c.faq} />
-      <Closing {...c.closing} second={{ href: "/studio/content", label: "See content creation" }} />
+      <Closing scene="zoetrope" {...c.closing} second={{ href: "/studio/content", label: "See content creation" }} />
     </>
   );
 }

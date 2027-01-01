@@ -120,7 +120,7 @@ export default function HappenousPage() {
       </section>
 
       <Faq items={c.faq.items} />
-      <Closing title={c.close.loud.join(" ")} body={c.close.body} href={c.close.href} action={c.close.action} second={{ href: "/product/stayonmap", label: "See StayOnMap" }} />
+      <Closing scene="run" title={c.close.loud.join(" ")} body={c.close.body} href={c.close.href} action={c.close.action} second={{ href: "/product/stayonmap", label: "See StayOnMap" }} />
     </>
   );
 }

@@ -44,7 +44,7 @@ export default function ResearchPage() {
         <div className="mt-10"><LinkRows items={areas.map((a) => ({ href: areaPath(a), title: a.title, body: a.lead, note: a.status }))} /></div>
       </section>
       <section className="shell pb-[clamp(60px,7.5vw,120px)]"><Side title={"How to read a note"}><Rows items={c.status} /></Side></section>
-      <Closing title="Working on something similar?" body="We would like to compare notes." href="/contact?topic=partnership" action="Talk to us" second={{ href: "/company/blog", label: "Read the blog" }} />
+      <Closing scene="galaxy" title="Working on something similar?" body="We would like to compare notes." href="/contact?topic=partnership" action="Talk to us" second={{ href: "/company/blog", label: "Read the blog" }} />
     </>
   );
 }

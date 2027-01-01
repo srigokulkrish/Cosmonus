@@ -45,7 +45,7 @@ export default function DevelopmentPage() {
         </div>
       </section>
       <Faq items={s.faq} />
-      <Closing {...solutionsPage.closing} second={{ href: "/solutions/intelligence", label: "See Intelligence" }} />
+      <Closing scene="code" {...solutionsPage.closing} second={{ href: "/solutions/intelligence", label: "See Intelligence" }} />
     </>
   );
 }

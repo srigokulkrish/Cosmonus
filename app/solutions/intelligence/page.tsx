@@ -46,7 +46,7 @@ export default function IntelligencePage() {
       <section className="shell pb-[clamp(60px,7.5vw,120px)]"><Side title={c.rules.title}><Rows items={c.rules.items} /></Side></section>
       <section className="shell"><Head title={c.reading.title} lead={c.reading.lead} /><div className="mt-10"><LinkRows items={c.reading.items} /></div></section>
       <Faq items={s.faq} />
-      <Closing {...solutionsPage.closing} second={{ href: "/company/research", label: "Read our research" }} />
+      <Closing scene="network" {...solutionsPage.closing} second={{ href: "/company/research", label: "Read our research" }} />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Scene, type SceneName } from "@/components/scenes/Scene";
 import { Breadcrumbs, type Trail } from "@/components/site/Breadcrumbs";
 import { ButtonLink, SmartLink } from "./Button";
 
@@ -134,13 +135,18 @@ export function Faq({ title = "Questions", items }: { title?: string; items: Faq
 }
 
 /** The last thing on a page: one sentence and one place to go. */
-export function Closing({ title, body, href, action, second }: { title: string; body?: string; href: string; action: string; second?: { href: string; label: string } }) {
+export function Closing({ scene, title, body, href, action, second }: { scene: SceneName; title: string; body?: string; href: string; action: string; second?: { href: string; label: string } }) {
   return (
-    <section className="border-t border-line">
-      <div className="shell sec grid12 items-end gap-y-8">
-        <h2 data-reveal="words" className="t-h1 lg:col-span-8"><Words text={title} /></h2>
-        <div data-reveal="" className="flex flex-col items-start gap-6 lg:col-span-4">
-          {body && <p className="t-lead text-dim">{body}</p>}
+    <section className="relative isolate flex min-h-[96svh] items-end overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <Scene name={scene} arrive />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-bg to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-bg from-15% via-bg/75 via-55% to-transparent" />
+      </div>
+      <div className="shell grid12 pointer-events-none items-end gap-y-8 pb-[clamp(36px,5vw,72px)] max-sm:pb-24">
+        <h2 data-reveal="" className="t-display metal lg:col-span-8">{title}</h2>
+        <div className="pointer-events-auto flex flex-col items-start gap-6 lg:col-span-4 lg:pb-2">
+          {body && <p className="t-lead text-silver">{body}</p>}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href={href}>{action}</ButtonLink>
             {second && <TextLink {...second} />}

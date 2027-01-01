@@ -30,7 +30,7 @@ export default function CareersPage() {
         <h2 className="t-h2 mb-12">{c.hiring.title}</h2>
         <Steps items={c.hiring.steps} />
       </section>
-      <Closing {...c.closing} />
+      <Closing scene="people" {...c.closing} />
     </>
   );
 }

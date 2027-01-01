@@ -66,7 +66,7 @@ export default function DesignPage() {
       </section>
       <section className="shell sec"><Side title={c.avoid.title}><Rows items={c.avoid.items} /></Side></section>
       <Faq items={s.faq} />
-      <Closing {...solutionsPage.closing} second={{ href: "/solutions/development", label: "See Development" }} />
+      <Closing scene="screens" {...solutionsPage.closing} second={{ href: "/solutions/development", label: "See Development" }} />
     </>
   );
 }

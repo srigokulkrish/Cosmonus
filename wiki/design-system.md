@@ -71,7 +71,11 @@ Motion answers a person, explains something, or carries the eye. CSS plus one sm
   parts), `People` (five sentences that draw themselves, on Careers), film previews on hover in `Screening`.
 - The orb always sits on pure black (`bg-black`): card, corner button, panel and picture (owner, 2027-01-01).
 - Orb: answers the microphone and the voice band by band, flows between states, and opens a little under the pointer.
-- Home hero: `components/home/city-engine.ts`, a WebGL2 point-cloud city. Pauses off screen, has a pause button, drops points
+- **Every page ends in its own scene of light** (owner, 2027-01-01), through `<Closing scene="…">`. Home is the city; StayOnMap `homes`, Happenous `run`, Products `both`,
+  Solutions `tower`, Design `screens`, Development `code`, Intelligence `network`, Studio `lens`, Animation `zoetrope`, Content `ride`, About `terrain`,
+  Careers `people`, Research `galaxy`, Blog `ocean`; research areas are mapped in `AreaPage.tsx`. Photography keeps its camera portrait and Contact its form.
+  `components/scenes/engine.ts` draws, `city.ts` and `scenes.ts` say what, `figures.ts` has the runner, walker and rider.
+- Home hero: `components/scenes/city.ts`, a WebGL2 point-cloud city. Pauses off screen, has a pause button, drops points
   if frames run long, still under reduced motion, and a photograph where WebGL2 is missing.
 - `.arrive` (large media opens as it enters) and `.read` (a statement brightens as you read) are scroll-driven CSS, no script.
 - `Film` plays only while visible, with a pause button, and never by itself under reduced motion or Save-Data.

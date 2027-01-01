@@ -38,7 +38,7 @@ export default function AboutPage() {
         </div>
       </section>
       <Faq title="Questions about Cosmonus" items={c.faq} />
-      <Closing {...c.closing} />
+      <Closing scene="terrain" {...c.closing} />
     </>
   );
 }

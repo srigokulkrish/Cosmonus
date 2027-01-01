@@ -167,11 +167,11 @@ export const filmPage = {
     title: "From the Studio",
     lead: "Generated footage, directed here.",
     clips: [
-      { src: "/media/video/banner.mp4", poster: "/media/video/poster.avif", label: "A figure in a magenta coat lying on a blue floor, seen from above", title: "Top-down fashion", note: "One saturated colour against one flat field, from directly overhead.", specs: "1280 × 720, 24 fps, 20 s" },
+      { src: "/media/video/banner.mp4", poster: "/media/video/poster.avif", label: "A figure in a magenta coat lying on a blue floor, seen from above", title: "Top-down fashion", note: "One saturated colour against one flat field, from directly overhead.", specs: "24 fps, 20 s" },
       { src: "/media/home/banner.mp4", poster: "/media/home/poster.avif", label: "A city street rushing past at speed", title: "City fly-through", note: "A low, fast path between buildings, blurred along its direction so the speed is felt.", specs: "1920 × 1080, 30 fps, 10 s" },
       { src: "/media/company/banner.mp4", poster: "/media/company/poster.avif", label: "A city crossing in black and white, seen from directly above", title: "Crossing", note: "A locked overhead view in black and white. Only the traffic moves.", specs: "1920 × 1080, 20 s" },
       { src: "/media/studio/banner.mp4", poster: "/media/studio/poster.avif", label: "A rally car sliding around the bowl of a concrete skate park", title: "Skate park", note: "Hard afternoon sun, long shadows and a car where a car should not be.", specs: "1920 × 1080, 10 s" },
-      { src: "/media/animation/card-motion-identity.mp4", poster: "/media/animation/haircut-chair.jpg", label: "An animated barber circling a nervous customer with a pair of scissors", title: "The haircut", note: "An animated short. The joke is in the cutting: every shot is closer, or faster, than the last.", specs: "1280 × 720, 24 fps, 15 s" },
+      { src: "/media/animation/card-motion-identity.mp4", poster: "/media/animation/haircut-chair.jpg", label: "An animated barber circling a nervous customer with a pair of scissors", title: "The haircut", note: "An animated short. The joke is in the cutting: every shot is closer, or faster, than the last.", specs: "24 fps, 15 s" },
     ] satisfies Clip[],
   },
   shots: {

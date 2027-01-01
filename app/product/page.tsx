@@ -95,7 +95,7 @@ export default function ProductsPage() {
           </table>
       </section>
       <section className="shell pb-[clamp(60px,7.5vw,120px)]"><Side title={c.shared.title}><Rows items={c.shared.items} /></Side></section>
-      <Closing title="Questions about our products?" href="/contact?topic=support" action="Ask the team" second={{ href: "/company/research", label: "Read the research behind them" }} />
+      <Closing scene="both" title="Questions about our products?" href="/contact?topic=support" action="Ask the team" second={{ href: "/company/research", label: "Read the research behind them" }} />
     </>
   );
 }
