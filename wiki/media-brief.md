@@ -118,6 +118,15 @@ Animated diagrams are the most engaging option here: one idea per loop, drawn on
 | Product card — Happenous | Candid outdoor footage of people doing an activity together (a run, a game, a workshop) | Video loop | Human warmth next to the map card |
 | Research cards | Use the research note covers (see Research) | Stills | |
 
+### 4K films and pictures (2027-01-01, owner: "4k i want a clean video and image") — the current state
+- **Photographs are true 4K**, exported again from the camera originals in `raw/footage/photography/` (3840 px long side, EXIF removed). Exception: `sea-dusk-wide.jpg`, whose original
+  is not in the folder, is enlarged.
+- **Films and generated stills are enhanced, not native, 4K.** Their originals are 1920 × 1080, 1280 × 720 and 1536 × 1024. They were enlarged on our own computer with Real-ESRGAN
+  (`realesr-general-x4v3`), which cleans edges and compression marks but cannot add detail that was never filmed. 4K film masters: `raw/footage/masters/4k/` (gitignored).
+- Each film has three files: `x.4k.mp4` (AV1), `x.av1.mp4` (1080p AV1) and `x.mp4` (1080p H.264). `Film` picks 4K only for a screen of 2000 real pixels or more, a machine that decodes it in hardware,
+  and a fast connection. The launch film has no 4K file: it is only ever shown 330 px wide (`NO_4K`).
+- `Picture` and `Gallery` ask `next/image` for quality 85.
+
 ### Films re-encoded from their masters (2027-01-01) — replaces the recipe and targets below
 Owner: the films looked pixelated. The 2026-09 encodes were too tight. The originals were still in git history (and the launch film in the owner's Happenous
 folder); they now sit in `raw/footage/masters/` (gitignored).

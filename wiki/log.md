@@ -920,3 +920,7 @@
 - Films rebuilt from masters found in git history, AV1 with an H.264 fallback. See `media-brief.md`.
 - Home, Products / Solutions / Studio: each picture now shows what its name means, and Studio shows our photographer.
 - The logo goes back to the top when you are already on the home page (`HomeLink`).
+
+## [2027-01-01] design | Solid runners and riders in real places; 4K films and pictures
+- Owner: the running and cycling scenes did not look good. Bodies rebuilt with proper anatomy, light and occlusion; the run is on Chennai's beach, the ride on a mountain road.
+- Photographs exported again at 4K from the originals; films and generated stills enhanced to 4K. See `media-brief.md`.

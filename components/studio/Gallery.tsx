@@ -15,7 +15,7 @@ export function Gallery({ items, label }: { items: Work[]; label: string }) {
         {items.map((w) => (
           <li key={w.src} className="flex shrink-0 snap-start flex-col gap-4" style={{ width: `calc(clamp(340px, 62vh, 640px) * ${w.ratio})`, maxWidth: "84vw" }}>
             <div data-reveal="image" className="zoom relative h-[clamp(340px,62vh,640px)] w-full bg-bg-2">
-              <Image src={w.src} alt={w.alt} fill sizes={w.shape ? `max(${Math.round(340 * w.shape)}px, ${Math.round(62 * w.shape)}vh)` : `(min-width: 700px) ${Math.round(640 * w.ratio)}px, 84vw`} className="object-cover" style={{ objectPosition: w.position }} />
+              <Image src={w.src} alt={w.alt} fill quality={85} sizes={w.shape ? `max(${Math.round(340 * w.shape)}px, ${Math.round(62 * w.shape)}vh)` : `(min-width: 700px) ${Math.round(640 * w.ratio)}px, 84vw`} className="object-cover" style={{ objectPosition: w.position }} />
             </div>
             <div className="flex flex-col gap-1">
               <h3 className="text-[19px] tracking-[-0.015em]">{w.title}</h3>

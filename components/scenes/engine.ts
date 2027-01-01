@@ -19,6 +19,11 @@ export type SceneDef = {
   wander?: (t: number) => [number, number];
   /** How far the scene is built out from its middle, in units. */
   reach?: number;
+  /**
+   * Things hide what is behind them. Each point with a `cover` (a radius, in units) and a `nrm` is first drawn as an unlit
+   * disc just under its surface, into depth only; then the light goes on top, and only what faces the viewer shows.
+   */
+  solid?: boolean;
   /** Depths where the far haze begins and ends. */
   fog?: [number, number];
 };
@@ -35,24 +40,37 @@ layout(location=2) in float a_ext;
 uniform mat4 u_cam;
 uniform float u_time, u_rise, u_px;
 uniform vec3 u_probe; // x and z (or x and y on a wall), strength
+uniform vec3 u_eye;
+uniform float u_mask, u_zoom; // 1 while only depth is drawn; pixels for one unit at a distance of one
 out float v_light;
-vec3 p; float light, size, grown;
+vec3 p, nrm; float light, size, grown, cover, edge;
+// Light on a solid surface: the sun, a little sky, and a bright rim where the surface turns away. edge is how much rim.
+float shade(vec3 q, vec3 n, vec3 sun){
+  float facing=abs(dot(n,normalize(u_eye-q))), rim=1.0-facing;
+  return 0.1+0.4*facing+0.9*pow(max(0.0,dot(n,normalize(sun))),1.3)+0.2*max(0.0,n.y)+1.1*edge*rim*rim*rim;
+}
 // Everything is scanned into being from the middle outward.
 float grow(vec2 xz){ return smoothstep(0.0,1.0,(u_rise*${(s.reach ?? 52).toFixed(1)}-length(xz-vec2(0.0,-7.0)))/9.0); }
 ${s.glsl}
 void main(){
-  p=a_pos; light=a_meta.z; size=1.0; grown=1.0;
+  p=a_pos; light=a_meta.z; size=1.0; grown=1.0; cover=0.0; edge=1.0; nrm=vec3(0.0);
   place();
+  if(u_mask>0.5) p-=nrm*cover;
   float d=distance(${s.wall === undefined ? "p.xz" : "p.xy"},u_probe.xy);
-  float near=exp(-d*d/5.5)*u_probe.z;
+  float near=exp(-d*d/5.5)*u_probe.z*${s.solid ? "0.07" : "1.0"};
   float ring=exp(-pow(d-mod(u_time*1.7,11.0),2.0)*5.0)*exp(-d*0.24)*u_probe.z;
   p.y+=near*0.05*sin(u_time*3.0+RND*40.0);
   gl_Position=u_cam*vec4(p,1.0);
   float depth=gl_Position.w;
   float fog=smoothstep(${(s.fog?.[1] ?? 50).toFixed(1)},${(s.fog?.[0] ?? 16).toFixed(1)},depth)*smoothstep(1.5,5.0,depth);
   float twinkle=0.8+0.2*sin(u_time*(0.5+RND)+RND*60.0);
-  v_light=(light*twinkle*1.55+near*(0.35+light)*1.7*step(0.001,light)+ring*0.7*(0.3+light)*step(0.001,light))*fog*grown;
-  gl_PointSize=clamp(u_px*size*(1.0+near*0.5)*27.0/depth,1.15,6.0*u_px);
+  v_light=(light*twinkle*1.55+near*(0.35+light)*1.7*step(0.001,light)+ring*${s.solid ? "0.1" : "0.7"}*(0.3+light)*step(0.001,light))*fog*grown;
+  if(u_mask>0.5){
+    gl_PointSize=cover*u_zoom*2.0/max(depth,0.1);
+    if(cover<=0.0||grown<0.5) gl_Position=vec4(2.0,2.0,2.0,1.0);
+    return;
+  }
+  gl_PointSize=clamp(u_px*size*(1.0+near*0.5)*27.0/depth,1.15,${s.solid ? "3.2" : "6.0"}*u_px);
 }`;
 const FRAG = /* glsl */ `#version 300 es
 precision mediump float;
@@ -114,7 +132,7 @@ export class SceneEngine {
   private scroll = 0;
 
   constructor(private canvas: HTMLCanvasElement, private scene: SceneDef, private opts: { share: number; maxDpr: number; still: boolean }) {
-    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
+    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: !!scene.solid, powerPreference: "low-power" });
     if (!gl) throw new Error("WebGL2 unavailable");
     this.gl = gl;
     this.share = opts.share;
@@ -141,7 +159,7 @@ export class SceneEngine {
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(program) ?? "link");
     this.program = program;
-    for (const u of ["u_cam", "u_time", "u_rise", "u_px", "u_probe"]) this.at[u] = gl.getUniformLocation(program, u);
+    for (const u of ["u_cam", "u_time", "u_rise", "u_px", "u_probe", "u_eye", "u_mask", "u_zoom"]) this.at[u] = gl.getUniformLocation(program, u);
     const data = planned.get(this.scene) ?? bake(this.scene);
     planned.set(this.scene, data);
     this.count = data.length / 8;
@@ -159,6 +177,7 @@ export class SceneEngine {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
     // #080808
+    if (this.scene.solid) { gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); }
     gl.clearColor(8 / 255, 8 / 255, 8 / 255, 1);
   }
 
@@ -224,7 +243,7 @@ export class SceneEngine {
     const r = unit(cross(f, [0, 1, 0]));
     const u = cross(r, f);
     const k = 1 / Math.tan(fov * (Math.PI / 360));
-    const n = 0.1, far = 90;
+    const n = 0.5, far = 240;
     const kx = k / aspect, a = (far + n) / (n - far), b = (2 * far * n) / (n - far);
     const ex = -dot(r, eye), ey = -dot(u, eye), ez = dot(f, eye);
     const cam = new Float32Array([
@@ -249,7 +268,8 @@ export class SceneEngine {
     this.probe.z += (gz - this.probe.z) * ease;
 
     gl.viewport(0, 0, w, h);
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    if (this.scene.solid) gl.depthMask(true);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(this.program);
     gl.bindVertexArray(this.vao);
     gl.uniformMatrix4fv(this.at.u_cam, false, cam);
@@ -257,6 +277,18 @@ export class SceneEngine {
     gl.uniform1f(this.at.u_rise, 1 - Math.pow(1 - this.rise, 2));
     gl.uniform1f(this.at.u_px, this.dpr * Math.min(1.25, 0.8 + h / this.dpr / 2600) * Math.sqrt(Math.min(1.6, this.opts.share / this.share)));
     gl.uniform3f(this.at.u_probe, this.probe.x, this.probe.z, this.rise);
-    gl.drawArrays(gl.POINTS, 0, Math.floor(this.count * this.share));
+    gl.uniform3f(this.at.u_eye, ...eye);
+    const count = Math.floor(this.count * this.share);
+    if (this.scene.solid) {
+      // Fewer points have to cover the same surface, so each covers more.
+      gl.uniform1f(this.at.u_zoom, (k * h * 0.5) / Math.sqrt(this.share));
+      gl.uniform1f(this.at.u_mask, 1);
+      gl.colorMask(false, false, false, false);
+      gl.drawArrays(gl.POINTS, 0, count);
+      gl.colorMask(true, true, true, true);
+      gl.depthMask(false);
+    }
+    gl.uniform1f(this.at.u_mask, 0);
+    gl.drawArrays(gl.POINTS, 0, count);
   }
 }

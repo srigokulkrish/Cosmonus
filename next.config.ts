@@ -7,7 +7,7 @@ import type { NextConfig } from "next";
  */
 const nextConfig: NextConfig = {
   // AVIF first, WebP for browsers that do not accept it.
-  images: { qualities: [75], formats: ["image/avif", "image/webp"] },
+  images: { qualities: [75, 85], formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
       // The 2027 rebuild: sections that were merged or renamed.

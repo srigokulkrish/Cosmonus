@@ -29,7 +29,7 @@ export function Picture({
 }) {
   return (
     <div data-reveal={first ? undefined : "image"} className={`relative overflow-hidden bg-bg-2 ${drift ? "drift" : ""} ${className}`} style={ratio ? { aspectRatio: ratio } : undefined}>
-      <Image src={src} alt={alt} fill sizes={sizes} preload={first} className={`object-cover ${mono ? "mono" : ""}`} style={position ? { objectPosition: position } : undefined} />
+      <Image src={src} alt={alt} fill quality={85} sizes={sizes} preload={first} className={`object-cover ${mono ? "mono" : ""}`} style={position ? { objectPosition: position } : undefined} />
     </div>
   );
 }

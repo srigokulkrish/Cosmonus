@@ -40,7 +40,7 @@ export function Scene({ name = "city", arrive = false }: { name?: SceneName; arr
         if (gone) return;
         setStill(calm);
         try {
-          engine.current = new Engine(canvas, scene, { share: coarse ? 0.45 : arrive ? 0.85 : 1, maxDpr: coarse ? 1.5 : 1.75, still: calm });
+          engine.current = new Engine(canvas, scene, { share: coarse ? 0.45 : arrive ? 0.85 : 1, maxDpr: coarse ? 1.5 : 2, still: calm });
           engine.current.scrolled(calm && arrive ? 0 : height());
           engine.current.resize();
           run();

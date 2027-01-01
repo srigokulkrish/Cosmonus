@@ -90,69 +90,139 @@ const homes: SceneDef = {
   plan(put, rnd) { neighbourhood(put, rnd); for (const [x, z, y, s] of PINS) pin(put, rnd, x, z, y, s); },
 };
 
-const SEA = /* glsl */ `
-float swell(vec2 q){ return sin(q.x*0.55+u_time*0.7)*0.16+sin(q.y*0.9-u_time*1.1+q.x*0.2)*0.14+sin(q.x*1.7+q.y*1.3+u_time*1.6)*0.05; }`;
+/** The two outdoor scenes look along the way the figures are going, from in front of them and to one side. */
+const SLOPE = { run: 0.62, ride: 0.72 };
 
-/** Happenous: the sunrise run by the beach. */
+/** Happenous: the sunrise run by the beach. Chennai's: the lighthouse, and the fishing boats pulled up on the sand. */
 const run: SceneDef = {
-  // 1 sand, going past; 2 sea; 3 the sun; 10 and up, runners
-  glsl: RUNNER + SEA + /* glsl */ `
+  // 1 sand and boats, going past; 2 sea; 3 the sun; 4 lighthouse and breakwater; 5 its beam; 10 and up, runners
+  glsl: RUNNER + /* glsl */ `
 void place(){
-  if(KIND<1.5){ p.x=mod(a_pos.x-u_time*5.2+30.0,60.0)-30.0; grown=grow(a_pos.xz); }
-  else if(KIND<2.5){ float w=swell(p.xz); p.y=w-0.25; light*=0.55+w*3.0; float edge=smoothstep(-11.0,-12.5,p.z); light*=edge; light+=0.9*exp(-pow((p.x-9.0)/(1.2+abs(p.z+12.0)*0.06),2.0))*edge*(0.4+w*3.0); grown=grow(a_pos.xz); }
-  else if(KIND<3.5){ p.y+=(u_rise-1.0)*7.0; light*=smoothstep(-0.2,0.5,p.y); }
-  else {
-    float i=a_pos.x, h=fract(sin(i*12.9)*437.5);
-    float lane=-1.5-mod(i*1.9,7.5), s=1.55;
-    vec3 f=figure(u_time*(8.6+h*0.9)+i*2.3)*s;
-    float x=mod(i*3.3+u_time*(h-0.5)*0.5+21.0,42.0)-21.0;
-    p=vec3(x+f.x,f.y,lane+f.z);
-    light*=smoothstep(0.0,0.25,u_rise-abs(x)/40.0); size=0.85;
+  if(KIND<1.5){ p.x=mod(a_pos.x-u_time*3.5+48.0,64.0)-48.0; grown=grow(p.xz); return; }
+  if(KIND<2.5){
+    float away=-10.0-p.z, roll=p.z*0.85+u_time*1.15+1.3*sin(p.x*0.11+u_time*0.1)+0.5*sin(p.x*0.31);
+    float crest=pow(0.5+0.5*sin(roll),5.0)*(0.6+0.4*sin(p.x*0.23+p.z*0.4+u_time*0.3));
+    p.y=-0.12+crest*0.34;
+    float shore=-9.6-0.7*sin(u_time*0.45)-0.5*sin(p.x*0.3+1.0)-0.3*sin(p.x*0.83);
+    light*=step(p.z,shore)*(0.4+crest*2.3)+2.4*exp(-pow((p.z-shore)*3.2,2.0))*step(p.z,shore+0.3);
+    // The sun's path on the water.
+    float off=((p.x-5.0)/(7.0-p.z)+0.47)/0.045;
+    light+=1.5*exp(-off*off)*step(0.45,fract(RND*37.0+u_time*0.35))*step(p.z,shore)*(0.35+crest);
+    grown=grow(p.xz); return;
   }
+  if(KIND<3.5){ p.y+=(u_rise-1.0)*8.0; light*=smoothstep(-0.1,0.5,p.y)*(0.75+0.25*step(0.5,fract(p.y*0.9+0.2))); return; }
+  if(KIND<4.5){ grown=smoothstep(0.3,0.7,u_rise); return; }
+  if(KIND<5.5){ float a=u_time*0.5+EXT; vec3 l=a_pos; float r=SPEED; p=vec3(l.x+cos(a)*r,l.y+(RND-0.5)*r*0.09,l.z+sin(a)*r); light*=smoothstep(0.5,1.0,u_rise)*(1.0-r/22.0); return; }
+  float i=a_pos.x;
+  vec2 at[7]=vec2[7](vec2(0.75,0.5),vec2(-1.15,-0.5),vec2(2.5,-1.5),vec2(-3.1,-1.3),vec2(0.15,-2.9),vec2(-5.3,-2.7),vec2(3.9,-4.3));
+  vec2 o=at[int(i+0.5)]; o.x+=0.35*sin(u_time*0.13+i*2.1)-(1.0-smoothstep(0.0,0.9,u_rise))*3.0;
+  vec3 q=figure(u_time*(8.3+fract(i*0.377)*0.7)+i*2.3,i+1.0)*(0.95+0.09*fract(i*0.71));
+  p=q+vec3(o.x,0.0,o.y); cover=min(0.03,thick*0.45);
+  light*=1.15*tone*shade(p,nrm,vec3(0.9,0.4,0.25))*smoothstep(0.05,0.4,u_rise);
+  size=0.46;
+  // Wet sand gives a little of them back.
+  if(RND<0.2){ cover=0.0; p.y=-p.y*0.92; p.x+=0.03*sin(p.y*17.0+u_time*3.0); light*=0.34*smoothstep(-1.9,0.0,p.y); size=0.6; }
 }`,
-  fog: [34, 90],
-  camera: (t, s, tall) => ({ eye: [drift(t, 2) - 3, 2.1 + s * 4, (tall ? 11.5 : 8.6)], look: [drift(t, 1) + 0.5, tall ? -1.3 : -0.1, -6], fov: tall ? 50 : 42 }),
-  wander: (t) => [Math.sin(t * 0.3) * 9, -4],
+  solid: true,
+  reach: 120,
+  fog: [80, 210],
+  camera: (t, s, tall) => ({ eye: [5 + drift(t, 0.7), 1.25 + s * 2.4, tall ? 7.6 : 7], look: [drift(t, 0.2) - (tall ? 0.1 : 0.35), tall ? 0.15 : 0.3, -1], fov: tall ? 39 : 32 }),
+  wander: (t) => [-4 + Math.sin(t * 0.3) * 7, -7],
   plan(put, rnd) {
-    for (let i = 0; i < 9000; i++) put(rnd() * 60 - 30, 0, 5 - rnd() * 17, 1, 0.13 + 0.2 * rnd() * rnd());
-    // Footpath edges, so the speed can be seen.
-    for (let i = 0; i < 60; i++) for (const z of [0.2, -10.2]) line(put, rnd, [i - 30, 0, z], [i - 29.45, 0, z], 0.03, 1, 0.45);
-    for (let i = 0; i < 24000; i++) { const d = rnd() * rnd(); put((rnd() * 2 - 1) * (26 + d * 30), 0, -11 - d * 42, 2, 0.34); }
-    for (let i = 0; i < 3600; i++) { const a = rnd() * TAU, r = Math.sqrt(rnd()) * 5; const rim = r > 4.85 ? 1 : 0.38; put(13 + Math.cos(a) * r, 2.2 + Math.sin(a) * r, -50, 3, rim); }
-    for (let i = 0; i < 1100; i++) { const a = rnd() * TAU; put(13 + Math.cos(a) * 5, 2.2 + Math.sin(a) * 5, -50, 3, 1.2); }
-    for (let i = 0; i < 13; i++) person(put, rnd, i, 1900);
+    const across = (z: number) => 5 - SLOPE.run * (7 - z) + (rnd() * 2.1 - 1.15) * (7 - z);
+    // Sand, with the low light catching its ripples.
+    for (let i = 0; i < 17000; i++) { const x = rnd() * 64, z = 4.5 - rnd() * 14, r = Math.sin(z * 9 + Math.sin(x * 0.8) * 1.6 + x * 0.4); put(x, 0, z, 1, 0.08 + 0.3 * Math.max(0, r) * rnd()); }
+    // Boats: a long open hull, high at the bow, ribbed along its planks.
+    for (const [x0, z0, turn] of [[9, -6.6, 0.25], [30, -7.4, -0.18], [47, -6.3, 0.1]]) {
+      const hull = (u: number, v: number, sd: number): Vec3 => {
+        const w = 0.85 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u * 2 - 0.9) / 1.1, 2.6)), 0.7), rim = 0.75 + 0.75 * Math.pow(Math.max(0, u - 0.45) / 0.55, 2), x = (u - 0.5) * 6.4, z = sd * w * Math.sqrt(v);
+        return [x0 + x * Math.cos(turn) - z * Math.sin(turn), 0.05 + rim * v, z0 + x * Math.sin(turn) + z * Math.cos(turn)];
+      };
+      for (const sd of [-1, 1]) {
+        for (const [v, n, l] of [[1, 900, 1.3], [0.93, 500, 0.8], [0.7, 340, 0.5], [0.45, 340, 0.45], [0.22, 340, 0.35]]) for (let i = 0; i < n; i++) put(...hull(rnd(), v, sd), 1, l);
+        for (let i = 0; i < 1100; i++) put(...hull(rnd(), rnd(), sd), 1, 0.2);
+      }
+      for (const u of [0.25, 0.45, 0.65]) for (let i = 0; i < 110; i++) { const p = hull(u, 0.85, 1), q = hull(u, 0.85, -1), k = rnd(); put(mix(p[0], q[0], k), p[1], mix(p[2], q[2], k), 1, 0.9); }
+    }
+    for (let i = 0; i < 76000; i++) { const z = -8.6 - Math.pow(rnd(), 1.9) * 78; put(across(z), 0, z, 2, 0.42); }
+    const sun: Vec3 = [5 - 0.47 * 92, 3.4, -85];
+    for (let i = 0; i < 7000; i++) { const a = rnd() * TAU, r = Math.sqrt(rnd()) * 6.2; put(sun[0] + Math.cos(a) * r, sun[1] + Math.sin(a) * r, sun[2], 3, 0.75); }
+    for (let i = 0; i < 1300; i++) { const a = rnd() * TAU; put(sun[0] + Math.cos(a) * 6.25, sun[1] + Math.sin(a) * 6.25, sun[2], 3, 1.5); }
+    // The lighthouse is three-sided, with two galleries and a lantern, on the end of a breakwater.
+    const L: Vec3 = [-82, 0, -85], tri = (y: number, r: number): Vec3[] => [0, 1, 2].map((k) => [L[0] + Math.cos(k * 2.0944 + 0.5) * r, y, L[2] + Math.sin(k * 2.0944 + 0.5) * r]);
+    for (let y = 0.8; y < 12.4; y += 0.2) { const t = tri(y, 1.25), band = Math.floor(y / 2.3) % 2 ? 0.9 : 0.35; for (let e = 0; e < 3; e++) line(put, rnd, t[e], t[(e + 1) % 3], 0.13, 4, band); }
+    for (let k = 0; k < 3; k++) line(put, rnd, tri(0.8, 1.27)[k], tri(12.4, 1.27)[k], 0.05, 4, 1.3);
+    for (const [y, r] of [[12.4, 1.95], [12.9, 1.95], [13.5, 1.6], [13.9, 1.6]]) { const t = tri(y, r); for (let e = 0; e < 3; e++) line(put, rnd, t[e], t[(e + 1) % 3], 0.05, 4, 1.3); }
+    for (let i = 0; i < 420; i++) { const a = rnd() * TAU, y = rnd(); put(L[0] + Math.cos(a) * 0.55 * (y > 0.7 ? (1 - y) / 0.3 : 1), 13.9 + y * 1.7, L[2] + Math.sin(a) * 0.55, 4, 1.7); }
+    for (let i = 0; i < 5200; i++) { const x = L[0] + 3 - rnd() * 62; put(x, 1.1 * (0.15 + 0.85 * noise(x * 1.3, 2)) * rnd(), L[2] + (rnd() - 0.5) * 2.4, 4, 0.5); }
+    for (const way of [0, Math.PI]) for (let i = 0; i < 2600; i++) put(L[0], 14.6, L[2], 5, 0.34, 0.6 + 21 * Math.sqrt(rnd()), way);
+    for (let i = 0; i < 7; i++) person(put, rnd, i, i < 3 ? 17000 : 11000);
   },
 };
 
-/** Content creation: a ride along the hills, always moving on. */
+/** Noise that repeats every `wide` cells across, so a range of hills can go past for ever. */
+function wrapped(x: number, y: number, wide: number) {
+  const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, w = (n: number) => ((n % wide) + wide) % wide;
+  const a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v);
+  return mix(mix(cell(w(i), j), cell(w(i + 1), j), a), mix(cell(w(i), j + 1), cell(w(i + 1), j + 1), a), b);
+}
+
+/** Content creation: a road across the mountains, and a group riding it together. */
 const ride: SceneDef = {
-  // 1 road, 2 hills (EXT is how fast they pass), 10 and up, riders
+  // 1 road and barrier, 2 mountains, 3 the sun, 10 and up, riders
   glsl: RIDER + /* glsl */ `
 void place(){
-  if(KIND<1.5){ p.x=mod(a_pos.x-u_time*7.0+30.0,60.0)-30.0; grown=grow(a_pos.xz); }
-  else if(KIND<2.5){ p.x=mod(a_pos.x-u_time*EXT+45.0,90.0)-45.0; p.y*=smoothstep(0.0,0.7,u_rise); }
-  else {
-    float i=a_pos.x, h=fract(sin(i*12.9)*437.5), s=1.6;
-    vec3 f=figure(u_time*(6.6+h)+i*1.7)*s;
-    float x=mod(i*4.1+u_time*(h-0.5)*0.6+20.0,40.0)-20.0;
-    p=vec3(x+f.x,f.y,-1.6-mod(i*2.3,6.0)+f.z);
-    light*=smoothstep(0.0,0.25,u_rise-abs(x)/40.0); size=0.85;
+  if(KIND<1.5){ p.x=mod(a_pos.x-u_time*8.5+48.0,64.0)-48.0; grown=grow(p.xz); if(p.y<0.01){ nrm=vec3(0.0,1.9,0.0); cover=0.24; } return; }
+  if(KIND<2.5){
+    float c=6.0-0.72*(8.0-p.z); p.x=mod(a_pos.x-u_time*8.5-c+96.0,192.0)-96.0+c;
+    grown=smoothstep(0.0,0.5,u_rise*1.5-(8.0-p.z)/110.0); p.y=mix(-9.0,p.y,grown);
+    nrm=normalize(u_eye-p)*0.8+vec3(0.0,1.0,0.0); cover=EXT*0.62; size=1.0; return;
   }
+  if(KIND<3.5){ p.y+=(u_rise-1.0)*16.0; return; }
+  float i=a_pos.x;
+  vec2 at[6]=vec2[6](vec2(1.0,0.35),vec2(-1.35,-0.35),vec2(2.6,-1.5),vec2(-3.6,0.1),vec2(-0.5,-2.1),vec2(-5.7,-1.3));
+  vec2 o=at[int(i+0.5)]; o.x+=0.3*sin(u_time*0.17+i*2.1)-(1.0-smoothstep(0.0,0.9,u_rise))*4.0; o.y+=0.08*sin(u_time*0.31+i);
+  vec3 q=figure(u_time*(8.2+fract(i*0.377)*0.6)+i*1.7,i+1.0);
+  // The bike leans a little against each push.
+  float tilt=0.035*sin(u_time*8.2+i*1.7); q.z+=q.y*tilt;
+  p=q+vec3(o.x,0.0,o.y); cover=KIND>30.5&&KIND<33.5?0.0:min(0.028,thick*0.45);
+  light*=1.15*tone*shade(p,nrm,vec3(0.9,0.45,0.25))*smoothstep(0.05,0.4,u_rise);
+  if(KIND>29.5) light=max(light,a_meta.z*tone*0.55*smoothstep(0.05,0.4,u_rise));
+  size=0.5;
 }`,
-  fog: [20, 62],
-  camera: (t, s, tall) => ({ eye: [drift(t, 2.4) + 2.5, 2 + s * 4, tall ? 11.5 : 8.6], look: [drift(t, 1) - 0.5, tall ? -1.3 : -0.1, -6], fov: tall ? 50 : 42 }),
-  wander: (t) => [Math.sin(t * 0.3) * 9, -4],
+  solid: true,
+  reach: 120,
+  fog: [80, 230],
+  camera: (t, s, tall) => ({ eye: [6 + drift(t, 0.7), 1.45 + s * 2.6, tall ? 8.8 : 7.6], look: [drift(t, 0.2) - 0.2, tall ? 0.1 : 0.3, -0.8], fov: tall ? 39 : 32 }),
+  wander: (t) => [-3 + Math.sin(t * 0.3) * 7, -5],
   plan(put, rnd) {
-    for (let i = 0; i < 6000; i++) put(rnd() * 60 - 30, 0, 4 - rnd() * 14, 1, 0.1 + 0.16 * rnd() * rnd());
-    for (let i = 0; i < 30; i++) line(put, rnd, [i * 2 - 30, 0, -4.6], [i * 2 - 29, 0, -4.6], 0.02, 1, 0.6);
-    for (const z of [0.4, -9]) for (let i = 0; i < 2400; i++) put(rnd() * 60 - 30, 0, z + rnd() * 0.06, 1, 0.5);
-    // Three ranges, each a repeating ridge, the near one passing fastest.
-    [[-14, 2.2, 2.4, 3], [-24, 4.6, 1.3, 5], [-38, 8.5, 0.6, 7]].forEach(([z, high, speed, seed]) => {
-      const ridge = (x: number) => { const a = (x / 90) * TAU; return high * (0.5 + 0.22 * Math.sin(a * seed) + 0.16 * Math.sin(a * (seed + 4) + 2) + 0.07 * Math.sin(a * 23 + seed) + 0.03 * Math.sin(a * 51)); };
-      for (let i = 0; i < 4200; i++) { const x = rnd() * 90 - 45; put(x, ridge(x), z, 2, 0.95, 0, speed); }
-      for (let i = 0; i < 7000; i++) { const x = rnd() * 90 - 45, d = rnd(); put(x, ridge(x) * (1 - d * d * 0.9), z + d * 2, 2, 0.24 * (1 - d * 0.7), 0, speed); }
-    });
-    for (let i = 0; i < 10; i++) rider(put, rnd, i, 2600);
+    for (let i = 0; i < 15000; i++) put(rnd() * 64, 0, 2.3 - rnd() * 6, 1, 0.07 + 0.16 * rnd() * rnd());
+    for (const z of [2.2, -3.55]) for (let i = 0; i < 5200; i++) put(rnd() * 64, 0, z + rnd() * 0.1, 1, 0.75);
+    for (let k = 0; k < 10; k++) for (let i = 0; i < 330; i++) put(k * 6.4 + rnd() * 2.6, 0, -0.95 + rnd() * 0.1, 1, 0.75);
+    // The barrier: a beam with a fold in it, on posts.
+    for (const [y, n, l] of [[0.78, 5200, 1], [0.66, 3000, 0.4], [0.6, 4200, 0.8], [0.47, 5200, 0.9]]) for (let i = 0; i < n; i++) put(rnd() * 64, y, -4.2, 1, l);
+    for (let k = 0; k < 32; k++) for (let i = 0; i < 110; i++) put(k * 2 + (rnd() < 0.5 ? 0 : 0.09), rnd() * 0.86, -4.25, 1, 0.8);
+    // Mountains, lit from the left, rising with distance.
+    const high = (x: number, z: number) => {
+      const u = x / 192, d = (-z - 7) / 85;
+      const fold = (n: number, row: number) => 1 - Math.abs(wrapped(u * n, (z / 192) * n + row, n) * 2 - 1);
+      const r = Math.pow(fold(8, 3), 1.7) * 0.58 + Math.pow(fold(17, 11), 1.4) * 0.27 * (0.4 + fold(8, 3)) + fold(41, 5) * 0.09 + wrapped(u * 120, (z / 192) * 120, 120) * 0.05;
+      return -5.2 + (4.5 + 13.5 * Math.pow(d, 0.9)) * r * Math.min(1, 0.25 + d * 2.2);
+    };
+    // Drawn as a surveyor's sections, one behind another, each hiding what it stands in front of.
+    const rows = 62;
+    for (let k = 0; k < rows; k++) {
+      const z = -8 - Math.pow(k / rows, 1.35) * 84, apart = 1.15 + (k / rows) * 1.0, n = k < 12 ? 1500 : 2100;
+      for (let i = 0; i < n; i++) {
+        const x = ((i + rnd() * 0.3) / n) * 192, h = high(x, z), e = 0.5;
+        const nx = h - high(x + e, z), nz = high(x, z - e) - h, l = Math.hypot(nx, e, nz);
+        const lit = Math.pow(Math.max(0, (nx * 0.8 + e * 0.35 + nz * 0.1) / l), 1.3);
+        put(x, h, z, 2, 0.14 + lit * 1.35, 0, apart);
+      }
+    }
+    const sun: Vec3 = [6 - 0.5 * 118, 10.5, -110];
+    for (let i = 0; i < 5200; i++) { const a = rnd() * TAU, r = Math.sqrt(rnd()) * 6.5; put(sun[0] + Math.cos(a) * r, sun[1] + Math.sin(a) * r, sun[2], 3, r > 6.3 ? 1.5 : 0.6); }
+    for (let i = 0; i < 6; i++) rider(put, rnd, i, i < 3 ? 21000 : 14000);
   },
 };
 
@@ -378,11 +448,13 @@ void place(){
   float turn=u_time*0.22;
   if(KIND<0.5){ float a=a_pos.x+turn; p=C+vec3(cos(a)*a_pos.z,a_pos.y,sin(a)*a_pos.z); light*=smoothstep(0.0,0.4,u_rise*1.3-0.3*RND); return; }
   float i=a_pos.x, a=i/14.0*6.28318+turn;
-  vec3 f=figure(i/14.0*6.28318*2.0+u_time*3.2)*1.35;
+  vec3 f=figure(i/14.0*6.28318*2.0+u_time*3.2,1.0)*1.35;
   vec3 out_=vec3(cos(a),0.0,sin(a)), along=vec3(sin(a),0.0,-cos(a));
   p=C+out_*(6.6+f.z)+along*f.x+vec3(0.0,f.y+0.15,0.0);
-  light*=smoothstep(0.0,0.3,u_rise-i/20.0); size=0.85;
+  nrm=out_*nrm.z+along*nrm.x+vec3(0.0,nrm.y,0.0); cover=min(0.045,thick*0.6);
+  light*=1.25*tone*shade(p,nrm,vec3(-0.5,0.5,0.6))*smoothstep(0.0,0.3,u_rise-i/20.0); size=0.55;
 }`,
+  solid: true,
   wander: (t) => [Math.cos(t * 0.4) * 6.6, -8.5 + Math.sin(t * 0.4) * 6.6],
   fog: [18, 40],
   camera: (t, s, tall) => ({ eye: [drift(t, 2), (tall ? 6.4 : 4.3) + s * 4, tall ? 13 : 7.5], look: [0, tall ? -1.4 : 0.1, -8.5], fov: tall ? 58 : 46 }),
@@ -392,7 +464,7 @@ void place(){
     for (let k = 0; k < 14; k++) for (const off of [-0.012, 0.012]) for (let i = 0; i < 190; i++) put(((k + 0.5) / 14) * TAU + off, rnd() * 2.85, R, 0, 0.5);
     for (let k = 0; k < 84; k++) for (let i = 0; i < 16; i++) put((k / 84) * TAU + (rnd() - 0.5) * 0.02, 2.88 + rnd() * 0.14, R, 0, 0.8);
     for (let i = 0; i < 2600; i++) put(rnd() * TAU, 0, Math.sqrt(rnd()) * 6.9, 0, 0.13);
-    for (let i = 0; i < 14; i++) person(put, rnd, i, 1900);
+    for (let i = 0; i < 14; i++) person(put, rnd, i, 6500);
   },
 };
 
@@ -403,15 +475,17 @@ void place(){
   if(KIND<1.5){ grown=grow(p.xz); return; }
   float i=a_pos.x, h=fract(sin(i*12.9)*437.5), pair=floor(i/2.0), hp=fract(sin(pair*78.2+1.0)*937.1);
   float way=hp<0.5?1.0:-1.0, pace=0.82+hp*0.35, s=1.5;
-  vec3 f=figure(u_time*pace*5.4+h*6.0)*s*(0.94+h*0.1);
-  float x=mod(pair*5.3+way*u_time*pace*1.55+(mod(i,2.0)-0.5)*0.35+24.0,48.0)-24.0;
-  float z=2.2-mod(pair*3.7,15.0)-mod(i,2.0)*1.05;
+  vec3 f=figure(u_time*pace*5.4+h*6.0,i)*s*(0.94+h*0.1);
+  float x=mod(pair*5.3+way*u_time*pace*1.55+(mod(i,2.0)-0.5)*0.35+16.0,32.0)-16.0;
+  float z=2.2-mod(pair*3.7,11.0)-mod(i,2.0)*1.05;
   p=vec3(x+f.x*way,f.y,z+f.z);
-  light*=smoothstep(0.0,0.25,u_rise-length(vec2(x,z+7.0))/46.0); size=0.85;
+  nrm.x*=way; cover=min(0.05,thick*0.68);
+  light*=1.3*tone*shade(p,nrm,vec3(0.6,0.5,0.4))*smoothstep(0.0,0.25,u_rise-length(vec2(x,z+7.0))/46.0); size=0.6;
 }`,
+  solid: true,
   camera: (t, s, tall) => ({ eye: [drift(t, 3) - 2, (tall ? 4.4 : 3.3) + s * 4, tall ? 12.5 : 10], look: [drift(t, 1), tall ? -1.6 : -0.3, -7], fov: tall ? 50 : 42 }),
   plan(put, rnd) {
-    for (let i = 0; i < 64; i++) person(put, rnd, i, 1100, 0.75);
+    for (let i = 0; i < 28; i++) person(put, rnd, i, 7000);
     // Paving.
     for (let x = -24; x <= 24; x += 2) line(put, rnd, [x, 0, 5], [x, 0, -26], 0.16, 1, 0.2);
     for (let z = 4; z >= -26; z -= 2) line(put, rnd, [-25, 0, z], [25, 0, z], 0.16, 1, 0.2);
@@ -476,13 +550,15 @@ void place(){
   if(town()) return;
   float i=a_pos.x, h=fract(sin(i*12.9)*437.5), s=0.62;
   float lane=floor(i/4.0);
-  vec3 f=figure(u_time*(8.6+h)+i*2.3)*s;
+  vec3 f=figure(u_time*(8.6+h)+i*2.3,i)*s;
   float x=mod(mod(i,4.0)*(0.85+h*0.3)+lane*9.0+u_time*1.55+17.0,34.0)-17.0;
   p=vec3(x+f.x,f.y,(lane<1.5?0.05:lane<2.5?4.45:-4.5)+(h-0.5)*0.5+f.z);
-  light*=smoothstep(0.0,0.25,u_rise-length(vec2(x,p.z+7.0))/46.0); size=0.75;
+  cover=min(0.025,thick*0.28);
+  light*=1.8*tone*shade(p,nrm,vec3(0.5,0.5,0.3))*smoothstep(0.0,0.25,u_rise-length(vec2(x,p.z+7.0))/46.0); size=0.5;
 }`,
+  solid: true,
   camera: (t, s, tall) => ({ eye: [drift(t, 2) - 1, (tall ? 4.6 : 3.1) + s * 5, (tall ? 10 : 8) - s], look: [drift(t, 1) + 0.6, tall ? -1.2 : 0.1, -6], fov: tall ? 54 : 42 }),
-  plan(put, rnd) { neighbourhood(put, rnd); for (const [x, z, y, s] of PINS) pin(put, rnd, x, z, y, s); for (let i = 0; i < 16; i++) person(put, rnd, i, 1100, 0.8); },
+  plan(put, rnd) { neighbourhood(put, rnd); for (const [x, z, y, s] of PINS) pin(put, rnd, x, z, y, s); for (let i = 0; i < 16; i++) person(put, rnd, i, 2600); },
 };
 
 export const scenes = { homes, run, ride, terrain, network, screens, code, tower, lens, zoetrope, people, galaxy, ocean, both };

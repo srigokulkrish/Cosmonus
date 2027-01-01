@@ -46,7 +46,7 @@ export function FocusPull({ src, alt, sizes, className = "" }: { src: string; al
   return (
     <div ref={ref} onPointerMove={move} onPointerLeave={leave} className={`focus-pull overflow-hidden ${className}`}>
       <Image src={src} alt="" fill sizes="20vw" className="soft object-cover" />
-      <div className="sharp absolute inset-0"><Image src={src} alt={alt} fill sizes={sizes} className="object-cover" /></div>
+      <div className="sharp absolute inset-0"><Image src={src} alt={alt} fill quality={85} sizes={sizes} className="object-cover" /></div>
       <span aria-hidden="true" className="brackets"><i /><i /><i /><i /></span>
     </div>
   );

@@ -3,8 +3,20 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-/** Films with no AV1 copy, because no better original exists. Every other `x.mp4` has an `x.av1.mp4` beside it. */
-const H264_ONLY = new Set(["/media/company/banner.mp4"]);
+/** One phone-shaped film only ever shown small, so it has no 4K copy. Every other `x.mp4` has `x.av1.mp4` and `x.4k.mp4` beside it. */
+const NO_4K = new Set(["/media/happenous/launch-vertical.mp4"]);
+
+/** 4K is for screens that can show it, on machines that play it without strain and connections that can carry it. */
+async function wants4k(src: string) {
+  const net = (navigator as Navigator & { connection?: { downlink?: number } }).connection;
+  if (NO_4K.has(src) || window.innerWidth < 1000 || window.innerWidth * window.devicePixelRatio < 2000 || (net?.downlink ?? 10) < 8) return false;
+  try {
+    const can = await navigator.mediaCapabilities.decodingInfo({ type: "file", video: { contentType: 'video/mp4; codecs="av01.0.12M.10"', width: 3840, height: 2160, bitrate: 9_000_000, framerate: 30 } });
+    return can.supported && can.smooth && can.powerEfficient;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * A muted, looping film that fills its box. It is requested only when near the screen (never under Save-Data or on 2G),
@@ -37,6 +49,7 @@ export function Film({
   const ref = useRef<HTMLVideoElement>(null);
   const held = useRef(false);
   const [near, setNear] = useState(false);
+  const [big, setBig] = useState(false);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -47,7 +60,11 @@ export function Film({
     const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const frugal = !!net?.saveData || /2g$/.test(net?.effectiveType ?? "");
     if (frugal) held.current = true;
-    const soon = new IntersectionObserver(([e]) => e.isIntersecting && !frugal && setNear(true), { rootMargin: "400px 0px" });
+    const soon = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || frugal) return;
+      soon.disconnect();
+      void wants4k(src).then((yes) => { setBig(yes); setNear(true); });
+    }, { rootMargin: "400px 0px" });
     const seen = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) v.pause();
@@ -61,7 +78,7 @@ export function Film({
       soon.disconnect();
       seen.disconnect();
     };
-  }, []);
+  }, [src]);
 
   const toggle = () => {
     const v = ref.current;
@@ -78,7 +95,7 @@ export function Film({
   const look = `${fit === "cover" ? "object-cover" : "object-contain"} ${mono ? "mono" : ""}`;
   return (
     <div className={`relative overflow-hidden bg-bg-2 ${className}`}>
-      {poster && <Image src={poster} alt="" fill sizes="100vw" unoptimized preload={first} className={look} style={style} />}
+      {poster && <Image src={poster} alt="" fill sizes="100vw" quality={85} unoptimized={poster.endsWith(".avif")} preload={first} className={look} style={style} />}
       <video
         ref={ref}
         aria-label={label}
@@ -99,7 +116,8 @@ export function Film({
         style={style}
       >
         {/* AV1 first: nearer the original at a third of the size. H.264 for browsers without it. */}
-        {near && !H264_ONLY.has(src) && <source src={src.replace(/\.mp4$/, ".av1.mp4")} type='video/mp4; codecs="av01.0.09M.10"' />}
+        {near && big && <source src={src.replace(/\.mp4$/, ".4k.mp4")} type='video/mp4; codecs="av01.0.12M.10"' />}
+        {near && <source src={src.replace(/\.mp4$/, ".av1.mp4")} type='video/mp4; codecs="av01.0.09M.10"' />}
         {near && <source src={src} type="video/mp4" />}
       </video>
       <button

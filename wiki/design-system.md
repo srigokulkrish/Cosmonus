@@ -75,6 +75,9 @@ Motion answers a person, explains something, or carries the eye. CSS plus one sm
   Solutions `tower`, Design `screens`, Development `code`, Intelligence `network`, Studio `lens`, Animation `zoetrope`, Content `ride`, About `terrain`,
   Careers `people`, Research `galaxy`, Blog `ocean`; research areas are mapped in `AreaPage.tsx`. Photography keeps its camera portrait and Contact its form.
   `components/scenes/engine.ts` draws, `city.ts` and `scenes.ts` say what, `figures.ts` has the runner, walker and rider.
+  People are solid (`solid: true`): a first pass draws every point as an unlit disc into depth, so bodies hide what is behind them, then the lit points go on top.
+  `cover` is that disc's radius and has to stay under half of the limb's `thick`, or the limb hides itself. Points on a body are evenly spread, never random.
+  Places are real: `run` is Chennai's beach with its lighthouse and fishing boats; `ride` is a mountain road drawn in section lines.
 - Home hero: `components/scenes/city.ts`, a WebGL2 point-cloud city. Pauses off screen, has a pause button, drops points
   if frames run long, still under reduced motion, and a photograph where WebGL2 is missing.
 - `.arrive` (large media opens as it enters) and `.read` (a statement brightens as you read) are scroll-driven CSS, no script.
