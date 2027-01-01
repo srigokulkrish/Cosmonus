@@ -24,6 +24,9 @@ belongs to the voice orb**. Cosmonus violet is for buttons and selected things o
 - `turn` inverts a canvas or a dark map in light. Scenes become ink on paper, so a new scene needs no second version; look at it in both.
 - `.sx` and `.hx` go back to the apps' own light colours. Grounds: `bg-stayonmap`, `bg-happenous`. City dots: `--dot-*`.
 
+- Anything solid in a scene (`craft.ts`) must be drawn pre-inverted in light, because `turn` inverts the whole canvas.
+- Spacecraft on the home page must read as peaceful: no finned rocket flying level, no sharp nose with twin tails.
+
 ## Alignment (owner, 2027-01-01: "in many pages there is no alignment")
 From 1024px everything starts on one of three lines: columns 1, 5 and 9 of `grid12`. Header, footer, headings, lists and pictures
 all use them, and one gutter (`--gut`).

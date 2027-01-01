@@ -7,6 +7,11 @@
 export type Vec3 = [number, number, number];
 /** Adds one point. `kind` and `ext` mean whatever the scene's own GLSL says they mean. */
 export type Put = (x: number, y: number, z: number, kind: number, light: number, speed?: number, ext?: number) => void;
+/** Something drawn on top of the points, in the same space, by its own code. See craft.ts. */
+export type Extra = (gl: WebGL2RenderingContext) => {
+  draw: (now: { cam: Float32Array; eye: Vec3; t: number; tall: boolean; still: boolean }) => void;
+  destroy: () => void;
+};
 export type SceneDef = {
   /** GLSL: helper functions, and `void place()`, which sets p, light, size, hue and grown from a_pos, KIND, SPEED, EXT and RND. */
   glsl: string;
@@ -32,6 +37,7 @@ export type SceneDef = {
   focus?: [number, number];
   /** `u_mid`: where the subject sits, when a phone needs it somewhere else. */
   middle?: (tall: boolean) => [number, number];
+  extra?: Extra;
 };
 
 const vert = (s: SceneDef) => /* glsl */ `#version 300 es
@@ -137,6 +143,7 @@ export class SceneEngine {
   private buffer!: WebGLBuffer;
   private at: Record<string, WebGLUniformLocation | null> = {};
   private count = 0;
+  private extra?: ReturnType<Extra>;
   private share: number;
   private raf = 0;
   private running = false;
@@ -151,7 +158,7 @@ export class SceneEngine {
   private scroll = 0;
 
   constructor(private canvas: HTMLCanvasElement, private scene: SceneDef, private opts: { share: number; maxDpr: number; still: boolean }) {
-    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: !!scene.solid, powerPreference: "low-power" });
+    const gl = canvas.getContext("webgl2", { alpha: false, antialias: !!scene.extra, depth: !!scene.solid || !!scene.extra, powerPreference: "low-power" });
     if (!gl) throw new Error("WebGL2 unavailable");
     this.gl = gl;
     this.share = opts.share;
@@ -193,6 +200,7 @@ export class SceneEngine {
     gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 12);
     gl.enableVertexAttribArray(2);
     gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 32, 28);
+    this.extra = this.scene.extra?.(gl);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
     // #080808
@@ -230,6 +238,7 @@ export class SceneEngine {
     this.stop();
     this.canvas.removeEventListener("webglcontextlost", this.onLost);
     this.canvas.removeEventListener("webglcontextrestored", this.onRestored);
+    this.extra?.destroy();
     this.gl.deleteBuffer(this.buffer);
     this.gl.deleteVertexArray(this.vao);
     this.gl.deleteProgram(this.program);
@@ -310,5 +319,6 @@ export class SceneEngine {
     }
     gl.uniform1f(this.at.u_mask, 0);
     gl.drawArrays(gl.POINTS, 0, count);
+    this.extra?.draw({ cam, eye, t, tall, still: this.opts.still });
   }
 }

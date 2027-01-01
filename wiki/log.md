@@ -954,3 +954,7 @@
 ## [2027-01-01] design | A light look
 - Owner: "add a light variation too for the site". Every page now has a light version behind a button in the header, the phone menu and the footer. Dark stays the default and is unchanged.
 - Scenes and maps are inverted in light; films and photographs with words on them stay dark; the product drawings use the apps' real light colours. The privacy page says the browser remembers the choice.
+
+## [2027-01-01] design | Two spacecraft on the home page
+- Owner: "left side of the globe is kinda empty, I would like to add rockets or space ship flying over". A crewed capsule and a rounded spaceplane fly one loop: out from behind the Earth, across the open left side, in front of it and round.
+- `components/scenes/craft.ts`: solid, lit shapes, not points, through the engine's new `extra`. A plain rocket was tried first and read as a missile over real countries.

@@ -1,9 +1,11 @@
+import { craft } from "./craft";
 import type { SceneDef } from "./engine";
 
 /**
  * The home page opens on the real world: Earth at night, Asia, Africa and Europe toward us. Land (red) and towns (green) are
  * read from public/media/maps/earth.png, drawn from Natural Earth (public domain). No borders. One light pulses, at Chennai.
  */
+const middle = (tall: boolean): [number, number] => (tall ? [1.1, 2.6] : [4.3, 1.9]);
 const EARTH = "/media/maps/earth.png";
 
 async function picture() {
@@ -44,7 +46,8 @@ void place(){
   grown=smoothstep(0.0,0.35,u_rise*1.5-RND*0.5-rim*0.3);
 }`,
     fine: true,
-    middle: (tall) => (tall ? [1.1, 2.6] : [4.3, 1.9]),
+    middle,
+    extra: craft(middle, -13, 5.6),
     wall: -8,
     wander: (t) => [3 + Math.sin(t * 0.17) * 4, 3.4 + Math.sin(t * 0.23) * 2],
     fog: [30, 70],
