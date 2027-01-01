@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PostBody } from "@/components/blog/PostBody";
-import { PostCard, PostMeta } from "@/components/blog/PostCard";
-import { MediaPanel } from "@/components/ui/MediaPanel";
-import { THIRDS } from "@/components/ui/Section";
+import { PostCard } from "@/components/blog/PostCard";
+import { Article } from "@/components/ui/Article";
+import { Picture } from "@/components/ui/Picture";
 import { JsonLd } from "@/components/site/JsonLd";
-import { getPost, posts } from "@/content/blog";
+import { formatDate, getPost, posts, readingTime } from "@/content/blog";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -33,10 +32,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : {};
 }
 
-/**
- * A blog post, laid out as a blog post: one centred reading column, the cover breaking out wider than
- * the text, and "Read next" at the foot. Deliberately not the research-note template.
- */
 export default async function BlogPostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
@@ -47,7 +42,6 @@ export default async function BlogPostPage({ params }: Props) {
     <>
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Company", path: "/company" },
           { name: "Blog", path: "/company/blog" },
           { name: post.title, path: `/company/blog/${post.slug}` },
         ])}
@@ -70,7 +64,7 @@ export default async function BlogPostPage({ params }: Props) {
             isAccessibleForFree: true,
             url: `${site.url}/company/blog/${post.slug}`,
             mainEntityOfPage: `${site.url}/company/blog/${post.slug}`,
-            image: `${site.url}/opengraph-image`,
+            image: `${site.url}${post.cover.image}`,
             author: { "@id": `${site.url}/#organization` },
             publisher: { "@id": `${site.url}/#organization` },
             inLanguage: "en",
@@ -78,82 +72,32 @@ export default async function BlogPostPage({ params }: Props) {
         }}
       />
 
-      <header className="wrap pt-10 lg:pt-16">
-        <div className="mx-auto flex w-full max-w-[860px] flex-col gap-5">
-          <Link href="/company/blog" className="inline-flex min-h-11 items-center self-start font-mono text-xs text-muted fade">
-            ← Blog
-          </Link>
-          <PostMeta post={post} />
-          <h1 className="m-0 text-[36px] leading-[1.08] font-normal tracking-[-0.025em] text-balance sm:text-[46px] lg:text-[54px]">
-            {post.title}
-          </h1>
-          <p className="m-0 text-lg leading-normal text-pretty text-muted lg:text-xl">{post.summary}</p>
-        </div>
+      <header className="shell flex flex-col gap-6 pt-6 pb-12">
+        <Link href="/company/blog" className="link t-small inline-flex min-h-11 items-center self-start text-dim">Blog</Link>
+        <h1 className="t-h1 metal max-w-[13em] lg:!text-[clamp(48px,5.2vw,80px)]">{post.title}</h1>
+        <p className="t-lead max-w-[44ch] text-dim">{post.summary}</p>
       </header>
-
-      {/* The cover runs wider than the text — the one place a blog post breaks its column. */}
-      <div className="wrap pt-10 lg:pt-14">
-        <MediaPanel
-          tone={post.cover.tone}
-          label={post.cover.label}
-          src={post.cover.image}
-          alt={post.cover.alt}
-          sizes="(min-width: 1100px) 1100px, 100vw"
-          labelSize="text-[13px]"
-          className="mx-auto h-[240px] max-w-[1100px] rounded-card sm:h-[360px] lg:h-[460px]"
-        />
+      <Picture first src={post.cover.image} alt={post.cover.alt} mono className="h-[clamp(240px,56svh,600px)]" />
+      <div className="shell grid12 gap-y-8 pt-[clamp(40px,6vw,96px)]">
+        <dl className="t-small flex flex-wrap gap-x-10 gap-y-4 self-start lg:sticky lg:top-28 lg:col-span-3 lg:flex-col">
+          <div><dt className="text-dim">Published</dt><dd><time dateTime={post.published}>{formatDate(post.published)}</time></dd></div>
+          <div><dt className="text-dim">Reading time</dt><dd>{readingTime(post)} minutes</dd></div>
+          <div><dt className="text-dim">Topic</dt><dd>{post.tag}</dd></div>
+          <div><dt className="text-dim">Written by</dt><dd>The Cosmonus team</dd></div>
+        </dl>
+        <article className="lg:col-span-8 lg:col-start-5">
+          <Article sections={post.body} />
+          {post.sources && (
+            <section aria-labelledby="sources" className="mt-16 max-w-[42rem]">
+              <h2 id="sources" className="t-h3 mb-4">Sources</h2>
+              <ul className="list-none border-b border-line p-0">{post.sources.map((s) => <li key={s.href} className="border-t border-line py-3.5"><a href={s.href} target="_blank" rel="noopener noreferrer" className="link">{s.name}</a></li>)}</ul>
+            </section>
+          )}
+        </article>
       </div>
-
-      <article className="wrap pt-12 lg:pt-16">
-        <PostBody sections={post.body} />
-      </article>
-
-      {post.sources && (
-        <section className="wrap pt-14 lg:pt-20" aria-labelledby="sources">
-          <div className="mx-auto w-full max-w-[860px] rounded-card border border-line p-6 lg:p-8">
-            <h2 id="sources" className="m-0 font-mono text-xs tracking-[0.02em] text-muted uppercase">
-              Sources
-            </h2>
-            <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
-              {post.sources.map((src) => (
-                <li key={src.href}>
-                  <a
-                    href={src.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="row inline-flex items-baseline gap-2 text-base leading-normal text-ink-2"
-                  >
-                    <span className="rowname">{src.name}</span>
-                    <span aria-hidden="true" className="font-mono text-xs text-muted">
-                      ↗
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      <section className="wrap sec pb-[120px]">
-        <div className="mx-auto w-full max-w-[860px] border-t border-line pt-8">
-          <p className="m-0 text-base leading-normal text-muted">
-            Written by the Cosmonus team.{" "}
-            <Link href="/company/blog" className="row inline text-ink">
-              <span className="rowname">Read more from the blog</span>
-            </Link>
-          </p>
-        </div>
-        <div className="mt-16 flex flex-col gap-8 lg:mt-20">
-          <h2 className="m-0 text-2xl leading-[1.15] font-medium tracking-[-0.02em]">Read next</h2>
-          <ul className={`m-0 list-none p-0 ${THIRDS} gap-y-12`}>
-            {more.map((p) => (
-              <li key={p.slug}>
-                <PostCard post={p} />
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="shell sec">
+        <h2 className="t-h2 mb-10">Read next</h2>
+        <ul className="grid list-none gap-x-6 gap-y-12 p-0 md:grid-cols-3">{more.map((m) => <li key={m.slug}><PostCard post={{ ...m, minutes: readingTime(m) }} /></li>)}</ul>
       </section>
     </>
   );

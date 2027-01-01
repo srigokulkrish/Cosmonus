@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { FeaturedPost } from "@/components/blog/PostCard";
+import Link from "next/link";
 import { PostGrid } from "@/components/blog/PostGrid";
-import { Dot } from "@/components/ui/Dot";
-import { MoreStrip } from "@/components/ui/Section";
-import { posts } from "@/content/blog";
+import { Closing, PageTitle } from "@/components/ui/Blocks";
+import { Picture } from "@/components/ui/Picture";
+import { posts, readingTime } from "@/content/blog";
 import { blog } from "@/content/company";
 import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -21,7 +21,6 @@ export default function BlogPage() {
     <>
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Company", path: "/company" },
           { name: "Blog", path: "/company/blog" },
         ])}
       />
@@ -47,27 +46,19 @@ export default function BlogPage() {
           })),
         }}
       />
-      {/* A masthead, not a banner: a blog index opens with its name and its purpose, not a film. */}
-      <header className="wrap flex flex-col gap-5 pt-14 pb-12 lg:pt-24 lg:pb-16">
-        <span className="flex items-center gap-2.5 font-mono text-xs tracking-[0.02em] text-muted uppercase">
-          <Dot />
-          {blog.masthead.label}
-        </span>
-        <h1 className="m-0 max-w-[900px] text-[40px] leading-[1.05] font-normal tracking-[-0.025em] text-balance sm:text-[52px] lg:text-[60px]">
-          {blog.masthead.title}
-        </h1>
-        <p className="m-0 max-w-[680px] text-lg leading-normal text-pretty text-muted lg:text-xl">{blog.masthead.lead}</p>
-      </header>
-
-      <div className="wrap">
-        <div className="border-t border-line pt-12 lg:pt-16">
-          <FeaturedPost post={featured} label={blog.featuredLabel} />
-        </div>
+      <PageTitle title={blog.masthead.title} lead={blog.masthead.lead} />
+      <div className="shell">
+        <Link href={`/company/blog/${featured.slug}`} className="group grid12 items-end gap-y-6">
+          <Picture first src={featured.cover.image} alt="" ratio="16 / 10" mono sizes="(min-width: 1024px) 58vw, 100vw" className="lg:col-span-7" />
+          <div className="flex flex-col gap-4 lg:col-span-5">
+            <p className="t-body text-dim">{blog.featuredLabel}</p>
+            <h2 className="t-h2 link decoration-1">{featured.title}</h2>
+            <p className="t-lead text-dim">{featured.summary}</p>
+          </div>
+        </Link>
       </div>
-
-      {rest.length > 0 && <PostGrid title={blog.listTitle} allLabel={blog.allLabel} posts={rest} />}
-
-      <MoreStrip label="More in Company" links={blog.more} />
+      <PostGrid posts={rest.map((p) => ({ slug: p.slug, tag: p.tag, title: p.title, summary: p.summary, cover: p.cover, minutes: readingTime(p) }))} />
+      <Closing title="Want to put this to work?" href="/services/intelligence" action="See our AI services" second={{ href: "/company/research", label: "Read our research" }} />
     </>
   );
 }

@@ -1,5 +1,4 @@
-import type { ArticleSection } from "@/components/ui/ArticleBody";
-import type { Tone } from "@/components/ui/MediaPanel";
+import type { ArticleSection } from "@/components/ui/Article";
 
 /**
  * Research notes, experiments and company news, shown on /company/research, its detail pages
@@ -25,7 +24,7 @@ export type Note = {
   title: string;
   /** One sentence. Used as the lead, the row description and the meta description. */
   summary: string;
-  cover: { tone: Tone; label: string; image?: string; alt?: string };
+  cover: { image: string; alt: string };
   body: NoteSection[];
 };
 
@@ -34,7 +33,7 @@ export const areaHref: Record<NoteArea, string> = {
   "Spatial Intelligence": "/intelligence/spatial",
   "Trust Score": "/intelligence/trust-score",
   Agents: "/agents/workflow",
-  Studio: "/studio/web",
+  Studio: "/studio",
 };
 
 export const notes: Note[] = [
@@ -45,7 +44,7 @@ export const notes: Note[] = [
     status: "In progress",
     title: "Where a listing says it is, and where it really is",
     summary: "A written address and a point on a map are two different claims about a home. We are learning to treat the gap between them as information.",
-    cover: { tone: "dark", label: "[ COVER — address vs. pin, map detail ]", image: "/media/research/cover-listing-location.jpg", alt: "A person on a street comparing a phone map with the building in front of them.", },
+    cover: { image: "/media/research/cover-listing-location.jpg", alt: "A person on a street comparing a phone map with the building in front of them.", },
     body: [
       {
         paragraphs: [
@@ -83,7 +82,7 @@ export const notes: Note[] = [
     status: "In progress",
     title: "From a message to a listing someone can check",
     summary: "An experiment in letting a workflow agent turn a loosely written message into a structured listing, while the owner stays the one who confirms it.",
-    cover: { tone: "mid", label: "[ COVER — message to listing, screen recording ]", image: "/media/research/cover-message-to-listing.jpg", alt: "A person on a sofa typing a message about the room around them." },
+    cover: { image: "/media/research/cover-message-to-listing.jpg", alt: "A person on a sofa typing a message about the room around them." },
     body: [
       {
         paragraphs: [
@@ -120,8 +119,8 @@ export const notes: Note[] = [
     area: "Studio",
     status: "Published",
     title: "A new Cosmonus site, made in our own studio",
-    summary: "We rebuilt this site around the four things we actually do: products, intelligence, agents and the studio that makes them.",
-    cover: { tone: "light", label: "[ COVER — site overview, still ]", image: "/media/research/cover-new-site.jpg", alt: "Three pages of the Cosmonus site side by side: home, blog and Spatial Intelligence." },
+    summary: "We rebuilt this site around what Cosmonus does: the products we own, the services we offer, and the Studio.",
+    cover: { image: "/media/research/cover-new-site.jpg", alt: "Three pages of the Cosmonus site side by side: home, blog and Spatial Intelligence." },
     body: [
       {
         paragraphs: [
@@ -131,15 +130,15 @@ export const notes: Note[] = [
       {
         heading: "How it is organised",
         paragraphs: [
-          "Product is where StayOnMap and Happenous live — the things people use. Intelligence covers the two disciplines those products depend on: spatial intelligence and Trust Score. Agents covers the systems that turn that understanding into finished work. Studio is the craft behind all of it: web, animation, image generation and video.",
-          "Company holds the rest: who we are, how to work with us, and this research section.",
+          "Products is where StayOnMap and Happenous live, the things people use. Services is what we design and develop for businesses: design, development and intelligence. Studio is creative production: photography, animated film and content for brands.",
+          "Company holds the rest: who we are, the blog, careers, and this research section.",
         ],
       },
       {
         heading: "Made in-house",
         paragraphs: [
           "The design, the build and the motion were all done by our own studio. That matters to us. The surface of a product is part of the product, and a company that cares about how software meets the physical world should be able to show it on its own front page.",
-          "Some places on the site still carry bracketed placeholders — films, photographs and a few facts we have not yet published. We would rather leave a visible gap than fill it with stock imagery or claims we cannot stand behind. They will be replaced as the real material is ready.",
+          "The company's own pages are black and white. Colour is kept for the work: the products as they really look, and the pictures the Studio makes.",
         ],
       },
       {
@@ -158,7 +157,7 @@ export const notes: Note[] = [
     status: "In progress",
     title: "A score is only useful if it shows its reasons",
     summary: "Why TrustScore on StayOnMap travels with the reasons behind it, and what we have had to give up to keep it readable.",
-    cover: { tone: "light", label: "[ COVER — score with reasons, UI detail ]", image: "/media/research/cover-score-with-reasons.jpg", alt: "A printed page with a score and its reasons." },
+    cover: { image: "/media/research/cover-score-with-reasons.jpg", alt: "A printed page with a score and its reasons." },
     body: [
       {
         paragraphs: [
@@ -193,10 +192,4 @@ export const notes: Note[] = [
 
 export function getNote(slug: string): Note | undefined {
   return notes.find((n) => n.slug === slug);
-}
-
-/** The newest note of each kind, in the order research → news → experiment. */
-export function latestByKind(): Note[] {
-  const kinds: NoteKind[] = ["Research note", "Company news", "Experiment"];
-  return kinds.map((k) => notes.find((n) => n.kind === k)).filter((n): n is Note => n !== undefined);
 }

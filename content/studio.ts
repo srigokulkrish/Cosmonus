@@ -1,36 +1,10 @@
-// Copy for the Studio landing (/studio). Since 2026-12-31 the studio takes on work for brands (owner):
-// product photography, AI animated video and content creation. Redesigned the same day as a dark, cinematic page
-// ("a whole new dimension … a creative studio with AI"). No prices, clients, numbers or turnaround times are
-// stated: none have been given. The practice pages (/studio/web, …) keep their own copy in capabilities.ts.
-// Owner rule: every image and video appears ONCE on this page — check before reusing one.
-// Camera settings are read from the originals' EXIF (raw/footage/photography): Sony α6700, Sigma 18–50 mm f/2.8,
-// manual exposure, no flash. Focal lengths are 35 mm equivalents. Video specs are from ffprobe.
+// Cosmonus Studio: photography, animation and video, content creation. No prices, clients, numbers or turnaround times
+// are stated: none have been given. Camera settings are read from the originals' EXIF (Sony α6700, Sigma 18–50 mm f/2.8,
+// manual exposure, no flash; focal lengths are 35 mm equivalents). Film specs are from ffprobe.
+// Left out on purpose: clips showing other companies' products (an energy drink, a Red Bull can) and the watermarked edges
+// of generated footage. They could read as client work or unfinished work.
 
-import type { FaqItem } from "@/components/product/Faq";
-
-export type StudioService = {
-  /** Short name: the giant list row, the card label, the jump link. */
-  name: string;
-  /** Anchor id, so /studio#photography links straight to the card. */
-  id: string;
-  /** One line under the name in the giant list. */
-  line: string;
-  title: string;
-  body: string;
-  /** What the brand receives. */
-  deliverables: string[];
-  /** How the work is made: the camera and generation technique, stated technically. */
-  technique: string[];
-  /** One of the studio's photographs, or a clip. */
-  photo?: Photo;
-  video?: string;
-  /** Screen-reader name for the video. */
-  videoLabel?: string;
-  /** "contain" shows the whole frame (a vertical film on its own white background) instead of cropping it. */
-  videoFit?: "cover" | "contain";
-  /** A chip on the media naming what is playing. */
-  caption?: string;
-};
+import type { FaqItem } from "@/components/ui/Blocks";
 
 /**
  * One of the studio's photographs. `ratio` is width / height (portraits stay portrait); `position` is the CSS
@@ -38,8 +12,6 @@ export type StudioService = {
  */
 export type Photo = { src: string; alt: string; ratio: number; position?: string; title: string; specs: string; time?: string; note: string };
 
-/** A clip in the video carousel: `ratio` width / height, `specs` from ffprobe. */
-export type Clip = { src: string; label: string; ratio: number; title: string; specs: string; note: string; zoom?: number };
 
 const PH = "/media/photography";
 export const photos = {
@@ -99,163 +71,147 @@ export const photos = {
   },
 } satisfies Record<string, Photo>;
 
-export type PipelineStage = { title: string; who: "People" | "AI + people"; body: string };
+
+const IMG = "/media/image-generation";
 
 export const studioPage = {
   meta: {
-    title: "Studio: product photography, AI animated video and content for brands",
-    description:
-      "Cosmonus Studio is a creative studio built around AI: product photography, AI animated video and ongoing content for brands, directed and finished by people.",
+    title: "Studio: photography, animated film and content",
+    description: "Cosmonus Studio makes product photography, AI animated film and ongoing content for brands. AI gives us range; people direct, choose and finish.",
   },
-  hero: {
-    video: "/media/studio/banner.mp4",
-    eyebrow: "Cosmonus Studio",
-    title: ["A creative studio", "for the age of AI."],
-    /** Cycles under the title. */
-    rotating: ["Product photography.", "AI animated film.", "Content for brands."],
-    lead: "We pair generative tools with a photographer's eye and an editor's patience, so brands get more, sooner, without it looking machine-made.",
-  },
-  manifesto: {
-    label: "The studio",
-    text: "Brands are asked to show up everywhere, every week, in every format. AI changes what a small studio can make. We use it for speed and range, and keep the parts that matter — taste, direction, the final cut — with people.",
-  },
+  hero: { title: "AI for range. People for taste.", lead: "Cosmonus Studio makes photography, film and content for brands that want to be looked at twice." },
+  disciplines: [
+    { name: "Photography", href: "/studio/photography", body: "Products and places shot for real in full manual, plus generated scenes when a brief needs somewhere that does not exist." },
+    { name: "Animation and video", href: "/studio/animation", body: "Animated films and launch films, generated shot by shot, then cut and graded by hand." },
+    { name: "Content creation", href: "/studio/content", body: "Films, reels and posts planned together, so a brand looks like itself everywhere." },
+  ],
+  gallery: { title: "Selected work", lead: "Photographed or generated in the Studio. Each one says which." },
   lens: {
-    label: "Behind the lens",
-    title: "The studio of the future. With a human touch.",
-    body: "AI gives a small studio a range it never had: more ideas, more formats, more versions, sooner. A person still frames the shot, sets the exposure, chooses the take and makes the final cut. That is the studio we are building.",
-    photos: [photos.lens1, photos.lens2] as Photo[],
-  },
-  services: {
-    label: "What we make",
-    items: [
-      {
-        name: "Product photography",
-        id: "photography",
-        line: "Manual exposure, real light, retouched to sell.",
-        title: "Shutter for motion. Aperture for depth.",
-        body: "Shot in full manual, retouched for stores, marketplaces and ads.",
-        deliverables: ["Packshots", "Lifestyle scenes", "Detail close-ups"],
-        technique: ["Long exposures", "f/2.8 bokeh", "Natural light, no flash"],
-        photo: photos.glass,
-      },
-      {
-        name: "AI animated video",
-        id: "video",
-        line: "Generated shot by shot, graded and cut by people.",
-        title: "Generated frames, real cinematography.",
-        body: "Built shot by shot with AI, then edited and graded by hand.",
-        deliverables: ["Launch films", "Explainers", "Reels and Shorts"],
-        technique: ["A lens and camera move per shot", "24 / 30 / 60 fps", "One colour grade"],
-        video: "/media/animation/card-explainer.mp4",
-      },
-      {
-        name: "Content creation",
-        id: "content",
-        line: "Launch films, reels and posts, every week, in your voice.",
-        title: "Content creation.",
-        body: "Films, reels and posts on a calendar, in your brand's voice.",
-        deliverables: ["Content calendar", "Reels and posts", "Captions and copy"],
-        technique: ["Hook in the first seconds", "Vertical-first, wide cut", "One look across posts"],
-        video: "/media/happenous/launch-vertical.mp4",
-        videoLabel: "Happenous Android launch film: app screens and city activities",
-        videoFit: "contain",
-        caption: "Happenous · Android launch film",
-      },
-    ] satisfies StudioService[],
-  },
-  stills: {
-    label: "Behind the shutter",
-    title: "Every frame has a setting.",
-    lead: "Straight from the camera files: Sony α6700, 18–50 mm f/2.8, full manual, no flash. Focal lengths are 35 mm equivalent.",
-    items: [photos.corn, photos.burger, photos.park, photos.sign] as Photo[],
+    title: "A person still frames the shot.",
+    body: "Generative tools give a small studio more ideas, more formats and more versions, sooner. They do not decide what is good. Someone here sets the exposure, picks the take and makes the final cut.",
   },
   pipeline: {
-    label: "How we work",
-    title: "AI for range. People for taste.",
-    lead: "Every project moves through the same five stages. We tell you which parts are generated.",
+    title: "How a project moves",
     stages: [
-      { title: "Brief", who: "People", body: "What you sell, who it is for, where it will be seen." },
-      { title: "Direct", who: "People", body: "A look, a shot list or a storyboard, and a quote." },
-      { title: "Generate", who: "AI + people", body: "Shoots, generated scenes and motion, explored widely." },
-      { title: "Craft", who: "People", body: "Selecting, retouching, editing, grading and sound." },
-      { title: "Deliver", who: "People", body: "Finals in every size each channel needs." },
-    ] satisfies PipelineStage[],
+      { title: "Brief", body: "What you sell, who it is for and where it will be seen." },
+      { title: "Direct", body: "A look, a shot list or storyboard, and a quote." },
+      { title: "Generate", body: "Shoots, generated scenes and motion, explored widely." },
+      { title: "Craft", body: "Selecting, retouching, editing, grading and sound, by hand." },
+    ],
   },
-  reels: {
-    label: "Generated, then directed",
-    title: "Moving pictures.",
-    lead: "Generated clips from the studio, each given a camera, a frame rate and a grade. Specs are from the delivered files.",
+  faq: [
+    { q: "What do you need from us to start?", a: "A short brief: what the product is, who it is for, where the work will be used and when you need it. Brand guidelines, work you liked and work you did not are all useful. For photography, we also need the product itself." },
+    { q: "Will we know what was made with AI?", a: "Yes. We tell you which parts of a project are generated. People write the brief, choose every shot and finish the cut." },
+    { q: "How is a project priced?", a: "Every project is quoted after the brief, from the scope: how many products, frames, films or posts, and in how many formats. You see the quote before any work starts." },
+    { q: "What formats do you deliver?", a: "Whatever the channels need: high-resolution stills for web and print, images sized for each marketplace and social platform, and video in 16:9, 9:16 and 1:1." },
+  ] satisfies FaqItem[],
+  closing: { title: "Let's make something people stop for.", body: "Send a short brief about your product or brand.", href: "/contact?topic=studio", action: "Brief the Studio" },
+};
+
+export const photographyPage = {
+  meta: {
+    title: "Photography: products shot for real, worlds imagined",
+    description: "Product photography in full manual and natural light, retouched for stores and ads, plus art-directed generated imagery. From Cosmonus Studio.",
+  },
+  title: "Real light, real products.",
+  lead: "We photograph the product itself, so what a customer sees is what arrives. No flash, full manual, retouched for stores, marketplaces and ads.",
+  roll: {
+    title: "Straight from the camera files",
+    lead: "Sony α6700 with an 18–50 mm f/2.8 lens. The settings are read from each original.",
+    items: [photos.corn, photos.burger, photos.glass, photos.sign, photos.park, photos.sun] as Photo[],
+  },
+  receive: {
+    title: "What you receive",
     items: [
-      {
-        src: "/media/home/banner.mp4", label: "A city street rushing past at speed", ratio: 16 / 9,
-        title: "City fly-through", specs: "1920×1080 · 30 fps · 10 s",
-        note: "A low, fast camera path with directional motion blur on the buildings, so the speed is felt.",
-      },
-      {
-        src: "/media/video/banner.mp4", label: "A figure in a magenta coat on a blue floor, seen from above", ratio: 16 / 9,
-        title: "Top-down fashion", specs: "1280×720 · 24 fps · 20 s",
-        note: "Overhead camera on a seamless blue set; one saturated colour against one flat field.",
-      },
-      {
-        src: "/media/animation/card-motion-identity.mp4", label: "A barber at work in a warm, wood-panelled shop", ratio: 16 / 9,
-        title: "Interior, practical light", specs: "1280×720 · 24 fps · 15 s",
-        note: "Lit by the lamps in the scene: warm tungsten, deep shadows and a slow camera drift.",
-      },
-      {
-        src: "/media/animation/banner.mp4", label: "An aerial view gliding over a snowy village", ratio: 16 / 9, zoom: 1.1,
-        title: "Winter aerial", specs: "1920×1080 · 60 fps · 20 s",
-        note: "A slow aerial glide at 60 fps, so the movement over the snow stays smooth at any playback speed.",
-      },
+      { title: "Packshots", body: "The product on its own, clean and consistent across a whole range." },
+      { title: "Lifestyle scenes", body: "The product where it belongs, in a place with its own light." },
+      { title: "Detail close-ups", body: "Texture, material and finish, close enough to answer a question before it is asked." },
+    ],
+  },
+  generated: {
+    title: "When the place does not exist",
+    lead: "Some briefs need a street at first light, or a hundred images that feel like one family. We direct image models the way we direct a camera: a brief first, then a point of view, then a great deal of editing.",
+    frames: [
+      { src: `${IMG}/frame-lane.jpg`, alt: "A narrow lane at first light, laundry overhead and a bicycle against a blue wall.", title: "First light, old city lane" },
+      { src: `${IMG}/frame-rooftops.jpg`, alt: "Rooftops, water tanks and trees at dusk, a few windows beginning to glow.", title: "Rooftops before the lights" },
+      { src: `${IMG}/frame-doorway.jpg`, alt: "An open doorway on a quiet street in soft morning light.", title: "A doorway on a quiet street" },
+    ],
+    rule: "A generated image never stands in for a real product, home or person where someone would take it as a record.",
+  },
+  closing: { title: "Show people the real thing.", body: "Tell us what you sell and where the pictures will live.", href: "/contact?topic=studio", action: "Plan a shoot" },
+};
+
+export type Clip = { src: string; poster: string; label: string; title: string; note: string; specs: string; zoom?: number };
+
+export const filmPage = {
+  meta: {
+    title: "Animation and video: animated films for brands",
+    description: "Animated films, launch films, explainers and short loops, generated shot by shot and then edited, graded and finished by people. From Cosmonus Studio.",
+  },
+  title: "Films made one shot at a time.",
+  lead: "Each shot gets its own lens, camera move and light. Then we cut, grade and add sound until it holds together as one film.",
+  reel: {
+    title: "From the Studio",
+    lead: "Generated footage, directed here.",
+    clips: [
+      { src: "/media/video/banner.mp4", poster: "/media/video/poster.avif", label: "A figure in a magenta coat lying on a blue floor, seen from above", title: "Top-down fashion", note: "One saturated colour against one flat field, from directly overhead.", specs: "1280 × 720, 24 fps, 20 s" },
+      { src: "/media/home/banner.mp4", poster: "/media/home/poster.avif", label: "A city street rushing past at speed", title: "City fly-through", note: "A low, fast path between buildings, blurred along its direction so the speed is felt.", specs: "1920 × 1080, 30 fps, 10 s" },
+      { src: "/media/company/banner.mp4", poster: "/media/company/poster.avif", label: "A city crossing in black and white, seen from directly above", title: "Crossing", note: "A locked overhead view in black and white. Only the traffic moves.", specs: "1920 × 1080, 20 s" },
+      { src: "/media/studio/banner.mp4", poster: "/media/studio/poster.avif", label: "A rally car sliding around the bowl of a concrete skate park", title: "Skate park", note: "Hard afternoon sun, long shadows and a car where a car should not be.", specs: "1920 × 1080, 10 s" },
+      { src: "/media/animation/card-motion-identity.mp4", poster: "/media/studio/reel-interior.jpg", label: "A warm, wood-panelled room with a guitar and framed pictures", title: "Interior, practical light", note: "Lit only by the lamps in the scene, with a slow drift of the camera.", specs: "1280 × 720, 24 fps, 15 s" },
     ] satisfies Clip[],
   },
+  kinds: {
+    title: "What we make",
+    items: [
+      { title: "Launch films", body: "The film that introduces a product to the people it is for. One idea, shown somewhere real." },
+      { title: "Animated explainers", body: "For things that are hard to say and easy to watch: a route forming, a score settling, a process running." },
+      { title: "Reels and short loops", body: "Vertical first, with something worth watching in the opening second." },
+      { title: "Motion identity", body: "How a brand moves: one set of timings, used everywhere from a button to a title card." },
+    ],
+  },
   formats: {
-    label: "Every format",
-    title: "One idea. Every screen.",
-    lead: "Each film is framed for the place it will be watched: wide for the web, tall for stories, square for the feed.",
+    title: "One idea, framed for every screen",
+    lead: "A wide film cropped to vertical looks cropped. We frame each version for where it will be watched.",
     frames: [
-      { ratio: "16:9", where: "Website, YouTube", video: "/media/video/product-film.mp4", label: "A skateboarder splashing through a puddle, shot through a fisheye" },
-      { ratio: "9:16", where: "Reels, Shorts, stories", video: "/media/video/sport-skiing.mp4", label: "A skier carving through deep powder" },
-      { ratio: "1:1", where: "Feeds, marketplaces", video: "/media/video/sport-cycling.mp4", label: "A child in a helmet riding a bike" },
+      { ratio: "16 / 9", name: "Wide", where: "Websites and YouTube", src: "/media/research/banner.mp4", poster: "/media/research/poster.avif", label: "A strand of DNA turning slowly in the dark" },
+      { ratio: "9 / 16", name: "Tall", where: "Reels, Shorts and stories", src: "/media/video/sport-skiing.mp4", poster: undefined, label: "A snowboarder jumping from a snowy ridge" },
+      { ratio: "1 / 1", name: "Square", where: "Feeds and marketplaces", src: "/media/video/sport-cycling.mp4", poster: undefined, label: "A child in a helmet riding a bike in a skate park" },
     ],
   },
-  craft: {
-    label: "The craft behind it",
-    items: [
-      { name: "Image Generation", href: "/studio/image-generation", desc: "Image models used like a camera." },
-      { name: "Animation", href: "/studio/animation", desc: "Motion that explains." },
-      { name: "Video", href: "/studio/video", desc: "Generated and shot film, cut and graded." },
-      { name: "Web", href: "/studio/web", desc: "Sites and product interfaces." },
+  closing: { title: "What should people see first?", body: "Tell us the one thing your film has to show.", href: "/contact?topic=studio", action: "Brief a film" },
+};
+
+export const contentPage = {
+  meta: {
+    title: "Content creation: films, reels and posts for brands",
+    description: "Ongoing content for brands: launch films, reels, posts and captions planned on one calendar and made to look like they belong together. From Cosmonus Studio.",
+  },
+  title: "Something worth posting, every week.",
+  lead: "Most brands do not run out of things to say. They run out of time to make them well. We plan, shoot, generate, write and cut, on a calendar you can see.",
+  launch: {
+    title: "We did it for our own launch",
+    body: "When Happenous went live on Android, the Studio made its launch film: vertical, silent-friendly, and built from the app itself. It runs for a minute and never needs the sound on.",
+    film: { src: "/media/happenous/launch-vertical.mp4", label: "The Happenous Android launch film: app screens and city activities" },
+  },
+  plan: {
+    title: "How one idea becomes a month",
+    lead: "An example plan for a product launch. Yours will follow your brief.",
+    weeks: [
+      { title: "Week one", body: "The launch film, wide and vertical, and a still from it for everywhere else." },
+      { title: "Week two", body: "Three short reels, each answering one question people ask." },
+      { title: "Week three", body: "Product photographs in use, with captions in your voice." },
+      { title: "Week four", body: "What people responded to, made again in a new way." },
     ],
   },
-  faq: {
-    title: "Questions brands ask",
+  receive: {
+    title: "What you receive",
     items: [
-      {
-        q: "What do you need from us to start?",
-        a: "A short brief: what the product is, who it is for, where the work will be used and when you need it. Brand guidelines, work you liked and work you did not are all useful. For photography, we also need the product itself.",
-      },
-      {
-        q: "Is the video made with AI?",
-        a: "Yes. AI animated video uses generative video models alongside motion design and editing. People write the brief, choose every shot and finish the cut, and we tell you which parts are generated.",
-      },
-      {
-        q: "Is the product photography real?",
-        a: "The product is photographed for real, so what a customer sees is what they receive. Generated backgrounds or scenes are used only where you agree to them, and never to change the product itself.",
-      },
-      {
-        q: "How is a project priced?",
-        a: "Every project is quoted after the brief, from the scope: how many products, frames, films or posts, and in how many formats. You see the quote before any work starts.",
-      },
-      {
-        q: "What formats do you deliver?",
-        a: "Whatever the channels need: high-resolution stills for web and print, images sized for each marketplace and social platform, and video in 16:9, 9:16 and 1:1.",
-      },
-    ] satisfies FaqItem[],
+      { title: "A calendar", body: "What goes out, where and when, agreed before anything is made." },
+      { title: "The pieces", body: "Films, reels and posts, sized for each place they will appear." },
+      { title: "The words", body: "Captions and short copy that sound like your brand, not like a template." },
+      { title: "One look", body: "A shared grade, type and pace, so everything belongs together." },
+    ],
   },
-  cta: {
-    title: ["Let's make something", "people stop for."],
-    body: "Send a short brief about your product or brand. We will reply with how we would photograph, animate or plan it.",
-    href: "/contact?topic=studio",
-    action: "Contact the studio",
-  },
+  closing: { title: "Give your brand a rhythm.", body: "Tell us what you sell and where your people spend time.", href: "/contact?topic=studio", action: "Plan your content" },
 };

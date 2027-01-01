@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { NoteCards } from "@/components/company/NoteCards";
 import { JsonLd } from "@/components/site/JsonLd";
-import { ArticleBody } from "@/components/ui/ArticleBody";
-import { ButtonLink } from "@/components/ui/Button";
-import { MediaPanel } from "@/components/ui/MediaPanel";
-import { MonoLabel } from "@/components/ui/MonoLabel";
+import { Article } from "@/components/ui/Article";
+import { Picture } from "@/components/ui/Picture";
 import { areaHref, getNote, notes } from "@/content/research";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -36,7 +33,6 @@ export default async function ResearchNotePage({ params }: Props) {
     <>
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Company", path: "/company" },
           { name: "Research", path: "/company/research" },
           { name: note.title, path: `/company/research/${note.slug}` },
         ])}
@@ -60,45 +56,23 @@ export default async function ResearchNotePage({ params }: Props) {
           }),
         }}
       />
-      {/* Editorial header */}
-      <header className="wrap flex flex-col gap-6 pt-12 lg:pt-20">
-        <div className="flex flex-col gap-3 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/company/research" className="inline-flex min-h-11 items-center self-start fade">
-            Company / Research
-          </Link>
-          <MonoLabel dot>
-            {note.kind} · {note.area} · {note.status}
-          </MonoLabel>
-        </div>
-        <h1 className="m-0 max-w-[980px] text-[40px] leading-[1.04] font-normal tracking-[-0.025em] text-balance sm:text-[52px] lg:text-[64px]">
-          {note.title}
-        </h1>
-        <p className="m-0 max-w-[760px] text-lg leading-normal text-pretty text-ink-2 lg:text-[21px]">{note.summary}</p>
+      <header className="shell flex flex-col gap-6 pt-6 pb-12">
+        <Link href="/company/research" className="link t-small inline-flex min-h-11 items-center self-start text-dim">Research</Link>
+        <h1 className="t-h1 metal max-w-[14em] lg:!text-[clamp(48px,5.2vw,80px)]">{note.title}</h1>
+        <p className="t-lead max-w-[46ch] text-dim">{note.summary}</p>
       </header>
-
-      <div className="wrap pt-12 lg:pt-16">
-        <MediaPanel tone={note.cover.tone} label={note.cover.label} src={note.cover.image} alt={note.cover.alt} sizes="100vw" labelSize="text-[13px]" className="h-[260px] rounded-card sm:h-[400px] lg:h-[520px]" />
+      <Picture first src={note.cover.image} alt={note.cover.alt} mono className="h-[clamp(240px,56svh,600px)]" />
+      <div className="shell grid12 gap-y-8 pt-[clamp(40px,6vw,96px)]">
+        <dl className="t-small flex flex-wrap gap-x-10 gap-y-4 self-start lg:sticky lg:top-28 lg:col-span-3 lg:flex-col">
+          <div><dt className="text-dim">Status</dt><dd>{note.status}</dd></div>
+          <div><dt className="text-dim">Kind</dt><dd>{note.kind}</dd></div>
+          <div><dt className="text-dim">Area</dt><dd><Link href={areaHref[note.area]} className="link">{note.area}</Link></dd></div>
+        </dl>
+        <article className="lg:col-span-8 lg:col-start-5"><Article sections={note.body} /></article>
       </div>
-
-      {/* Body: a narrow meta column beside the text, so the reading column keeps its width.
-          Off the thirds deliberately — a one-word label does not earn a third of the page. */}
-      <article className="wrap flex flex-col gap-10 pt-14 lg:flex-row lg:gap-10 lg:pt-20">
-        <aside className="flex flex-col gap-1.5 lg:w-[168px] lg:shrink-0">
-          <MonoLabel>Area</MonoLabel>
-          <Link href={areaHref[note.area]} className="row inline-flex min-h-11 items-center self-start text-base font-medium">
-            <span className="rowname">{note.area}</span>
-          </Link>
-        </aside>
-        <ArticleBody sections={note.body} />
-      </article>
-
-      {/* More research */}
-      <section className="wrap sec flex flex-col gap-8 pb-[120px]">
-        <MonoLabel>More research</MonoLabel>
-        <NoteCards notes={more} />
-        <ButtonLink href="/company/research" variant="secondary" className="self-start">
-          All research
-        </ButtonLink>
+      <section className="shell sec">
+        <h2 className="t-h2 mb-10">More research</h2>
+        <ul className="list-none border-b border-line p-0">{more.map((m) => <li key={m.slug}><Link href={`/company/research/${m.slug}`} className="group grid gap-x-8 gap-y-1.5 border-t border-line py-6 md:grid-cols-2"><span className="t-h3 link">{m.title}</span><span className="t-body text-dim">{m.summary}</span></Link></li>)}</ul>
       </section>
     </>
   );

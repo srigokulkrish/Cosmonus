@@ -17,7 +17,8 @@ const sections: LegalSection[] = [
     body: (
       <p>
         This website describes the work of {site.legal}. It is here to inform. Reading it or writing to us does not create an
-        agreement to provide any product or service.
+        agreement to provide any product or service. Design, development and Studio work begins only once we have both agreed a
+        written scope and quote.
       </p>
     ),
   },
@@ -77,10 +78,9 @@ const sections: LegalSection[] = [
 export default function TermsPage() {
   return (
     <LegalPage
-      label="Legal"
       title="Terms"
       lead="The short version: this site describes our work, our products have their own terms, and we would rather you ask than guess."
-      updated="19 September 2026"
+      updated="1 January 2027"
       sections={sections}
     />
   );

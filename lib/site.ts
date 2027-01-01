@@ -1,104 +1,75 @@
-// Navigation data, ported from menuData in raw/handoff/design/Main.dc.html.
-// The mega menu, mobile menu, footer and "More in …" strips all read from here.
+// The site's map and constants. The header, mobile menu, footer, sitemap and voice agent all read from here.
 
-export type MenuLink = {
-  name: string;
+export type MenuLink = { name: string; href: string; desc: string };
+export type MenuId = "products" | "services" | "studio" | "company";
+export type Menu = {
+  id: MenuId;
+  label: string;
   href: string;
+  /** What the division is, in a sentence. */
   desc: string;
-  /** Product links only: brand colour key and a one-line pitch for the large menu card. */
-  brand?: "stayonmap" | "happenous";
-  blurb?: string;
+  /** Names the overview page in the open menu. Company has none: its first link is About. */
+  overview?: string;
+  links: MenuLink[];
 };
-export type MenuId = "studio" | "product" | "company" | "intelligence" | "agents";
-export type Menu = { id: MenuId; label: string; href: string; title: string; desc: string; links: MenuLink[]; inNav?: boolean };
 
+// Products stay at /product: the old site's /products was permanently redirected there, and browsers remember that, so
+// sending /product back to /products would trap returning visitors in a loop.
 export const menus: Menu[] = [
   {
-    id: "product",
+    id: "products",
+    label: "Products",
     href: "/product",
-    label: "Product",
-    title: "Products for the physical world",
-    desc: "Two products, both built on the idea that software should know where you are and what is around you.",
+    desc: "Technology we build and own.",
+    overview: "All products",
     links: [
-      {
-        name: "StayOnMap",
-        href: "/product/stayonmap",
-        desc: "Rent with intelligence",
-        brand: "stayonmap",
-        blurb: "Helping people find their home. Broker-free rentals on a map; owners and tenants talk directly, with no commission.",
-      },
-      {
-        name: "Happenous",
-        href: "/product/happenous",
-        desc: "Life happens outside the feed",
-        brand: "happenous",
-        blurb: "Helping people stay connected with the activities they love, and the people nearby who do them. Live on Android.",
-      },
+      { name: "StayOnMap", href: "/product/stayonmap", desc: "Find a home on the map, without a broker" },
+      { name: "Happenous", href: "/product/happenous", desc: "Find something to do nearby, and people to do it with" },
     ],
   },
   {
-    id: "intelligence",
-    href: "/intelligence",
-    label: "Intelligence",
-    title: "Real-world intelligence",
-    desc: "How our systems understand place, trust and context.",
+    id: "services",
+    label: "Services",
+    href: "/services",
+    desc: "Digital products and intelligent systems we design and develop.",
+    overview: "All services",
     links: [
-      { name: "Spatial Intelligence", href: "/intelligence/spatial", desc: "Where things are, and why it matters" },
-      { name: "Trust Score", href: "/intelligence/trust-score", desc: "A readable signal of reliability" },
-    ],
-  },
-  {
-    id: "agents",
-    href: "/agents",
-    label: "Agents",
-    title: "Systems that act",
-    desc: "From understanding to finished work, with a person able to check the result.",
-    links: [
-      { name: "Workflow Agents", href: "/agents/workflow", desc: "One task, start to finish" },
-      { name: "Automation", href: "/agents/automation", desc: "Routine work, handled reliably" },
-      { name: "Experiments", href: "/agents/experiments", desc: "Prototypes and open questions" },
-      { name: "Conventional & Multi-tool Systems", href: "/agents/systems", desc: "Classic software and many-tool agents" },
-    ],
-  },
-  {
-    id: "company",
-    href: "/company",
-    label: "Company",
-    title: "Cosmonus",
-    desc: "Who we are, what we are learning, how we make things, and how to join us.",
-    links: [
-      { name: "About", href: "/company/about", desc: "Who we are and why" },
-      { name: "Research", href: "/company/research", desc: "What we are learning" },
-      { name: "Blog", href: "/company/blog", desc: "Ideas explained in plain language" },
-      { name: "Careers", href: "/company/careers", desc: "Work on the real world" },
-      { name: "Studio", href: "/studio", desc: "Photography, AI video and content for brands" },
+      { name: "Design", href: "/services/design", desc: "Product, interface and digital experience design" },
+      { name: "Development", href: "/services/development", desc: "Websites, web and mobile apps, custom software" },
+      { name: "Intelligence", href: "/services/intelligence", desc: "AI integration, automation and agents" },
     ],
   },
   {
     id: "studio",
-    href: "/studio",
     label: "Studio",
-    /** Not in the header or footer (yet); linked from Company. Since 2026-12-31 the studio takes on brand work. */
-    inNav: false,
-    title: "The studio",
-    desc: "Product photography, AI animated video and content creation for brands, from the studio that makes our own products.",
+    href: "/studio",
+    desc: "Creative production and visual experiences for brands.",
+    overview: "The Studio",
     links: [
-      { name: "Web", href: "/studio/web", desc: "How we design our product interfaces" },
-      { name: "Animation", href: "/studio/animation", desc: "Motion inside our products" },
-      { name: "Image Generation", href: "/studio/image-generation", desc: "How we make our imagery" },
-      { name: "Video", href: "/studio/video", desc: "How we make our product films" },
+      { name: "Photography", href: "/studio/photography", desc: "Product photography and generated imagery" },
+      { name: "Animation and video", href: "/studio/animation", desc: "Animated films, launch films and short loops" },
+      { name: "Content creation", href: "/studio/content", desc: "Films, reels and posts in your brand's voice" },
+    ],
+  },
+  {
+    id: "company",
+    label: "Company",
+    href: "/company/about",
+    desc: "Who we are, what we are learning, and how to join us.",
+    links: [
+      { name: "About", href: "/company/about", desc: "Who we are and how we think" },
+      { name: "Research", href: "/company/research", desc: "What we are learning, and how far it has got" },
+      { name: "Blog", href: "/company/blog", desc: "AI engineering in plain language" },
+      { name: "Careers", href: "/company/careers", desc: "Work on the real world" },
     ],
   },
 ];
 
-/** The menus shown in the header and footer, in order. Studio is left out; see its `inNav`. */
-export const navMenus = menus.filter((m) => m.inNav !== false);
-
-/** Which menu a pathname belongs to (highlights that label in the nav on inner pages). Studio pages sit under Company. */
+/** Which menu a path belongs to, so the header can mark it. The research areas sit under Company. */
 export function menuForPath(pathname: string): MenuId | null {
   const seg = pathname.split("/")[1];
-  if (seg === "studio") return "company";
-  return (navMenus.find((m) => m.id === seg)?.id ?? null) as MenuId | null;
+  const map: Record<string, MenuId> = { product: "products", services: "services", studio: "studio", company: "company", intelligence: "company", agents: "company" };
+  return map[seg] ?? null;
 }
 
 export const site = {
@@ -108,7 +79,7 @@ export const site = {
   tagline: "Building Real-World Intelligence.",
   legal: "Cosmonus Pvt Ltd",
   description:
-    "Cosmonus is an independent technology company. We build our own products — StayOnMap and Happenous — and research systems that understand the physical world: where things are, what they mean, and what to do next.",
+    "Cosmonus is an independent technology company. We build our own products, StayOnMap and Happenous, design and develop digital products and intelligent systems for businesses, and make photography, film and content in our Studio.",
   contactEmail: "hello@cosmonus.com",
   /** SEO facts carried over from the original cosmonus.com's tags and structured data. */
   twitter: "@cosmonus",
@@ -121,6 +92,12 @@ export const site = {
     "trust score",
     "AI agents",
     "workflow agents",
+    "product design",
+    "web and mobile app development",
+    "custom software development",
+    "AI integration",
+    "product photography",
+    "AI animated video",
     "StayOnMap",
     "broker-free rentals",
     "map-based rental search",

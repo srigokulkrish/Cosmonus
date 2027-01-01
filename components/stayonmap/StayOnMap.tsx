@@ -1,6 +1,5 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
-import { MonoLabel } from "@/components/ui/MonoLabel";
 import { ICONS, type IconName } from "./icons";
 import "./stayonmap.css";
 
@@ -52,19 +51,7 @@ export function Sx({ children, className = "", id, as: Tag = "div" }: { children
   );
 }
 
-function Head({ label, title, lead }: { label?: string; title: Headline; lead?: ReactNode }) {
-  return (
-    <div className="flex max-w-[760px] flex-col items-start gap-4">
-      {label && <MonoLabel dot>{label}</MonoLabel>}
-      <h2 className="m-0 text-[34px] leading-[1.08] text-balance text-[var(--s-900)] lg:text-[48px]">
-        {title[0]} <em className="text-[var(--brand-600)] not-italic">{title[1]}</em>
-      </h2>
-      {lead && <p className="m-0 max-w-[620px] text-lg leading-normal text-pretty text-[var(--s-500)]">{lead}</p>}
-    </div>
-  );
-}
-
-function Example({ children = "Example" }: { children?: ReactNode }) {
+export function Example({ children = "Example" }: { children?: ReactNode }) {
   return (
     <span className="example" aria-hidden="true">
       {children}
@@ -339,7 +326,7 @@ export function ChatPanel({ agreement = true }: { agreement?: boolean }) {
   );
 }
 
-function FilterChips() {
+export function FilterChips() {
   return (
     <div className="chips">
       <span className="chip on">
@@ -353,7 +340,7 @@ function FilterChips() {
   );
 }
 
-function SearchBar() {
+export function SearchBar() {
   return (
     <div className="searchbar">
       <Icon name="map-pin" /> Search a city, area or landmark
@@ -424,26 +411,6 @@ export function SceneTile({ scene, tone = "warm", label }: { scene: Scene; tone?
   );
 }
 
-export function SceneCards({ title, label, lead, cards, numbered = false, id }: { title: Headline; label?: string; lead?: string; cards: TileItem[]; numbered?: boolean; id?: string }) {
-  return (
-    <Sx as="section" id={id} className="wrap sec flex scroll-mt-20 flex-col gap-12">
-      <Head label={label} title={title} lead={lead} />
-      <ol className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {cards.map((c, i) => (
-          <li key={c.title} className="flex flex-col gap-4">
-            <SceneTile scene={c.scene} tone={c.tone} label={c.label} />
-            <div className="flex flex-col gap-2">
-              {numbered && <span className="font-[family-name:var(--sx-mono)] text-sm font-semibold text-[var(--brand-700)]">{String(i + 1).padStart(2, "0")}</span>}
-              <h3 className="m-0 text-[22px] leading-[1.2] text-[var(--s-900)]">{c.title}</h3>
-              <p className="m-0 text-base leading-normal text-pretty text-[var(--s-500)]">{c.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Sx>
-  );
-}
-
 /* ================================================================ hero */
 
 export type HeroContent = {
@@ -456,50 +423,6 @@ export type HeroContent = {
   figure: string;
 };
 
-export function StayOnMapHero({ c }: { c: HeroContent }) {
-  return (
-    <section className="sx-band">
-      <Sx className="wrap sx-hero">
-        <div>
-          <span className="eyebrow">
-            <i /> {c.eyebrow}
-          </span>
-          <h1>
-            {c.title[0]} <em>{c.title[1]}</em>
-          </h1>
-          <p className="sub">{c.lead}</p>
-          <div className="actions">
-            <a className="btn primary" href={c.primary.href} target="_blank" rel="noopener">
-              {c.primary.label} <Icon name="arrow-right" />
-            </a>
-            <a className="btn ghost" href={c.secondary.href}>
-              {c.secondary.label}
-            </a>
-          </div>
-          <p className="facts">
-            {c.facts.map((f) => (
-              <span key={f}>
-                <Icon name="check" /> {f}
-              </span>
-            ))}
-          </p>
-        </div>
-        <figure className="stage m-0" role="img" aria-label={c.figure}>
-          <DrawnMap me={{ x: 46, y: 52 }} />
-          <div className="top" aria-hidden="true">
-            <SearchBar />
-            <FilterChips />
-          </div>
-          <div className="float" aria-hidden="true">
-            <ListingCard />
-          </div>
-          <Example>Example listings</Example>
-        </figure>
-      </Sx>
-    </section>
-  );
-}
-
 /* ================================================================ split sections with a drawn panel */
 
 export type PanelSection = {
@@ -511,66 +434,7 @@ export type PanelSection = {
   link?: { href: string; action: string };
 };
 
-/** Copy on one side, a drawn StayOnMap panel on a tinted stage on the other. */
-export function PanelSplit({ c, panel, flip = false, tone = "warm" }: { c: PanelSection; panel: "facts" | "score"; flip?: boolean; tone?: "jade" | "warm" }) {
-  return (
-    <Sx as="section" className="wrap sec grid grid-cols-1 items-start gap-x-10 gap-y-12 lg:grid-cols-2">
-      <div className={`flex flex-col gap-8 ${flip ? "lg:order-2" : ""}`}>
-        <Head label={c.label} title={c.title} lead={c.lead} />
-        <ul className="flex flex-col border-b border-line">
-          {c.points.map((p) => (
-            <li key={p.title} className="flex flex-col gap-1 border-t border-line py-4">
-              <b className="text-base font-semibold text-[var(--s-800)]">{p.title}</b>
-              <span className="text-[15px] leading-normal text-pretty text-[var(--s-500)]">{p.body}</span>
-            </li>
-          ))}
-        </ul>
-        {c.link && (
-          <a className="inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--brand-700)] hover:underline" href={c.link.href}>
-            {c.link.action} <Icon name="arrow-right" />
-          </a>
-        )}
-      </div>
-      <div className={`sx-vis ${tone} !h-auto min-h-[520px] py-10 lg:sticky lg:top-24`} role="img" aria-label={c.figure}>
-        {panel === "facts" ? <FactPanel /> : <StayScorePanel />}
-        <Example />
-      </div>
-    </Sx>
-  );
-}
-
 /* ================================================================ closing band */
 
 export type CloseContent = { title: string; body: string; href: string; action: string };
 
-export function Close({ c }: { c: CloseContent }) {
-  return (
-    <section className="frame py-5">
-      <Sx className="sx-close px-6 py-16 md:px-[6.25%] lg:py-28">
-        <DrawnMap
-          pins={[
-            { x: 58, y: 30, type: "apartment", label: "₹18K · 2BHK" },
-            { x: 74, y: 52, type: "apartment", label: "₹24K · 3BHK", sel: true },
-            { x: 88, y: 28, type: "pg", label: "₹8.5K" },
-            { x: 66, y: 76, type: "house", label: "₹32K" },
-            { x: 90, y: 72, type: "short", label: "₹2.2K" },
-          ]}
-          clusters={[{ x: 82, y: 88, count: 6 }]}
-        />
-        <div className="shade" />
-        <span className="example" style={{ left: "auto", right: 12 }}>
-          Example listings
-        </span>
-        <div className="copy">
-          <h2>{c.title}</h2>
-          <p>{c.body}</p>
-          <div className="actions">
-            <a className="btn primary" href={c.href} target="_blank" rel="noopener">
-              {c.action} <Icon name="arrow-right" />
-            </a>
-          </div>
-        </div>
-      </Sx>
-    </section>
-  );
-}

@@ -34,18 +34,21 @@ const sections: LegalSection[] = [
           browser has asked your permission, and it closes the microphone when the conversation ends.
         </p>
         <p>
-          Your browser turns your speech into text. Some browsers, including Chrome, send the audio to their own speech service
-          to do this. If your browser cannot, a short recording of what you said goes through our server to Google&apos;s Gemini
-          API instead. We do not keep it.
+          Your browser turns your speech into text where it can. Some browsers, including Chrome, send the audio to their own
+          speech service to do this. If your browser cannot, or returns no words, a short recording of what you said (20 seconds
+          at most) goes through our server to Google&apos;s Gemini API instead. This can happen on phones as well as computers. We do
+          not keep the recording.
         </p>
         <p>
-          The text of the conversation goes through our server to Google&apos;s Gemini API, which writes the reply. Google may use
+          The text of the conversation goes through our server to Google&apos;s Gemini API, which writes the reply, and the reply is sent back to
+          Gemini to be read aloud. If that voice is unavailable, your device&apos;s own voice is used. Google may use
           these conversations, including recordings, to improve its products, and people at Google may review them. Please do not share private or confidential
           details with the assistant.
         </p>
         <p>
-          We do not store conversations. The transcript stays in your browser tab and disappears when you close or reload it. To
-          prevent abuse, our server briefly counts requests by IP address in memory.
+          We do not store conversations. Each message is sent with the recent part of the conversation, so the
+          assistant can follow it. The transcript itself stays in your browser tab and disappears when you close or reload it. To
+          prevent abuse, our server counts requests by IP address in memory for up to a day, and writes none of them down.
         </p>
       </>
     ),
@@ -103,7 +106,6 @@ const sections: LegalSection[] = [
 export default function PrivacyPage() {
   return (
     <LegalPage
-      label="Legal"
       title="Privacy"
       lead="This site is here to describe our work, not to watch you read it. Here is exactly what it does and does not collect."
       updated="1 January 2027"

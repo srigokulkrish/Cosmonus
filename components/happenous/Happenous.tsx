@@ -1,8 +1,6 @@
 import { Inter, Outfit } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
-import { MonoLabel } from "@/components/ui/MonoLabel";
 import { ICONS, type IconName } from "./icons";
-import { Statement } from "./Statement";
 import "./happenous.css";
 
 /**
@@ -60,18 +58,6 @@ function Crew({ people, more, small = true }: { people: Person[]; more?: number;
   );
 }
 
-function Head({ label, title, lead, dark = false }: { label?: string; title: Headline; lead?: ReactNode; dark?: boolean }) {
-  return (
-    <div className="flex max-w-[760px] flex-col items-start gap-4">
-      {label && <MonoLabel dot>{label}</MonoLabel>}
-      <h2 className="m-0 text-[36px] leading-[1.05] tracking-[-0.03em] text-balance lg:text-[52px]">
-        {title[0]} <em className="text-[var(--brand)] not-italic">{title[1]}</em>
-      </h2>
-      {lead && <p className={`m-0 max-w-[620px] text-lg leading-normal text-pretty ${dark ? "soft" : "text-[var(--n-500)]"}`}>{lead}</p>}
-    </div>
-  );
-}
-
 /* ================================================================ hero */
 
 export type HeroContent = {
@@ -106,7 +92,7 @@ const picks: { c: Colour; icon: IconName; title: string; when: string; crew: Per
   { c: "sky", icon: "bike", title: "Sunday ride along the coast", when: "Sun, meet 5:15 · ride 5:30–8:00 AM", crew: [P.A, P.V, P.J, P.M], more: 3, going: "7 going", where: "~6 km" },
 ];
 
-function Phone() {
+export function Phone() {
   return (
     <div className="phone" aria-hidden="true">
       <div className="screen">
@@ -190,30 +176,12 @@ const bubbles: { c: Colour; icon: IconName; label: string; small: string; crew?:
   { c: "blush", icon: "hand", label: "Pottery", small: "Sat · 1 spot left", style: { left: "56%", top: "91%" } },
 ];
 
-export function HappenousHero({ c }: { c: HeroContent }) {
+/** The drawn phone in its world: a map, and the things happening around it. */
+export function HappenousWorld({ label, bare = false }: { label: string; bare?: boolean }) {
   return (
-    <section className="hx-band">
-      <Hx className="wrap hx-hero">
-        <div>
-          <span className="eyebrow">
-            <Icon name="map-pin" /> {c.eyebrow}
-          </span>
-          <h1>
-            {c.title[0]} <em>{c.title[1]}</em>
-          </h1>
-          <p className="sub">{c.lead}</p>
-          <div className="actions">
-            <a className="btn primary" href={c.primary.href} target="_blank" rel="noopener">
-              {c.primary.label} <Icon name="arrow-right" />
-            </a>
-            <a className="btn ghost" href={c.secondary.href}>
-              {c.secondary.label}
-            </a>
-          </div>
-          <p className="fine2">{c.fine}</p>
-        </div>
-        <figure className="world m-0" role="img" aria-label={c.figure}>
-          <svg className="world-map" viewBox="0 0 600 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <Hx>
+        <figure className={`world m-0${bare ? " bare" : ""}`} role="img" aria-label={label}>
+          {!bare && <svg className="world-map" viewBox="0 0 600 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <rect width="600" height="620" rx="32" fill="#f6efe6" />
             <path d="M560 0 C 540 140, 590 260, 556 380 S 580 560, 600 620 L 600 0 Z" fill="var(--sky)" opacity="0.7" />
             <path d="M40 390 C 90 360, 150 380, 150 430 S 90 500, 50 480 S 0 420, 40 390 Z" fill="var(--mint)" opacity="0.8" />
@@ -239,12 +207,14 @@ export function HappenousHero({ c }: { c: HeroContent }) {
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
             />
-          </svg>
+          </svg>}
+          {!bare && (<>
           <span className="adot c-sun" style={{ left: "6%", top: "31%" }} aria-hidden="true" />
           <span className="adot c-grass" style={{ left: "12%", top: "88%" }} aria-hidden="true" />
           <span className="adot c-lav" style={{ left: "88%", top: "8%" }} aria-hidden="true" />
           <span className="adot c-sky" style={{ left: "93%", top: "78%" }} aria-hidden="true" />
           <span className="mpin" style={{ left: "91%", top: "47%" }} aria-hidden="true" />
+          </>)}
           <Phone />
           {bubbles.map((b, i) => (
             <div key={b.label} className={`wb${b.right ? " r" : ""}`} style={{ ...b.style, ["--i" as string]: i }} aria-hidden="true">
@@ -258,8 +228,7 @@ export function HappenousHero({ c }: { c: HeroContent }) {
             </div>
           ))}
         </figure>
-      </Hx>
-    </section>
+    </Hx>
   );
 }
 
@@ -459,27 +428,6 @@ export function SceneTile({ scene, colour, size = "md", label }: { scene: Scene;
 export type TileItem = { title: string; body: string; scene: Scene; colour?: Colour; label: string };
 
 /** Three (or four) tiles on the thirds, each a drawn scene with a title and a line under it. */
-export function SceneCards({ title, label, lead, cards, numbered = false, id }: { title: Headline; label?: string; lead?: string; cards: TileItem[]; numbered?: boolean; id?: string }) {
-  const four = cards.length === 4;
-  return (
-    <Hx as="section" id={id} className="wrap sec flex scroll-mt-20 flex-col gap-12">
-      <Head label={label} title={title} lead={lead} />
-      <ol className={`grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 ${four ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-        {cards.map((c, i) => (
-          <li key={c.title} className="flex flex-col gap-4">
-            <SceneTile scene={c.scene} colour={c.colour} size={four ? "sm" : "md"} label={c.label} />
-            <div className="flex flex-col gap-2">
-              {numbered && <span className="step-n">{String(i + 1).padStart(2, "0")}</span>}
-              <h3 className="m-0 text-[22px] leading-[1.2]">{c.title}</h3>
-              <p className="m-0 text-base leading-normal text-pretty text-[var(--n-500)]">{c.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </Hx>
-  );
-}
-
 export type HappeningContent = {
   label: string;
   title: Headline;
@@ -491,46 +439,6 @@ export type HappeningContent = {
   note: string;
 };
 
-export function Happening({ c }: { c: HappeningContent }) {
-  return (
-    <Hx as="section" className="wrap sec flex flex-col gap-12">
-      <div className="grid grid-cols-1 gap-x-5 gap-y-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <Head label={c.label} title={c.title} lead={c.lead} />
-        </div>
-        <ul className="flex flex-col border-b border-line lg:pt-10">
-          {c.points.map((p) => (
-            <li key={p} className="border-t border-line py-3.5 text-base leading-normal text-pretty text-ink-2">
-              {p}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="hx-canvas" role="list" aria-label="Examples of Activities">
-        {c.examples.map((a) => (
-          <div key={a.title} role="listitem">
-            <ActivityCard a={a} />
-          </div>
-        ))}
-      </div>
-      <p className="note">
-        <Icon name="info" /> {c.note}
-      </p>
-      <ul className="cats2" aria-label="Some of the interests">
-        {c.categories.map((k) => (
-          <li key={k.name} className={`c-${k.c}`}>
-            <i>
-              <Icon name={k.icon} />
-            </i>
-            {k.name}
-          </li>
-        ))}
-        <li className="more">{c.more}</li>
-      </ul>
-    </Hx>
-  );
-}
-
 export type CheckInContent = {
   label: string;
   title: Headline;
@@ -541,28 +449,11 @@ export type CheckInContent = {
   under: string;
 };
 
-export function CheckIn({ c }: { c: CheckInContent }) {
+/** Checking in, drawn: the Host's code, entered, and the Crew who are here. */
+export function CheckInDemo({ label }: { label: string }) {
   return (
-    <section className="frame py-5">
-      <Hx className="hx-night grid grid-cols-1 items-center gap-12 px-6 py-14 md:px-[6.25%] lg:grid-cols-2 lg:py-24">
-        <div className="flex flex-col gap-8">
-          <Head label={c.label} title={c.title} lead={c.lead} dark />
-          <ul className="ci-facts">
-            {c.facts.map((f) => (
-              <li key={f.title}>
-                <Icon name={f.icon} />
-                <span>
-                  <b>{f.title}</b>
-                  <small>{f.body}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="limit">
-            <strong>{c.limit.strong}</strong> {c.limit.body}
-          </p>
-        </div>
-        <div className="ci-demo" role="img" aria-label={c.figure}>
+    <Hx>
+        <div className="ci-demo" role="img" aria-label={label}>
           <div className="ci-card" aria-hidden="true">
             <h3>Check in</h3>
             <p>Scan the Host&rsquo;s QR, or type the six characters under it.</p>
@@ -607,10 +498,8 @@ export function CheckIn({ c }: { c: CheckInContent }) {
               <b>5 of 5</b>here
             </div>
           </div>
-          <p className="soft mt-4 text-[13px]">{c.under}</p>
-        </div>
-      </Hx>
-    </section>
+          </div>
+    </Hx>
   );
 }
 
@@ -625,19 +514,10 @@ const hostBubbles: { c: Colour; icon: IconName; label: string; style: CSSPropert
   { c: "lav", icon: "book-open", label: "Books", style: { right: "8%", bottom: "6%" } },
 ];
 
-export function Host({ c }: { c: HostContent }) {
+/** The Host's first step, drawn. */
+export function HostDemo({ label }: { label: string }) {
   return (
-    <Hx as="section" className="wrap sec grid grid-cols-1 items-center gap-x-5 gap-y-12 lg:grid-cols-2">
-      <div className="flex flex-col gap-8">
-        <Head label={c.label} title={c.title} lead={c.lead} />
-        <ul className="flex flex-col border-b border-line">
-          {c.points.map((p) => (
-            <li key={p} className="border-t border-line py-3.5 text-base leading-normal text-pretty text-ink-2">
-              {p}
-            </li>
-          ))}
-        </ul>
-      </div>
+    <Hx>
       <div className="hs-stage">
         <ul className="hs-bubs" aria-hidden="true">
           {hostBubbles.map((b) => (
@@ -651,7 +531,7 @@ export function Host({ c }: { c: HostContent }) {
             </li>
           ))}
         </ul>
-        <div className="composer" role="img" aria-label={c.figure}>
+        <div className="composer" role="img" aria-label={label}>
           <div className="top" aria-hidden="true">
             <b>Host something</b>
             <span>1 of 3</span>
@@ -697,25 +577,3 @@ export function Host({ c }: { c: HostContent }) {
 
 export type CloseContent = { quiet: string; loud: Headline; title: string; body: string; href: string; action: string };
 
-/** The Happenous site's closing statement, then where to get the app. */
-export function Close({ c }: { c: CloseContent }) {
-  return (
-    <section className="frame py-5">
-      <Hx className="flex flex-col gap-14 rounded-[20px] bg-[var(--paper-deep)] px-6 py-16 md:px-[6.25%] lg:py-24">
-        <Statement quiet={c.quiet} loud={c.loud} />
-        <p className="sr-only">
-          {c.quiet} {c.loud.join(" ")}
-        </p>
-        <div className="flex flex-col items-start gap-6 border-t border-[var(--border-default)] pt-10 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex max-w-[640px] flex-col gap-3">
-            <h2 className="m-0 text-[32px] leading-[1.1] lg:text-[40px]">{c.title}</h2>
-            <p className="m-0 text-lg leading-normal text-pretty text-[var(--n-700)]">{c.body}</p>
-          </div>
-          <a className="btn primary shrink-0" href={c.href} target="_blank" rel="noopener">
-            {c.action} <Icon name="arrow-right" />
-          </a>
-        </div>
-      </Hx>
-    </section>
-  );
-}

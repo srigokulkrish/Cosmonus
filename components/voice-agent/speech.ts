@@ -27,7 +27,10 @@ export function recognitionClass(): RecognitionClass | undefined {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition;
 }
 
-/** Phones let one thing hold the microphone: opening our own stream there leaves speech recognition deaf. */
+/**
+ * Phones let one thing hold the microphone: opening our own stream there leaves speech recognition deaf. So on a phone
+ * recognition goes first, alone, and our own recording takes over if it returns nothing.
+ */
 export const sharesMicrophone = () => !window.matchMedia("(pointer: coarse)").matches;
 
 /** The microphone's live frequencies, in 16 bands from 90 Hz to 7 kHz (the range of a voice). */
@@ -38,21 +41,25 @@ export class Microphone {
   private source?: MediaStreamAudioSourceNode;
   private bins = new Uint8Array(0);
 
+  /** Open and really delivering sound: a headset unplugged or a call taken ends the track without telling anyone. */
   get open() {
-    return !!this.analyser;
+    return !!this.analyser && this.ctx?.state === "running" && this.stream?.getAudioTracks()[0]?.readyState === "live";
   }
 
   /** Asks for permission; throws the browser's own error when refused or missing. `keep` holds it open for the orb. */
   async start(stillWanted: () => boolean, keep: boolean) {
     if (this.open) return;
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    this.stop();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     if (!stillWanted() || !keep) {
       stream.getTracks().forEach((t) => t.stop());
       return;
     }
     this.stream = stream;
     this.ctx = new AudioContext();
-    void this.ctx.resume();
+    // Some browsers start it asleep, and a sleeping context hears nothing. Do not wait for ever for one that stays asleep.
+    await Promise.race([this.ctx.resume(), new Promise((r) => setTimeout(r, 1500))]);
+    if (!stillWanted() || !this.ctx) return this.stop();
     this.analyser = this.ctx.createAnalyser();
     this.analyser.fftSize = 1024;
     this.analyser.smoothingTimeConstant = 0.55;
@@ -88,7 +95,7 @@ export class Microphone {
 
   stop() {
     this.stream?.getTracks().forEach((t) => t.stop());
-    void this.ctx?.close();
+    void this.ctx?.close().catch(() => {});
     this.stream = this.ctx = this.analyser = this.source = undefined;
   }
 }

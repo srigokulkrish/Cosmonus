@@ -13,7 +13,11 @@ const WORKLET = `try{registerProcessor("utterance",class extends AudioWorkletPro
 constructor(){super();this.b=new Float32Array(2048);this.n=0}
 process(i){const c=i[0][0];if(c){this.b.set(c,this.n);this.n+=c.length;if(this.n>=2048){this.port.postMessage(this.b.slice());this.n=0}}return true}})}catch{}`;
 
-export type Heard = { audio: string } | null;
+/** A microphone that sends nothing at all this long after opening is not working. */
+const DEAF_MS = 2500;
+
+/** The recording, null when nobody spoke, or "deaf" when no sound arrived from the microphone at all. */
+export type Heard = { audio: string } | "deaf" | null;
 
 export class Utterance {
   private node?: AudioWorkletNode;
@@ -23,15 +27,17 @@ export class Utterance {
   private quiet = 0;
   private waited = 0;
   private closed = false;
+  private watchdog = 0;
   /** True once someone has clearly started to speak. */
   speaking = false;
 
-  /** `onDone` fires once: with the audio, or with null when nobody spoke. */
+  /** `onDone` fires once, when the sentence ends or it is clear that none is coming. */
   constructor(
     private ctx: AudioContext,
     private source: AudioNode,
     private onDone: (heard: Heard) => void,
   ) {
+    this.watchdog = window.setTimeout(() => this.report("deaf"), DEAF_MS);
     void this.open();
   }
 
@@ -46,12 +52,13 @@ export class Utterance {
       this.node.port.onmessage = (e: MessageEvent<Float32Array>) => this.hear(e.data);
       this.source.connect(this.node);
     } catch {
-      this.finish();
+      this.report("deaf");
     }
   }
 
   private hear(chunk: Float32Array) {
     if (this.closed) return;
+    clearTimeout(this.watchdog);
     const ms = (chunk.length / this.ctx.sampleRate) * 1000;
     let sum = 0;
     for (const v of chunk) sum += v * v;
@@ -81,14 +88,18 @@ export class Utterance {
 
   /** Ends now and reports what there is. */
   finish() {
+    if (!this.closed) this.report(this.speaking ? { audio: this.wav() } : null);
+  }
+
+  private report(heard: Heard) {
     if (this.closed) return;
-    const heard = this.speaking ? { audio: this.wav() } : null;
     this.cancel();
     this.onDone(heard);
   }
 
   cancel() {
     this.closed = true;
+    clearTimeout(this.watchdog);
     if (this.node) {
       this.node.port.onmessage = null;
       this.source.disconnect(this.node);

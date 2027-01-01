@@ -1,62 +1,72 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/site/JsonLd";
-import { BehindLens } from "@/components/studio/BehindLens";
-import { Carousel, Slide } from "@/components/studio/Carousel";
-import { Formats } from "@/components/studio/Formats";
-import { Manifesto } from "@/components/studio/Manifesto";
-import { Pipeline } from "@/components/studio/Pipeline";
-import { ServiceList } from "@/components/studio/ServiceList";
-import { ServiceStack } from "@/components/studio/ServiceStack";
-import { Craft, StudioCta, StudioFaq } from "@/components/studio/StudioClose";
-import { StudioHero } from "@/components/studio/StudioHero";
-import { LoopVideo } from "@/components/ui/LoopVideo";
-import { studioPage as c } from "@/content/studio";
-import { posterFor } from "@/lib/media";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { Gallery } from "@/components/studio/Gallery";
+import { selected } from "@/components/studio/works";
+import { Closing, Faq, Head, Steps } from "@/components/ui/Blocks";
+import { ButtonLink } from "@/components/ui/Button";
+import { Film } from "@/components/ui/Film";
+import { Picture } from "@/components/ui/Picture";
+import { photos, studioPage as c } from "@/content/studio";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: c.meta.title, description: c.meta.description, path: "/studio" });
+export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/studio" });
 
-/**
- * Studio landing — the one dark page on the site (owner, 2026-12-31: "a whole new dimension … a creative studio
- * with AI"). Hero film → manifesto → the photographer with the camera → giant service list → stacked service cards → photo carousel with exposure
- * settings → how AI and people share the work → video carousel → three formats → practice pages → FAQ → closing
- * panel. Every image and video appears once (owner rule).
- */
 export default function StudioPage() {
+  const [photo, film, content] = c.disciplines;
   return (
-    <div className="studio-dark bg-footer text-white">
+    <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Studio", path: "/studio" }])} />
-      <StudioHero {...c.hero} poster={posterFor(c.hero.video)} href={c.cta.href} action={c.cta.action} />
-      <Manifesto {...c.manifesto} />
-      <BehindLens {...c.lens} />
-      <ServiceList label={c.services.label} items={c.services.items} />
-      <ServiceStack items={c.services.items} />
+      <JsonLd data={faqJsonLd(c.faq)!} />
+      <header className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden">
+        <Film first src="/media/video/banner.mp4" poster="/media/video/poster.avif" label="A figure in a magenta coat lying on a blue floor, seen from above" className="!absolute inset-0 -z-10" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
+        <div className="shell grid12 pointer-events-none items-end gap-y-6 pt-40 pb-16">
+          <h1 className="t-display lg:col-span-8"><span className="sr-only">Cosmonus Studio: </span>{c.hero.title}</h1>
+          <div className="pointer-events-auto flex flex-col items-start gap-6 lg:col-span-4 lg:pb-2">
+            <p className="t-lead">{c.hero.lead}</p>
+            <ButtonLink href="/contact?topic=studio">Brief the Studio</ButtonLink>
+          </div>
+        </div>
+      </header>
 
-      <Carousel label={c.stills.label} title={c.stills.title} lead={c.stills.lead}>
-        {c.stills.items.map((p) => (
-          <Slide key={p.src} ratio={p.ratio} title={p.title} specs={p.specs} time={p.time} note={p.note}>
-            <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 40vw, 86vw" className="object-cover" />
-          </Slide>
-        ))}
-      </Carousel>
+      {/* Three disciplines, each shown by the thing it makes, at the size it deserves. */}
+      <section aria-label="What the Studio makes" className="shell sec grid12 gap-y-14">
+        <Link href={photo.href} className="group flex flex-col gap-4 lg:col-span-5">
+          <Picture src={photos.corn.src} alt={photos.corn.alt} ratio="4 / 5" position="50% 78%" sizes="(min-width: 1024px) 42vw, 100vw" className="arrive" />
+          <h2 className="t-h2 link decoration-1">{photo.name}</h2>
+          <p className="t-body max-w-[44ch] text-dim">{photo.body}</p>
+        </Link>
+        <div className="flex flex-col gap-4 lg:col-span-7 lg:pt-[18vw]">
+          <Film src="/media/home/banner.mp4" poster="/media/home/poster.avif" label="A city street rushing past at speed" className="aspect-video" />
+          <Link href={film.href} className="group flex flex-col gap-4">
+            <h2 className="t-h2 link decoration-1">{film.name}</h2>
+            <p className="t-body max-w-[44ch] text-dim">{film.body}</p>
+          </Link>
+        </div>
+        <div className="grid12 items-end gap-y-5 lg:col-span-12">
+          <Film src="/media/happenous/launch-vertical.mp4" poster="/media/happenous/launch-poster.jpg" label="The Happenous Android launch film: app screens and city activities" className="mx-auto aspect-[9/16] w-full max-w-[340px] lg:col-span-4 lg:col-start-3" />
+          <Link href={content.href} className="group flex flex-col gap-4 lg:col-span-5">
+            <h2 className="t-h2 link decoration-1">{content.name}</h2>
+            <p className="t-body max-w-[44ch] text-dim">{content.body}</p>
+          </Link>
+        </div>
+      </section>
 
-      <Pipeline {...c.pipeline} />
+      <section className="pb-[clamp(72px,10vw,168px)]">
+        <div className="shell mb-12"><Head title={c.gallery.title} lead={c.gallery.lead} /></div>
+        <Gallery items={selected} label="Selected Studio work" />
+      </section>
 
-      <Carousel label={c.reels.label} title={c.reels.title} lead={c.reels.lead}>
-        {c.reels.items.map((v) => (
-          <Slide key={v.src} ratio={v.ratio} title={v.title} specs={v.specs} note={v.note}>
-            {/* `zoom` crops a watermark recorded into the clip's corner. */}
-            <div className="absolute inset-0 origin-top-left" style={"zoom" in v && v.zoom ? { transform: `scale(${v.zoom})` } : undefined}>
-              <LoopVideo src={v.src} label={v.label} />
-            </div>
-          </Slide>
-        ))}
-      </Carousel>
-
-      <Formats {...c.formats} />
-      <Craft {...c.craft} />
-      <StudioFaq {...c.faq} />
-      <StudioCta {...c.cta} />
-    </div>
+      <section className="bg-bg-2">
+        <div className="shell sec grid12 items-center gap-y-10">
+          <Picture src={photos.lens1.src} alt={photos.lens1.alt} ratio="4 / 5" position="50% 60%" sizes="(min-width: 1024px) 40vw, 100vw" className="lg:col-span-5" />
+          <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7"><h2 className="t-h1">{c.lens.title}</h2><p className="t-lead text-dim">{c.lens.body}</p></div>
+        </div>
+      </section>
+      <section className="shell sec-t"><h2 className="t-h2 mb-12">{c.pipeline.title}</h2><Steps items={c.pipeline.stages} /></section>
+      <Faq title="Questions brands ask" items={c.faq} />
+      <Closing {...c.closing} />
+    </>
   );
 }

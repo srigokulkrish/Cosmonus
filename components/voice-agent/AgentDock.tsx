@@ -18,8 +18,21 @@ export function AgentDock() {
 
   // Arrives once the page has settled, so it never competes with the banner for the first paint.
   useEffect(() => {
-    const id = window.setTimeout(() => setReady(true), 1800);
-    return () => clearTimeout(id);
+    // On a phone the corner belongs to the banner's buttons until the visitor scrolls.
+    const phone = window.matchMedia("(width < 48rem)").matches;
+    const show = () => {
+      if (phone && window.scrollY < 160) return;
+      setReady(true);
+      window.removeEventListener("scroll", show);
+    };
+    const id = window.setTimeout(() => {
+      window.addEventListener("scroll", show, { passive: true });
+      show();
+    }, 1800);
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener("scroll", show);
+    };
   }, []);
 
   // The footer's last row (email, privacy, terms) sits in this corner: leave it clear at the end of the page.
@@ -50,9 +63,9 @@ export function AgentDock() {
           requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
         }}
         aria-label={copy.launcher}
-        className={`page-in group fixed right-4 bottom-4 z-30 flex items-center rounded-full border border-white/15 bg-[#0a0908] text-white transition-opacity duration-300 sm:right-6 sm:bottom-6 ${atEnd ? "invisible opacity-0" : ""}`}
+        className={`fade-in group fixed right-4 bottom-4 z-30 flex items-center rounded-full border border-white/15 bg-bg text-white transition-opacity duration-300 sm:right-6 sm:bottom-6 ${atEnd ? "invisible opacity-0" : ""}`}
       >
-        <span className="max-w-0 overflow-hidden text-[15px] font-medium whitespace-nowrap transition-[max-width,padding] duration-500 group-hover:max-w-[180px] group-hover:pl-6 group-focus-visible:max-w-[180px] group-focus-visible:pl-6">
+        <span className="max-w-0 overflow-hidden text-base font-medium whitespace-nowrap transition-[max-width,padding] duration-500 group-hover:max-w-[180px] group-hover:pl-6 group-focus-visible:max-w-[180px] group-focus-visible:pl-6">
           {copy.launcher}
         </span>
         <span className="relative block size-16 overflow-hidden rounded-full sm:size-[72px]">
@@ -71,7 +84,7 @@ export function AgentDock() {
       onKeyDown={(e) => {
         if (e.key === "Escape") close();
       }}
-      className="page-in fixed inset-x-3 bottom-3 z-30 flex max-h-[calc(100svh-84px)] flex-col overflow-hidden rounded-hero border border-white/15 bg-[#0a0908] text-white outline-none sm:right-6 sm:bottom-6 sm:left-auto sm:w-[340px]"
+      className="fade-in fixed inset-x-3 bottom-3 z-30 flex max-h-[calc(100svh-84px)] flex-col overflow-hidden rounded-[20px] border border-white/15 bg-bg text-white outline-none sm:right-6 sm:bottom-6 sm:left-auto sm:w-[340px]"
     >
       <IconButton name="close" label="Close the assistant" onClick={close} className="absolute top-1.5 right-1.5 z-10" />
       {chat && (

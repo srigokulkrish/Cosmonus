@@ -1,20 +1,18 @@
-import type { Metadata } from "next";
-import { JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Host_Grotesk } from "next/font/google";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
-import { NavProgress } from "@/components/site/NavProgress";
 import { SmoothAnchors } from "@/components/site/SmoothAnchors";
 import { AgentDock } from "@/components/voice-agent/AgentDock";
 import { AgentProvider } from "@/components/voice-agent/AgentProvider";
-import { ANIME_BOOT } from "@/lib/anime-boot";
 import { siteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// The original cosmonus.com pairing: Schibsted Grotesk for everything, JetBrains Mono for labels. Upright only:
-// nothing on the site is set in italic, and the italic face was a 50 KB preload on every page for no glyph.
-const grotesk = Schibsted_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal"], variable: "--font-grotesk", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-face", display: "swap" });
+// One family for everything: see wiki/design-system.md.
+const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host", display: "swap" });
+
+export const viewport: Viewport = { themeColor: "#080808", colorScheme: "dark" };
 
 // Site-wide SEO (mirrors the original cosmonus.com). Each page adds its own title, description, canonical and
 // share tags through pageMetadata() in lib/seo.ts.
@@ -41,16 +39,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${grotesk.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Turns on the anime.js start states before first paint (components/ui/Anime.tsx) */}
-        <script dangerouslySetInnerHTML={{ __html: ANIME_BOOT }} />
-      </head>
+    <html lang="en" className={host.variable}>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-btn focus:bg-ink focus:px-4 focus:py-3 focus:text-white">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-bg">
           Skip to content
         </a>
-        <NavProgress />
         <Header />
         <AgentProvider>
           <main id="main">{children}</main>

@@ -1,90 +1,43 @@
-// Typed content for the two Product pages. The structure started from raw/handoff/design/Product-StayOnMap.dc.html
-// and Product-Happenous.dc.html; since 2026-09-28 the copy is rewritten from the products' own repositories
-// (~/Desktop/StayOnMap and ~/Desktop/happenous) — see wiki/content.md "Product sources" for what each claim rests on.
-// [BRACKETED] text is an owner-supplied placeholder: keep it visible, never fill it in.
-// Nothing here may go beyond what those repositories show is built. Happenous is live on Google Play (Android) in
-// twenty Indian cities, with iPhone coming soon (per happenous.com, 2026-11-19); StayOnMap claims are limited to
-// what is live in production.
+// The Products overview and the two product pages. Product copy is written from the products' own repositories
+// (~/Desktop/StayOnMap and ~/Desktop/happenous); wiki/content.md "Product sources" says what each claim rests on. Nothing
+// here may go beyond what those repositories show is built and live.
 
-import type {
-  CheckInContent,
-  CloseContent,
-  HappeningContent,
-  Headline,
-  HeroContent,
-  HostContent,
-  TileItem,
-} from "@/components/happenous/Happenous";
+import type { ActivityExample, TileItem } from "@/components/happenous/Happenous";
+import type { TileItem as SxTile } from "@/components/stayonmap/StayOnMap";
 import { happenousOnPlay } from "@/lib/site";
-import type { FaqItem } from "@/components/product/Faq";
-import type { LinkGroup } from "@/components/product/LinkGroups";
-import type {
-  CloseContent as SxClose,
-  Headline as SxHeadline,
-  HeroContent as SxHero,
-  PanelSection,
-  TileItem as SxTile,
-} from "@/components/stayonmap/StayOnMap";
-import type { SplitColumn } from "@/components/product/Split";
-import type { StripLink } from "@/components/ui/Section";
-import { getNote } from "@/content/research";
 
-/** A research note as a rule link; title, kind and status come from content/research.ts. */
-function noteLink(slug: string): StripLink {
-  const n = getNote(slug);
-  if (!n) throw new Error(`Unknown research note: ${slug}`);
-  return { name: n.title, href: `/company/research/${n.slug}`, desc: `${n.kind} · ${n.status}`, image: n.cover.image };
-}
-
-const capability = {
-  spatial: { name: "Spatial Intelligence", href: "/intelligence/spatial", desc: "Knowing where things are, and why it matters.", image: "/media/intelligence/index-spatial.jpg" },
-  trust: { name: "Trust Score", href: "/intelligence/trust-score", desc: "A readable signal for how far something can be relied on.", image: "/media/trust-score/band.jpg" },
-  workflow: { name: "Workflow Agents", href: "/agents/workflow", desc: "Agents that carry one task from start to finish.", image: "/media/agents/index-workflow.jpg" },
-} satisfies Record<string, StripLink>;
-
-type BuiltOn = { title: string; lead: string; groups: LinkGroup[] };
-type Faq = { title: string; items: FaqItem[] };
-type Story = { label: string; title: string; paragraphs: string[] };
-type Audiences = { title: string; lead: string; columns: SplitColumn[] };
-
-/** StayOnMap is drawn with its own UI (components/stayonmap), not photographs. */
-export type StayOnMapContent = {
-  meta: { title: string; description: string };
-  hero: SxHero;
-  intro: { label: string; title: string; body: string };
-  story: Story;
-  different: { label: string; title: SxHeadline; cards: SxTile[] };
-  how: { label: string; title: SxHeadline; steps: SxTile[] };
-  audiences: Audiences;
-  neighbourhood: PanelSection;
-  reading: PanelSection;
-  builtOn: BuiltOn;
-  faq: Faq;
-  close: SxClose;
-  more: { label: string; links: StripLink[] };
-};
-
-/** Happenous is drawn with its own UI (components/happenous), not photographs, so its shape differs. */
-export type HappenousContent = {
-  meta: { title: string; description: string };
-  hero: HeroContent;
-  intro: { label: string; title: string; body: string };
-  idea: { label: string; title: Headline; cards: TileItem[] };
-  happening: HappeningContent;
-  how: { label: string; title: Headline; steps: TileItem[] };
-  checkin: CheckInContent;
-  host: HostContent;
-  why: Story;
-  safety: { label: string; title: Headline; lead: string; cards: TileItem[] };
-  builtOn: BuiltOn;
-  faq: Faq;
-  close: CloseContent;
-  more: { label: string; links: StripLink[] };
+export const productsPage = {
+  meta: {
+    title: "Products: StayOnMap and Happenous",
+    description: "StayOnMap helps people find a home without a broker. Happenous helps them find activities and people nearby. Two live products, built and owned by Cosmonus.",
+  },
+  title: "Where will I live? What will I do there?",
+  lead: "Life in a city turns on those two questions. We built a product for each, and we own and run them both.",
+  compare: {
+    title: "Side by side",
+    columns: ["StayOnMap", "Happenous"],
+    rows: [
+      ["For", "Tenants and owners", "Anyone looking for something to do"],
+      ["Status", "Live", "Live"],
+      ["Available on", "Web and Android", "Android, iPhone coming soon"],
+      ["Where", "47 cities across seven Indian states", "Twenty Indian cities"],
+      ["Cost", "Free to list and to browse, no commission", "Free"],
+      ["How trust works", "Scores from people who lived there, and a separate risk level", "Check-in on the day, and reviews only from people who came"],
+    ],
+  },
+  shared: {
+    title: "What they have in common",
+    items: [
+      { title: "Place comes first", body: "Homes and activities sit where they really are, so the first thing you learn is where." },
+      { title: "People, directly", body: "Tenants reach owners with nobody in between. People meet because they share an activity, not a follower count." },
+      { title: "They want you to leave", body: "Both are meant to get you somewhere: into a home, or out to something you love doing." },
+    ],
+  },
 };
 
 // Section headlines follow StayOnMap's own copy; the drawn listings, prices, people and facts are examples,
 // and every drawing says so.
-export const stayonmap: StayOnMapContent = {
+export const stayonmap = {
     meta: {
     title: "StayOnMap: broker-free rentals on a map",
     description:
@@ -162,7 +115,7 @@ export const stayonmap: StayOnMapContent = {
         title: "Talk and agree",
         body: "Chat with the owner directly. When you both agree, the owner offers the rental agreement in the app and you sign it there.",
       },
-    ],
+    ] satisfies SxTile[] as SxTile[],
   },
     audiences: {
     title: "For tenants and for owners",
@@ -229,17 +182,6 @@ export const stayonmap: StayOnMapContent = {
       "An example StayScore: 4.4 out of 5 from 7 reviews, 86% recommend, Verified Owner and Community Trusted badges, ratings for safety, cleanliness, water and the owner, and a low risk level.",
     link: { href: "/intelligence/trust-score", action: "Read about Trust Score" },
   },
-    builtOn: {
-    title: "Built on",
-    lead: "The capabilities behind StayOnMap, and the research it raises. Some of that work is still in progress, and each note says so.",
-    groups: [
-      { label: "Capabilities", links: [capability.spatial, capability.trust, capability.workflow] },
-      {
-        label: "Research",
-        links: [noteLink("where-a-listing-really-is"), noteLink("a-score-with-its-reasons"), noteLink("listing-from-a-message")],
-      },
-    ],
-  },
     faq: {
     title: "Questions",
     items: [
@@ -283,15 +225,11 @@ export const stayonmap: StayOnMapContent = {
     href: "https://www.stayonmap.com",
     action: "Visit StayOnMap",
   },
-  more: {
-    label: "More in Product",
-    links: [{ name: "Happenous", href: "/product/happenous", image: "/media/home/product-happenous.jpg", desc: "Stay close to the things you love doing." }],
-  },
 };
 
 // Section headlines and the drawn examples follow happenous's own website (apps/web/index.html). The
 // Activities and people drawn are examples — the page says so — never live listings or real accounts.
-export const happenous: HappenousContent = {
+export const happenous = {
   meta: {
     title: "Happenous: meet people around real Activities",
     description:
@@ -336,7 +274,7 @@ export const happenous: HappenousContent = {
         title: "Showing up is the point",
         body: "The Host checks people in with a code that changes every five minutes. Happenous is designed to reward what you do in the real world, never time spent in the app.",
       },
-    ],
+    ] satisfies TileItem[] as TileItem[],
   },
   happening: {
     label: "Happening",
@@ -360,7 +298,7 @@ export const happenous: HappenousContent = {
         c: "lav", icon: "book-open", category: "Reading", when: "Saturday · 10:30 AM", title: "Book swap in the park", where: "Kotturpuram",
         crew: [{ initial: "S", hue: "magenta" }, { initial: "I", hue: "clay" }, { initial: "N", hue: "azure" }], more: 2, state: "5 going", calm: true,
       },
-    ],
+    ] satisfies ActivityExample[] as ActivityExample[],
     categories: [
       { c: "sun", icon: "footprints", name: "Running" },
       { c: "sky", icon: "bike", name: "Cycling" },
@@ -401,7 +339,7 @@ export const happenous: HappenousContent = {
         title: "Keep going",
         body: "Afterwards, review the people you actually met, share Moments with the Crew, and add the ones you would go again with as Buddies. Then do it again.",
       },
-    ],
+    ] satisfies TileItem[] as TileItem[],
   },
   checkin: {
     label: "Check-in",
@@ -470,12 +408,7 @@ export const happenous: HappenousContent = {
         title: "18 and over",
         body: "Your date of birth is asked the first time you join or host an Activity.",
       },
-    ],
-  },
-  builtOn: {
-    title: "Built on",
-    lead: "Happenous starts where our intelligence work does: a place, a time and the people nearby.",
-    groups: [{ label: "Capabilities", links: [capability.spatial] }],
+    ] satisfies TileItem[] as TileItem[],
   },
   faq: {
     title: "Questions",
@@ -517,9 +450,5 @@ export const happenous: HappenousContent = {
     body: "Happenous is live on Google Play in twenty Indian cities, and coming soon to iPhone.",
     href: happenousOnPlay("product-close"),
     action: "Get it on Google Play",
-  },
-  more: {
-    label: "More in Product",
-    links: [{ name: "StayOnMap", href: "/product/stayonmap", image: "/media/stayonmap/step-1.jpg", desc: "Helping people find a home." }],
   },
 };

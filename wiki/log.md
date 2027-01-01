@@ -836,3 +836,8 @@
 - Fixed a loud burst at the end of the greeting (WAV metadata recorded as sound). The player now runs at the voice's own rate and fades every ending.
 - Owner: the voice kept changing. Free quotas ran out one by one and each model sounds different; a conversation now keeps one voice.
 - Privacy page gained "The voice assistant" and a new date: the site now sends conversation text to Google.
+
+## [2027-01-01] build | Website rebuild, first push for review (branch `monochrome-rebuild`)
+- Owner's brief: three divisions (Products, Services, Studio), dark monochrome design, every page rebuilt. Home comes first for review; the other pages are in place but not yet reviewed in detail.
+- New: `/services` and its three pages, `/studio/photography`, `/studio/content`, a WebGL2 point-cloud city as the home hero. Old section addresses redirect in `next.config.ts`.
+- This supersedes the 2026-11-19 "never sell services" rule. The other wiki pages still describe the old design until the rebuild is finished.

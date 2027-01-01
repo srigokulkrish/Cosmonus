@@ -1,41 +1,117 @@
 import type { Metadata } from "next";
+import { ActivityCard, CheckInDemo, HappenousWorld, HostDemo, Hx, SceneTile } from "@/components/happenous/Happenous";
 import { JsonLd } from "@/components/site/JsonLd";
-import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
-import { Story } from "@/components/company/Story";
-import { CheckIn, Close, Happening, HappenousHero, Host, SceneCards } from "@/components/happenous/Happenous";
-import { Faq } from "@/components/product/Faq";
-import { LinkGroups } from "@/components/product/LinkGroups";
-import { Intro, MoreStrip } from "@/components/ui/Section";
+import { Closing, Faq, Head, Read, TextLink } from "@/components/ui/Blocks";
+import { ButtonLink } from "@/components/ui/Button";
+import { Picture } from "@/components/ui/Picture";
 import { happenous as c } from "@/content/products";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/product/happenous" });
 
-// Drawn in Happenous's own UI (components/happenous) rather than photographs, so the page reads like the
-// product. happenous.com is the live product site; links to it open in a new tab.
+const cities = "Chennai, Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pondicherry, Pune, Kolkata, Ahmedabad, Jaipur, Kochi, Coimbatore, Chandigarh, Lucknow, Indore, Goa, Surat, Nagpur, Bhubaneswar, Guwahati".split(", ");
+
 export default function HappenousPage() {
   const faq = faqJsonLd(c.faq.items);
   return (
     <>
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "Product", path: "/product" },
-          { name: "Happenous", path: "/product/happenous" },
-        ])}
-      />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/product" }, { name: "Happenous", path: "/product/happenous" }])} />
       {faq && <JsonLd data={faq} />}
-      <HappenousHero c={c.hero} />
-      <Intro {...c.intro} />
-      <SceneCards {...c.idea} />
-      <Happening c={c.happening} />
-      <SceneCards label={c.how.label} title={c.how.title} cards={c.how.steps} numbered id="how" />
-      <CheckIn c={c.checkin} />
-      <Host c={c.host} />
-      <Story {...c.why} />
-      <SceneCards {...c.safety} />
-      <LinkGroups {...c.builtOn} />
-      <Faq {...c.faq} />
-      <Close c={c.close} />
-      <MoreStrip {...c.more} />
+
+      <header className="relative isolate overflow-hidden">
+        <Picture first src="/media/happenous/card-activities.jpg" alt="" sizes="100vw" position="50% 60%" className="!absolute inset-0 -z-10" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-black/85 via-black/50 to-black/20" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-bg to-transparent" />
+        <div className="shell grid12 min-h-[calc(100svh-72px)] items-center gap-y-12 py-14">
+          <div className="flex flex-col items-start gap-7 lg:col-span-6">
+            <h1 className="t-display"><span className="sr-only">Happenous: </span>{c.hero.title.join(" ")}</h1>
+            <p className="t-lead max-w-[32ch]">Find what&apos;s happening near you, join the people doing it, and go.</p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <ButtonLink href={c.hero.primary.href}>{c.hero.primary.label}</ButtonLink>
+              <TextLink {...c.hero.secondary} />
+            </div>
+            <p className="t-small text-silver">{c.hero.fine}</p>
+          </div>
+          <div className="mx-auto w-full max-w-[560px] lg:col-span-6"><HappenousWorld label={c.hero.figure} bare /></div>
+        </div>
+      </header>
+
+      <section className="shell sec grid12 gap-y-10">
+        <Read text="Most plans don't fail because nobody wanted to go." className="lg:col-span-6" />
+        <div className="flex flex-col gap-6 lg:col-span-5 lg:col-start-8">
+          <p className="t-lead">They fail because the friends who said “we should” never found the same Saturday. Meanwhile, a few kilometres away, somebody is already going.</p>
+          <p className="t-body text-dim">Happenous puts those two people in the same place, and keeps them coming back to the run, the board-game night or the Sunday ride they found there.</p>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="shell sec">
+          <Head title="What people are doing" lead={c.happening.lead} />
+          <Hx className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{c.happening.examples.map((a) => <ActivityCard key={a.title} a={a} />)}</Hx>
+          <p className="t-small mt-5 text-dim">{c.happening.note}</p>
+          <p className="t-h3 mt-12 max-w-[34em] text-dim">{c.happening.categories.map((k) => k.name).join(", ")} <span className="text-fg">{c.happening.more}.</span></p>
+        </div>
+      </section>
+
+      <section id="how" className="shell pb-[clamp(72px,10vw,168px)]">
+        <h2 className="t-h2">{c.how.title.join(" ")}</h2>
+        <ol className="mt-12 grid list-none gap-x-6 gap-y-12 p-0 lg:grid-cols-3">
+          {c.how.steps.map((s, i) => (
+            <li key={s.title} className="flex flex-col gap-5">
+              <Hx><SceneTile scene={s.scene} colour={s.colour} label={s.label} /></Hx>
+              <h3 className="t-h3">{i + 1}. {s.title}</h3>
+              <p className="t-body text-dim">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-bg-2">
+        <div className="shell sec grid12 items-start gap-y-12">
+          <div className="flex flex-col gap-7 lg:col-span-6">
+            <h2 className="t-h2">{c.checkin.title.join(" ")}</h2>
+            <p className="t-lead text-dim">{c.checkin.lead}</p>
+            <dl className="border-b border-line">
+              {c.checkin.facts.map((f) => (
+                <div key={f.title} className="grid gap-x-6 gap-y-1 border-t border-line py-4 sm:grid-cols-[130px_1fr]"><dt>{f.title}</dt><dd className="t-body text-dim">{f.body}</dd></div>
+              ))}
+            </dl>
+            <p className="t-body"><strong className="font-medium">{c.checkin.limit.strong}</strong> <span className="text-dim">{c.checkin.limit.body}</span></p>
+          </div>
+          <div className="lg:sticky lg:top-24 lg:col-span-5 lg:col-start-8"><CheckInDemo label={c.checkin.figure} /><p className="t-small mt-4 text-dim">{c.checkin.under}</p></div>
+        </div>
+      </section>
+
+      <section className="shell sec grid12 items-center gap-y-12">
+        <div className="lg:col-span-6"><HostDemo label={c.host.figure} /></div>
+        <div className="flex flex-col gap-6 lg:col-span-5 lg:col-start-8">
+          <h2 className="t-h2">{c.host.title.join(" ")}</h2>
+          <p className="t-lead text-dim">{c.host.lead}</p>
+          <ul className="list-none border-b border-line p-0">{c.host.points.map((p) => <li key={p} className="t-body border-t border-line py-4 text-dim">{p}</li>)}</ul>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="shell sec">
+          <Head title={c.safety.title.join(" ")} lead={c.safety.lead} />
+          <ul className="mt-12 grid list-none gap-x-6 gap-y-12 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {c.safety.cards.map((s) => (
+              <li key={s.title} className="flex flex-col gap-4">
+                <Hx><SceneTile scene={s.scene} colour={s.colour} size="sm" label={s.label} /></Hx>
+                <h3 className="t-h3">{s.title}</h3>
+                <p className="t-body text-dim">{s.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="cities" className="shell pb-[clamp(40px,6vw,80px)]">
+        <h2 id="cities" className="t-body mb-6 text-dim">Live in twenty cities</h2>
+        <p className="t-h2 [text-wrap:pretty]">{cities.join(", ")}.</p>
+      </section>
+      <Faq items={c.faq.items} />
+      <Closing title={c.close.loud.join(" ")} body={c.close.body} href={c.close.href} action={c.close.action} second={{ href: "/product/stayonmap", label: "See StayOnMap" }} />
     </>
   );
 }

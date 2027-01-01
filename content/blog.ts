@@ -1,5 +1,4 @@
-import type { Tone } from "@/components/ui/MediaPanel";
-import type { PostSection } from "@/components/blog/PostBody";
+import type { ArticleSection as PostSection } from "@/components/ui/Article";
 
 /**
  * Blog posts, shown on /company/blog and its detail pages.
@@ -26,7 +25,7 @@ export type Post = {
   summary: string;
   /** ISO date the post went live. Shown on every blog surface and sent to Google as datePublished. */
   published: string;
-  cover: { tone: Tone; label: string; image?: string; alt?: string };
+  cover: { image: string; alt: string };
   body: PostSection[];
   /** Outside material a post relies on. Required whenever a post states facts that are not ours. */
   sources?: { name: string; href: string }[];
@@ -41,8 +40,7 @@ export const posts: Post[] = [
     summary:
       "A model is a machine for guessing what comes next. Understanding that one sentence explains most of what it is good at and almost everything it gets wrong.",
     cover: {
-      tone: "dark",
-      label: "[ COVER — a sentence being continued, one word at a time ]", image: "/media/blog/ai-models.jpg", alt: "A typewriter's type bar striking a blank sheet.",
+      image: "/media/blog/ai-models.jpg", alt: "A typewriter's type bar striking a blank sheet.",
     },
     body: [
       {
@@ -124,8 +122,7 @@ export const posts: Post[] = [
     summary:
       "How a computer can tell that “two-wheeler parking” and “bike parking” mean the same thing, when the two phrases share almost no letters.",
     cover: {
-      tone: "light",
-      label: "[ COVER — words placed on a map by meaning, similar ones clustered ]", image: "/media/blog/embeddings.jpg", alt: "Keys, leaves, coins, buttons, stones and twigs sorted into clusters.",
+      image: "/media/blog/embeddings.jpg", alt: "Keys, leaves, coins, buttons, stones and twigs sorted into clusters.",
     },
     body: [
       {
@@ -208,8 +205,7 @@ export const posts: Post[] = [
     summary:
       "Where embeddings live once there are millions of them, why an ordinary database struggles, and the honest answer to whether you need one yet.",
     cover: {
-      tone: "mid",
-      label: "[ COVER — shelves arranged by similarity rather than by label ]", image: "/media/blog/vector-databases.jpg", alt: "A wall of identical oak drawers, one pulled open.",
+      image: "/media/blog/vector-databases.jpg", alt: "A wall of identical oak drawers, one pulled open.",
     },
     body: [
       {
@@ -282,8 +278,7 @@ export const posts: Post[] = [
     summary:
       "An open-book exam for a model: find the right pages first, then ask the question. Most of the difficulty is in the finding.",
     cover: {
-      tone: "dark",
-      label: "[ COVER — an open book beside a question, the relevant passage marked ]", image: "/media/blog/rag.jpg", alt: "An open book with one passage marked, a blank card beside it.",
+      image: "/media/blog/rag.jpg", alt: "An open book with one passage marked, a blank card beside it.",
     },
     body: [
       {
@@ -367,8 +362,7 @@ export const posts: Post[] = [
     summary:
       "The Model Context Protocol is USB-C for AI assistants: one agreed way to connect a model to the outside tools and data it needs.",
     cover: {
-      tone: "light",
-      label: "[ COVER — many cables into one standard socket ]", image: "/media/blog/mcp.jpg", alt: "Different plugs gathered into one wall socket.",
+      image: "/media/blog/mcp.jpg", alt: "Different plugs gathered into one wall socket.",
     },
     body: [
       {
@@ -450,8 +444,7 @@ export const posts: Post[] = [
     summary:
       "TypeSafe AI's Jev answers with a typed choice and a confidence number instead of prose — what that changes, and what “cannot hallucinate” really means.",
     cover: {
-      tone: "mid",
-      label: "[ COVER — a page of prose beside a single ticked box and a confidence figure ]", image: "/media/blog/system-one-models.jpg", alt: "A toggle switch set to one side beside a small gauge.",
+      image: "/media/blog/system-one-models.jpg", alt: "A toggle switch set to one side beside a small gauge.",
     },
     sources: [
       {
@@ -604,8 +597,7 @@ export const posts: Post[] = [
     summary:
       "What a prompt really is, why a vague request comes back as a guess, and how to write one that a stranger could follow without asking you a thing.",
     cover: {
-      tone: "mid",
-      label: "[ COVER — the same request written twice, once vague and once exact ]", image: "/media/blog/prompt-engineering.jpg", alt: "Two cards: one hasty scrawl, one careful page of notes.",
+      image: "/media/blog/prompt-engineering.jpg", alt: "Two cards: one hasty scrawl, one careful page of notes.",
     },
     body: [
       {
@@ -688,8 +680,7 @@ export const posts: Post[] = [
     summary:
       "What a model can actually see when it answers, why more information is not automatically better, and how to decide what goes in.",
     cover: {
-      tone: "light",
-      label: "[ COVER — a bag packed for an errand: a list, money, a photo ]", image: "/media/blog/context-engineering.jpg", alt: "A leather pouch holding only keys, a map, a purse and a photo.",
+      image: "/media/blog/context-engineering.jpg", alt: "A leather pouch holding only keys, a map, a purse and a photo.",
     },
     body: [
       {
@@ -772,8 +763,7 @@ export const posts: Post[] = [
     summary:
       "Why real work is a cycle rather than a single answer, and how to decide when a system should try again, ask for help, or stop.",
     cover: {
-      tone: "dark",
-      label: "[ COVER — the same step attempted three times, each a little different ]", image: "/media/blog/loop-engineering.jpg", alt: "Three clay bowls in a row, each more even than the last.",
+      image: "/media/blog/loop-engineering.jpg", alt: "Three clay bowls in a row, each more even than the last.",
     },
     body: [
       {
@@ -862,8 +852,7 @@ export const posts: Post[] = [
     title: "Harness engineering: the kitchen around the cook",
     summary: "The tools, permissions, memory and failure paths that surround a model, and why they decide what is possible at all.",
     cover: {
-      tone: "mid",
-      label: "[ COVER — a kitchen set up for a beginner: tools within reach, sharp things away ]", image: "/media/blog/harness-engineering.jpg", alt: "A cook at a clean kitchen station, knives racked, ingredients prepped.",
+      image: "/media/blog/harness-engineering.jpg", alt: "A cook at a clean kitchen station, knives racked, ingredients prepped.",
     },
     body: [
       {

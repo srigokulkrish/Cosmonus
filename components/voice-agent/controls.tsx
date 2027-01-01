@@ -102,15 +102,15 @@ export function Caption({ idle, onNavigate, className = "" }: { idle?: ReactNode
   return (
     <div className={`flex w-full flex-col items-center justify-end gap-3 text-center ${className}`}>
       {/* Only the state is announced: the words are already being spoken aloud, unless the voice is muted. */}
-      <p role="status" className={quiet || caption ? "sr-only" : "m-0 text-[17px] text-white/70"}>
+      <p role="status" className={quiet || caption ? "sr-only" : "text-[17px] text-white/70"}>
         {quiet ? (messages.length ? copy.status.idle : "") : copy.status[status]}
       </p>
       {notice ? (
-        <p role="alert" className="m-0 max-w-[420px] text-[15px] leading-[1.45] text-pretty text-[#f3dfb8]">
+        <p role="alert" className="max-w-[420px] text-base leading-[1.45] text-pretty text-fg">
           {notice}
         </p>
       ) : caption ? (
-        <p aria-live={muted && status === "speaking" ? "polite" : "off"} className="m-0 line-clamp-3 max-w-[520px] text-[17px] leading-[1.45] text-balance text-white sm:text-lg">
+        <p aria-live={muted && status === "speaking" ? "polite" : "off"} className="line-clamp-3 max-w-[520px] text-[17px] leading-[1.45] text-balance text-white sm:text-lg">
           {caption}
         </p>
       ) : (
@@ -133,7 +133,7 @@ export function Controls({ chat, onChat, canEnd = true }: { chat: boolean; onCha
           <button
             type="button"
             onClick={agent.press}
-            className="flex h-12 items-center gap-2.5 rounded-full bg-[#fbf6ec] pr-5 pl-4 text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-white focus-visible:outline-white"
+            className="flex h-12 items-center gap-2.5 rounded-full bg-fg pr-5 pl-4 text-base font-semibold text-bg transition-colors duration-200 hover:bg-white focus-visible:outline-white"
           >
             <Icon name="mic" />
             {messages.length ? copy.resume : copy.start}
@@ -143,7 +143,7 @@ export function Controls({ chat, onChat, canEnd = true }: { chat: boolean; onCha
           type="button"
           onClick={onChat}
           aria-pressed={chat}
-          className="h-12 rounded-full px-4 text-[15px] font-medium text-white/80 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-white"
+          className="h-12 rounded-full px-4 text-base font-medium text-white/80 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-white"
         >
           {copy.type}
         </button>
@@ -160,7 +160,7 @@ export function Controls({ chat, onChat, canEnd = true }: { chat: boolean; onCha
         onClick={agent.press}
         aria-label={label}
         title={label}
-        className="mx-1 flex size-14 items-center justify-center rounded-full bg-[#fbf6ec] text-ink transition-colors duration-200 hover:bg-white focus-visible:outline-white"
+        className="mx-1 flex size-14 items-center justify-center rounded-full bg-fg text-bg transition-colors duration-200 hover:bg-white focus-visible:outline-white"
       >
         <Icon name={status === "listening" ? "check" : canListen && status === "speaking" ? "mic" : "stop"} size={22} />
       </button>
@@ -179,7 +179,7 @@ export function Chat({ onNavigate }: { onNavigate?: () => void }) {
   }, [messages]);
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex h-14 shrink-0 items-center gap-3 pr-14 pl-5 text-[15px] font-medium">
+      <div className="flex h-14 shrink-0 items-center gap-3 pr-14 pl-5 text-base font-medium">
         Chat
         {messages.length > 0 && (
           <button type="button" onClick={agent.clear} className="min-h-11 px-1 text-sm font-normal text-white/60 hover:text-white focus-visible:outline-white">
@@ -189,8 +189,8 @@ export function Chat({ onNavigate }: { onNavigate?: () => void }) {
       </div>
       <div ref={ref} tabIndex={0} role="region" aria-label="Transcript" className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 pb-3 focus-visible:outline-white">
         {messages.map((m) => (
-          <div key={m.id} className={`flex max-w-[88%] flex-col gap-2 ${m.role === "user" ? "self-end rounded-card bg-white/12 px-3.5 py-2.5" : "self-start px-1"}`}>
-            <p className="m-0 text-[15px] leading-[1.5] text-pretty text-white/90">
+          <div key={m.id} className={`flex max-w-[88%] flex-col gap-2 ${m.role === "user" ? "self-end rounded-[14px] bg-white/12 px-3.5 py-2.5" : "self-start px-1"}`}>
+            <p className="text-base leading-[1.5] text-pretty text-white/90">
               <span className="sr-only">{m.role === "user" ? "You: " : "Cosmonus: "}</span>
               {m.text}
             </p>
@@ -207,7 +207,7 @@ export function Chat({ onNavigate }: { onNavigate?: () => void }) {
 
 export function PrivacyNote({ className = "" }: { className?: string }) {
   return (
-    <p className={`m-0 text-center text-xs leading-[1.5] text-white/60 ${className}`}>
+    <p className={`text-center text-sm leading-[1.5] text-white/60 ${className}`}>
       {copy.privacy}{" "}
       <Link href="/privacy" className="underline underline-offset-2 hover:text-white focus-visible:outline-white">
         {copy.privacyLink}

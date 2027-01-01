@@ -27,6 +27,13 @@ export const MAX_INPUT = 600;
 
 const PAGES = new Map<string, string>([
   ...menus.flatMap((m) => [[m.href, m.label] as const, ...m.links.map((l) => [l.href, l.name] as const)]),
+  // Research areas are not in the menus. Named here rather than imported: their copy would come with them.
+  ["/intelligence/spatial", "Spatial Intelligence"],
+  ["/intelligence/trust-score", "Trust Score"],
+  ["/agents/workflow", "Workflow Agents"],
+  ["/agents/automation", "Automation"],
+  ["/agents/experiments", "Experiments"],
+  ["/agents/systems", "Intelligent Systems"],
   ["/contact", "Contact"],
 ]);
 
@@ -192,7 +199,7 @@ export class VoiceAgent {
     let notice = canListen ? "" : NOTICES.unsupported;
     if (canListen) {
       try {
-        await this.mic.start(() => turn === this.turn, sharesMicrophone() || !recognitionClass());
+        await this.mic.start(() => turn === this.turn, sharesMicrophone() || !this.browserHears || !recognitionClass());
       } catch (e) {
         canListen = false;
         notice = e instanceof DOMException && e.name === "NotFoundError" ? NOTICES.missing : NOTICES.denied;
@@ -309,15 +316,26 @@ export class VoiceAgent {
       if (input) return void this.ask(input);
       this.quietTurn();
     };
-    const words = () => (heard || interim).trim().slice(0, MAX_INPUT);
+    const words = () => `${heard} ${interim}`.replace(/\s+/g, " ").trim().slice(0, MAX_INPUT);
 
     this.set({ status: "listening", caption: "" });
     this.utterance = this.mic.utterance((recording) => {
-      if (words()) return settle({ text: words() });
-      if (!recording) return settle(null);
-      // The browser may be a moment behind. If it has shown no sign of life, do not wait for it, now or next time.
+      this.utterance = undefined;
+      if (turn !== this.turn || settled) return;
+      if (recording === "deaf") {
+        // Our side of the microphone is silent. The browser may still be hearing it; if it is not there, say so.
+        this.mic.stop();
+        if (!this.recognition) this.fail(NOTICES.silent);
+        return;
+      }
+      if (heard.trim() && !interim.trim()) return settle({ text: words() });
+      if (!recording && !words()) return settle(null);
+      // The sentence is over, but the browser's final words may be a moment behind. If it has shown no sign of life, do not
+      // wait for it, now or next time.
       const wait = Rec && this.browserAnswers ? 700 : 0;
+      if (wait) this.recognition?.stop();
       window.setTimeout(() => {
+        if (settled || turn !== this.turn) return;
         if (!words()) this.browserHears = false;
         settle(words() ? { text: words() } : recording);
       }, wait);
@@ -329,7 +347,8 @@ export class VoiceAgent {
     }
     const rec = new Rec();
     rec.lang = /^en/i.test(navigator.language) ? navigator.language : "en-US";
-    rec.continuous = false;
+    // While we are timing the pauses ourselves, the browser must not end the turn at the first short one.
+    rec.continuous = !!this.utterance;
     rec.interimResults = true;
     rec.onspeechstart = () => void (this.hearing = performance.now());
     rec.onresult = (e) => {
@@ -353,6 +372,9 @@ export class VoiceAgent {
       if (words()) return settle({ text: words() });
       // Nothing from the browser, but we can still hear for ourselves: carry on until the visitor stops.
       if (this.utterance) return;
+      const refused = failed === "not-allowed" || failed === "audio-capture";
+      // A phone that gave us no words: take the microphone ourselves and listen again. The visitor ending their turn is not that.
+      if (!refused && !this.mic.open && this.silences < 99) return void this.takeOver(turn);
       if (failed) {
         const denied = failed === "not-allowed" || failed === "service-not-allowed";
         return this.fail(failed === "audio-capture" ? NOTICES.missing : denied ? NOTICES.denied : NOTICES.speech);
@@ -365,13 +387,31 @@ export class VoiceAgent {
     } catch {
       this.recognition = undefined;
       this.browserHears = false;
-      if (!this.utterance) this.fail(NOTICES.speech);
+      if (!this.utterance) void this.takeOver(turn);
     }
+  }
+
+  /** The browser's recognition is not hearing anyone: open the microphone for ourselves, and let Gemini do the hearing. */
+  private async takeOver(turn: number) {
+    this.browserHears = false;
+    try {
+      await this.mic.start(() => turn === this.turn, true);
+    } catch {
+      if (turn === this.turn) this.fail(NOTICES.speech);
+      return;
+    }
+    if (turn !== this.turn) return;
+    if (this.mic.open) this.listen();
+    else this.fail(NOTICES.silent);
   }
 
   /** Nobody spoke. After two quiet stretches the visitor has gone, so close the microphone. */
   private quietTurn() {
-    if (++this.silences >= 2) return this.end();
+    // Pressed "finish", or two quiet stretches in a row: stop, and say why rather than closing without a word.
+    if (++this.silences >= 2) {
+      this.end();
+      return this.set({ notice: NOTICES.unheard });
+    }
     this.listen();
   }
 

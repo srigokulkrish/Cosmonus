@@ -48,6 +48,8 @@ export const voiceAgent = {
     denied: "Microphone access is off. Allow it in your browser's site settings to talk, or type instead.",
     missing: "I can't find a microphone. You can type instead.",
     unsupported: "This browser can't share the microphone here. You can type, and I'll answer aloud.",
+    unheard: "I didn't hear anything. Check that the right microphone is on, then try again, or type instead.",
+    silent: "Your microphone is on, but no sound is coming through. Check which one your browser is using, or type instead.",
     speech: "Speech recognition isn't available right now. You can type instead.",
   },
 };

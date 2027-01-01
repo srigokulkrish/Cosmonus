@@ -1,9 +1,10 @@
 import { posts } from "@/content/blog";
-import { capabilities } from "@/content/capabilities";
+import { areaPath, areas } from "@/content/areas";
 import { about, careers } from "@/content/company";
-import { happenous, stayonmap } from "@/content/products";
+import { happenous, productsPage, stayonmap } from "@/content/products";
 import { notes } from "@/content/research";
-import { studioPage } from "@/content/studio";
+import { services, servicesPage } from "@/content/services";
+import { contentPage, filmPage, photographyPage, studioPage } from "@/content/studio";
 import { menus, site } from "@/lib/site";
 
 /**
@@ -14,7 +15,7 @@ import { menus, site } from "@/lib/site";
 /** Keys that hold media, layout or links rather than something the page says. */
 const SKIP = new Set([
   "slug", "href", "image", "images", "alt", "imageAlt", "asset", "src", "video", "poster", "tone", "icon", "brand", "cover", "id",
-  "variant", "more", "showsUp", "band", "showcase", "process", "photos", "clips", "ratio", "position", "zoom", "metaTitle",
+  "variant", "more", "related", "meta", "roll", "reel", "frames", "gallery", "ratio", "position", "zoom", "metaTitle",
   "metaDescription", "links", "linkGroups", "action", "cta", "label", "accent", "color", "shape",
 ]);
 
@@ -43,17 +44,24 @@ function textOf(value: unknown, seen = new Set<string>()): string[] {
 const section = (title: string, path: string, body: unknown) => `## ${title} (page: ${path})\n${textOf(body).join("\n")}`;
 
 /** Pages the agent may offer as a link. The browser checks the reply against the same menus. */
-const pages = [...menus.flatMap((m) => [`${m.href}: ${m.label}`, ...m.links.map((l) => `${l.href}: ${l.name}`)]), "/contact: Contact"];
+const pages = [...menus.flatMap((m) => [`${m.href}: ${m.label}`, ...m.links.map((l) => `${l.href}: ${l.name}`)]), ...areas.map((a) => `${areaPath(a)}: ${a.title}`), "/contact: Contact"];
 
 function build(): string {
   return [
     `# ${site.name}\n${site.tagline}\n${site.description}\nLegal name: ${site.legal}. Founder: ${site.founder.name}.`,
-    `# Contact\nThe contact page is /contact. Email: ${site.contactEmail}. The form opens the visitor's own email app. Topics: general, the studio (photography, video or content for brands), a partnership, press, help with StayOnMap or Happenous, careers.`,
-    "# Status\nStayOnMap: live, web and Android, India. Happenous: live on Android, iPhone soon. Trust Score: live in StayOnMap. Spatial Intelligence: research. Agents: research and experiments; none is a product yet.",
+    `# Contact\nThe contact page is /contact. Email: ${site.contactEmail}. The form opens the visitor's own email app. Topics: a technology project (design, development or AI), a Studio project (photography, film or content for brands), help with StayOnMap or Happenous, a partnership, joining the team, press, something else.`,
+    "# Divisions\nProducts: technology Cosmonus builds and owns. Services: digital products and intelligent systems it designs and develops for businesses. Studio: creative production for brands.",
+    "# Status\nStayOnMap: live, web and Android, India. Happenous: live on Android, iPhone soon. Trust Score: live in StayOnMap. Spatial Intelligence: research. Agents: research and experiments; none is a Cosmonus product yet, though building agents for a business is a service. There are no published client projects.",
     section("StayOnMap", "/product/stayonmap", stayonmap),
     section("Happenous", "/product/happenous", happenous),
-    ...capabilities.map((c) => section(c.title, `/${c.section}/${c.slug}`, c)),
+    section("Products together", "/product", productsPage),
+    section("Services", "/services", servicesPage),
+    ...services.map((s) => `${section(`${s.name} services`, s.href, [s.title, s.lead, s.line])}\n${s.offerings.map((o) => `${o.name}: ${o.body} You receive: ${o.receive}.`).join("\n")}`),
+    ...areas.map((a) => section(`${a.title} (${a.status})`, areaPath(a), a)),
     section("Studio, for brands", "/studio", studioPage),
+    section("Studio photography", "/studio/photography", photographyPage),
+    section("Studio animation and video", "/studio/animation", filmPage),
+    section("Studio content creation", "/studio/content", contentPage),
     section("About and approach", "/company/about", about),
     section("Careers", "/company/careers", careers),
     `## Research notes (page: /company/research)\n${notes.map((n) => `${n.title} (${n.kind}, ${n.status}): ${n.summary}`).join("\n")}`,
