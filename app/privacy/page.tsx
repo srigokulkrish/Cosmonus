@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "How the Cosmonus website handles information: no advertising trackers, nothing you type into the contact form is stored, and how the voice assistant works.",
+  description: "How the Cosmonus website handles information: no advertising trackers, what happens to what you write in the contact form, and how the voice assistant works.",
   alternates: { canonical: "/privacy" },
   robots: { index: false, follow: true },
 };
@@ -19,8 +19,10 @@ const sections: LegalSection[] = [
       <>
         <p>This website does not ask you to create an account and does not use advertising trackers.</p>
         <p>
-          The <Link href="/contact">contact form</Link> opens your own email app with your message filled in. Nothing you type
-          into it is sent to us or stored by this site; it only reaches us if you choose to send the email.
+          The <Link href="/contact">contact form</Link> sends us your name, email address and message, and your
+          phone number if you choose to give it. It reaches our inbox through Resend, an email delivery service, which processes it
+          for us and may keep a record of the delivery. This website keeps no copy of its own. To prevent abuse, our server counts
+          messages by IP address in memory for up to a day, and writes none of them down.
         </p>
       </>
     ),
@@ -67,10 +69,10 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    title: "Emails you send us",
+    title: "Messages you send us",
     body: (
       <p>
-        If you write to us, we receive what you choose to include — usually your name, email address and message. We use it to
+        If you write to us, we receive what you choose to include — usually your name, email address and message, and a phone number if you gave one. We use it to
         reply and to continue the conversation, and nothing else. Ask us to delete it at any time.
       </p>
     ),

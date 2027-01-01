@@ -1,6 +1,6 @@
 /**
- * What someone can write to us about. `?topic=<value>` on /contact pre-selects one (e.g. /contact?topic=careers). `ask` is
- * what would help us answer well, shown above the message.
+ * What someone can write to us about. The link they followed says which (`/contact?topic=careers`): it becomes the subject of
+ * the email we get, and `ask`, what would help us answer well, is shown above the message. Nobody has to choose.
  */
 export const topics = [
   { value: "project", label: "A technology project", ask: "What are you trying to build or fix, and who is it for? Rough ideas are fine." },

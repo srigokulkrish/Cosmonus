@@ -2,16 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { City } from "@/components/home/City";
+import { Divisions } from "@/components/home/Divisions";
 import { Hx, Phone } from "@/components/happenous/Happenous";
+import { StageArt } from "@/components/solutions/Art";
 import { DrawnMap, ListingCard, Sx } from "@/components/stayonmap/StayOnMap";
 import { Gallery } from "@/components/studio/Gallery";
 import { selected } from "@/components/studio/works";
 import { Head, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
 import { Film } from "@/components/ui/Film";
+import { Picture } from "@/components/ui/Picture";
 import { AgentCard } from "@/components/voice-agent/AgentCard";
 import { home as c } from "@/content/home";
 import { solutions } from "@/content/solutions";
+import { photos } from "@/content/studio";
 import { pageMetadata } from "@/lib/seo";
 import { happenousOnPlay, site } from "@/lib/site";
 
@@ -34,6 +38,17 @@ function ProductCard({ name, body, facts, art, children }: { name: string; body:
   );
 }
 
+const divisionArt: Record<string, ReactNode> = {
+  Products: (
+    <div className="grid h-full grid-cols-2">
+      <Sx className="h-full [&_.sx-map]:!h-full"><DrawnMap pins={[{ x: 42, y: 24, type: "apartment", label: "₹18K · 2BHK" }, { x: 58, y: 52, type: "apartment", label: "₹24K · 3BHK", sel: true }, { x: 34, y: 76, type: "house", label: "₹32K" }]} clusters={[]} /></Sx>
+      <div className="relative h-full overflow-hidden bg-happenous"><Hx className="absolute top-[12%] left-5"><Phone /></Hx></div>
+    </div>
+  ),
+  Solutions: <div className="grid h-full lg:grid-rows-2"><div className="max-lg:hidden"><StageArt stage="sketch" /></div><StageArt stage="real" /></div>,
+  Studio: <Picture src={photos.sign.src} alt="" sizes="(width >= 64rem) 42vw, 100vw" position={photos.sign.position} className="h-full" />,
+};
+
 export default function HomePage() {
   return (
     <>
@@ -52,19 +67,6 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
-
-      <section aria-label="What Cosmonus does" className="border-y border-line">
-        <ul className="shell thirds list-none max-lg:divide-y max-lg:divide-line">
-          {c.divisions.map((d) => (
-            <li key={d.name}>
-              <Link href={d.href} className="group flex h-full flex-col gap-3 py-8 lg:py-10">
-                <h2 className="t-h3 link">{d.name}</h2>
-                <p className="t-body max-w-[40ch] text-dim">{d.body}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section id="products" className="shell sec-t">
@@ -106,6 +108,10 @@ export default function HomePage() {
           </ProductCard>
           <AgentCard />
         </div>
+      </section>
+
+      <section aria-label="What Cosmonus does" className="shell sec-t">
+        <Divisions items={c.divisions.map((d) => ({ ...d, art: divisionArt[d.name] }))} />
       </section>
 
       <section className="shell sec">

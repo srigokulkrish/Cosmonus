@@ -7,7 +7,7 @@ import { Orb } from "./Orb";
 export function OrbPicture() {
   const { agent } = useAgent();
   return (
-    <div role="img" aria-label="The Cosmonus assistant: an orb of light particles." className="relative h-full bg-bg-2">
+    <div role="img" aria-label="The Cosmonus assistant: an orb of light particles." className="relative h-full bg-black">
       <Orb signal={agent.signal} size="compact" />
     </div>
   );

@@ -12,7 +12,7 @@ Navigation: Products, Solutions, Studio, Company, Contact (`lib/site.ts`). Copy 
 | `/company/research`, `/company/research/[slug]` | `content/research.ts` |
 | `/intelligence/{spatial,trust-score}`, `/agents/{workflow,automation,experiments,systems}` | Research areas: `components/research/AreaPage.tsx`, `content/areas.ts`. Reached from Research, not the menus |
 | `/company/blog`, `/company/blog/[slug]` | `components/blog/*`, `content/blog.ts` |
-| `/contact` | `components/contact/*`. Mailto form; `?topic=` picks a subject (`topics.ts`) |
+| `/contact` | `components/contact/*`. Name, email, optional phone, message; `/api/contact` sends it through Resend. `?topic=` sets the subject (`topics.ts`) |
 | `/privacy`, `/terms` | `components/site/LegalPage.tsx` |
 
 Products stay at `/product`: the live site permanently redirects `/products` there, and browsers remember that, so reversing

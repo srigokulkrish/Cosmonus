@@ -6,8 +6,10 @@
   `main` → Vercel deploys production.
 - **Not published:** `raw/` (design handoff + third-party reference screenshots), `.claude/`, env files — see `.gitignore`.
 - **Env (Vercel → Settings → Environment Variables):** optional `GOOGLE_SITE_VERIFICATION` (see seo.md); `GEMINI_API_KEY` for the voice
-  agent (see voice-agent.md; without it the agent opens but says it is not connected). No others:
-  the contact form opens the visitor's email app (the old site's Resend API route is gone).
+  agent (see voice-agent.md; without it the agent opens but says it is not connected). The contact form needs
+  `RESEND_API_KEY` and `CONTACT_TO_EMAIL`, the same names the old site used; optional `CONTACT_FROM_EMAIL` (an address on a domain
+  verified in Resend; without it Resend's test sender delivers only to the Resend account's own address). Missing or failing, the
+  form offers the visitor's own email instead.
 - **This folder is not the git repo.** On 2026-09-19 the site was copied into a clone of the repo on branch `redesign`
   (commit 1b92232, on top of the old site's 65ff9a6) and pushed for a preview. To keep working with git, clone the repo
   and copy changes in, or turn this folder into a clone (`git init`, add the remote, fetch, and check out `redesign`).

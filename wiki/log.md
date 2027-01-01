@@ -874,3 +874,10 @@
 - Motion across the site from one script and CSS: see design-system, Motion. New: LiveMap, PhoneDemo, Decide, Flow, People.
 - All buttons 16px medium. The AI card is one ground, with the orb's light fading into its words. Solutions' offerings open and close.
 - Selected work on the home page is photographs only.
+
+## [2027-01-01] feature | A simple contact form that sends, and a black ground for the orb
+- /contact is four fields: name, email, phone (optional), message. The seven topic buttons are gone; the link's `?topic=` sets the subject.
+- `/api/contact` sends through Resend (the old site's settings). Limits, a hidden field for scripts, same-site only. Privacy page updated.
+- The orb sits on black everywhere.
+- Home: Products, Solutions and Studio moved below the product cards as three large names with a picture that follows the pointer (`components/home/Divisions.tsx`).
+- Happenous header: the earlier photograph is back in place of the drawn map, at the owner's request.

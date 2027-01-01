@@ -28,7 +28,7 @@ export function AgentCard() {
 
   const fresh = status === "idle" && !messages.length;
   return (
-    <article ref={ref} id="speak" aria-labelledby="speak-title" className="relative grid overflow-hidden rounded-[4px] bg-bg-2 lg:row-span-3 lg:grid-rows-subgrid">
+    <article ref={ref} id="speak" aria-labelledby="speak-title" className="relative grid overflow-hidden rounded-[4px] bg-black outline outline-1 -outline-offset-1 outline-line lg:row-span-3 lg:grid-rows-subgrid">
       <div className="relative h-(--card-art) overflow-visible">
         {/* The same ground as the words below, and the light reaches down toward them, so the card is one thing. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[118%] [mask-image:linear-gradient(#000_72%,transparent)]"><Orb signal={agent.signal} size="full" lift={0.15} /></div>
@@ -44,7 +44,7 @@ export function AgentCard() {
         <PrivacyNote className="!text-left" />
       </div>
       {chat && (
-        <div className="fade-in absolute inset-x-0 top-0 bottom-[126px] z-10 flex flex-col bg-bg-2">
+        <div className="fade-in absolute inset-x-0 top-0 bottom-[126px] z-10 flex flex-col bg-black">
           <IconButton name="close" label="Close chat" onClick={() => setChat(false)} className="absolute top-1.5 right-1.5 z-10" />
           <Chat />
         </div>

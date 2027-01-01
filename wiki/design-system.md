@@ -40,7 +40,7 @@ all use them, and one gutter (`--gut`).
   `animation/card-explainer.mp4` (watermarked).
 
 ## Happenous header and strip (owner, 2027-01-01)
-- Header: a dark drawn map (`HeaderMap`) with example activities hung off the phone's edges. Under it, `CityStrip`: orange, white type and icons,
+- Header: the football-ground photograph (`card-activities.jpg`, brought back by the owner 2027-01-01), darkened, with example activities hung off the phone's edges. Under it, `CityStrip`: orange, white type and icons,
   moving left to right, with a stop button; under reduced motion it is a still row that scrolls by hand.
 
 ## No white panels (owner, 2027-01-01)
@@ -68,6 +68,7 @@ Motion answers a person, explains something, or carries the eye. CSS plus one sm
 - `drift` on `Picture`: slow parallax, large pictures only. `.zoom`: pictures you can choose between.
 - Demonstrations: `LiveMap` (pins that open), `PhoneDemo` (three steps, three screens), `Decide` (rule, model or person), `Flow` (connected
   parts), `People` (five sentences that draw themselves, on Careers), film previews on hover in `Screening`.
+- The orb always sits on pure black (`bg-black`): card, corner button, panel and picture (owner, 2027-01-01).
 - Orb: answers the microphone and the voice band by band, flows between states, and opens a little under the pointer.
 - Home hero: `components/home/city-engine.ts`, a WebGL2 point-cloud city. Pauses off screen, has a pause button, drops points
   if frames run long, still under reduced motion, and a photograph where WebGL2 is missing.

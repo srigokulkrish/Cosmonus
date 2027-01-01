@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ActivityCard, CheckInDemo, Phone, HostDemo, Hx, hxScope, SceneTile, stepScreens } from "@/components/happenous/Happenous";
 import { CityStrip } from "@/components/happenous/CityStrip";
-import { Around, HeaderMap } from "@/components/happenous/HeaderMap";
+import { Around } from "@/components/happenous/Around";
 import { PhoneDemo } from "@/components/happenous/PhoneDemo";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Closing, Faq, Head, Read, Rows, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
+import { Picture } from "@/components/ui/Picture";
 import { happenous as c } from "@/content/products";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -21,7 +22,8 @@ export default function HappenousPage() {
       {faq && <JsonLd data={faq} />}
 
       <header className="relative isolate overflow-hidden bg-happenous">
-        <HeaderMap />
+        <Picture first src="/media/happenous/card-activities.jpg" alt="" sizes="100vw" position="62% 70%" className="!absolute inset-0 -z-10" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/70 lg:bg-transparent lg:bg-linear-to-r lg:from-black/85 lg:via-black/55 lg:to-black/15" />
         <div className="shell grid12 min-h-[calc(100svh-72px-84px)] items-center gap-y-12 py-14">
           <div className="flex flex-col items-start gap-7 lg:col-span-8">
             <h1 className="t-display"><span className="sr-only">Happenous: </span>{c.hero.title.join(" ")}</h1>
