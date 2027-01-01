@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { menuForPath, menus, type MenuId } from "@/lib/site";
-import { Logo } from "./Logo";
+import { HomeLink } from "./HomeLink";
 
 /**
  * Each label is a link to its overview; its panel opens on hover, or from the small button beside it for keyboard and touch.
@@ -82,9 +82,7 @@ export function Header() {
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && e.relatedTarget && setOpen(null)}
     >
       <div className="shell flex h-[72px] items-center justify-between lg:grid12">
-        <Link href="/" aria-label="Cosmonus home" className="flex h-11 items-center justify-self-start lg:col-span-4">
-          <Logo />
-        </Link>
+        <HomeLink className="justify-self-start lg:col-span-4" />
         <nav aria-label="Main" className="hidden lg:col-span-6 lg:block">
           <ul ref={list} className="relative flex list-none items-center gap-7 p-0">
             <li ref={mark} role="presentation" aria-hidden="true" className="menu-mark pointer-events-none absolute bottom-1 left-0 h-px w-[100px] origin-left bg-fg opacity-0" />
@@ -155,9 +153,7 @@ export function Header() {
 
       <dialog ref={sheet} aria-label="Menu" className="sheet m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-bg text-fg backdrop:bg-bg">
         <div className="shell flex h-[72px] items-center justify-between">
-          <Link href="/" aria-label="Cosmonus home" onClick={() => sheet.current?.close()} className="flex h-11 items-center">
-            <Logo />
-          </Link>
+          <HomeLink onClick={() => sheet.current?.close()} />
           <button type="button" onClick={() => sheet.current?.close()} className="h-11 rounded-full border border-edge px-5 text-base">
             Close
           </button>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { menus, site } from "@/lib/site";
 import { CookieChoice } from "./Analytics";
-import { Logo } from "./Logo";
+import { HomeLink } from "./HomeLink";
 
 export function Footer() {
   return (
@@ -9,9 +9,7 @@ export function Footer() {
       <div className="shell flex flex-col gap-14 pt-14 pb-8">
         <div className="grid12 gap-y-12">
           <div className="flex flex-col items-start gap-4 lg:col-span-4">
-            <Link href="/" aria-label="Cosmonus home" className="flex h-11 items-center">
-              <Logo className="h-5 w-[154px]" />
-            </Link>
+            <HomeLink logo="h-5 w-[154px]" />
             <p className="t-body text-dim">{site.tagline}<span className="block">{site.place.city}, {site.place.country}</span></p>
             <a href={`mailto:${site.contactEmail}`} className="link flex min-h-11 items-center">
               {site.contactEmail}
