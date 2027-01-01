@@ -927,5 +927,5 @@
 
 ## [2027-01-01] design | Products, StayOnMap, Happenous and the founder, from the owner's brief
 - Products: two full-width chapters, no comparison table. StayOnMap: a real map of Chennai to drag, five steps on real screens, fraud checks drawn, 47 cities plotted. Happenous: people doing things together, no running; Hosts, Crews and Buddies on real screens; twenty cities plotted.
-- About: a section on the founder with their own portrait. Profiles are the ones linked from srigokulkrishnan.com, also in the Organization data.
+- About: a section on the founder with their own portrait. Profiles are the ones linked from srigokulkrishnan.com, except LinkedIn, whose address the owner gave; also in the Organization data.
 - The Happenous scene is now people walking on the beach (`meet`), and every drawn map is real Chennai. Unused drawings and copy removed.

@@ -88,9 +88,9 @@ export const site = {
   founder: {
     name: "Sri Gokul Krishnan",
     url: "https://srigokulkrishnan.com",
-    /** The profiles linked from srigokulkrishnan.com, and the GitHub account this site is published from. */
+    /** From srigokulkrishnan.com, except LinkedIn (given by the owner, 2027-01-01) and GitHub (the account this site is published from). */
     profiles: [
-      { name: "LinkedIn", href: "https://www.linkedin.com/in/sri-gokul-krishnan-/" },
+      { name: "LinkedIn", href: "https://www.linkedin.com/in/srigokulkrishnan/" },
       { name: "Instagram", href: "https://www.instagram.com/srigokulkrishnan/" },
       { name: "X", href: "https://x.com/srigokulkrishn" },
       { name: "GitHub", href: "https://github.com/srigokulkrish" },
