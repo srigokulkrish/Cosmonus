@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/site/JsonLd";
+import { CheckInDemo, Hx, Phone } from "@/components/happenous/Happenous";
+import { DrawnMap, StayScorePanel, Sx } from "@/components/stayonmap/StayOnMap";
 import { Closing, PageTitle, Rows, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
-import { Picture } from "@/components/ui/Picture";
 import { home } from "@/content/home";
 import { productsPage as c } from "@/content/products";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -11,9 +12,45 @@ import { happenousOnPlay } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/product" });
 
+/** The map and the score on it: the two things StayOnMap is for. The panel joins once the card is wide enough. */
+function StayOnMapArt() {
+  return (
+    <Sx className="h-full [&_.sx-map]:!h-full">
+      <div role="img" aria-label="StayOnMap, simplified: homes on a city map with the rent on each pin, beside one home's StayScore of 4.4 out of 5." className="h-full">
+        <div className="h-full @min-[600px]:hidden">
+          <DrawnMap
+            pins={[{ x: 26, y: 26, type: "apartment", label: "₹18K · 2BHK" }, { x: 72, y: 20, type: "pg", label: "₹8.5K" }, { x: 58, y: 50, type: "apartment", label: "₹24K · 3BHK", sel: true }, { x: 24, y: 66, type: "house", label: "₹32K" }, { x: 70, y: 84, type: "commercial", label: "₹45K" }]}
+            clusters={[{ x: 82, y: 36, count: 5 }]}
+          />
+        </div>
+        <div className="hidden h-full @min-[600px]:block">
+          <DrawnMap
+            pins={[{ x: 14, y: 30, type: "apartment", label: "₹18K · 2BHK" }, { x: 36, y: 18, type: "pg", label: "₹8.5K" }, { x: 34, y: 47, type: "apartment", label: "₹24K · 3BHK", sel: true }, { x: 13, y: 62, type: "house", label: "₹32K" }, { x: 35, y: 80, type: "commercial", label: "₹45K" }]}
+            clusters={[{ x: 14, y: 84, count: 3 }]}
+          />
+          <div aria-hidden="true" className="absolute inset-y-0 right-7 z-[4] flex w-[300px] items-center"><StayScorePanel /></div>
+        </div>
+        <span className="example !top-3 !bottom-auto !left-3">Example</span>
+      </div>
+    </Sx>
+  );
+}
+
+/** Finding an activity, then turning up to it. The check-in joins once the card is wide enough. */
+function HappenousArt() {
+  return (
+    <div className="relative h-full bg-[#1d110b]">
+      <Hx className="absolute inset-x-0 top-9 flex justify-center @min-[600px]:inset-x-auto @min-[600px]:left-7">
+        <div role="img" aria-label="The Happenous app, simplified: activities happening nearby, such as a sunrise run and badminton doubles."><Phone /></div>
+      </Hx>
+      <div className="absolute inset-y-0 right-6 hidden w-[370px] items-center [zoom:0.78] @min-[600px]:flex"><CheckInDemo label="Checking in to an activity with the Host's six-character code." /></div>
+    </div>
+  );
+}
+
 const pair = [
-  { name: "StayOnMap", href: "/product/stayonmap", ...home.products.stayonmap, image: "/media/stayonmap/step-2.jpg", alt: "Two people arriving at the gate of an apartment building at dusk.", out: "https://www.stayonmap.com", action: "Open StayOnMap" },
-  { name: "Happenous", href: "/product/happenous", ...home.products.happenous, image: "/media/happenous/band.jpg", alt: "Friends sitting together on a rooftop under a red evening sky.", out: happenousOnPlay("product-index"), action: "Get it on Google Play" },
+  { name: "StayOnMap", href: "/product/stayonmap", ...home.products.stayonmap, art: <StayOnMapArt />, out: "https://www.stayonmap.com", action: "Open StayOnMap" },
+  { name: "Happenous", href: "/product/happenous", ...home.products.happenous, art: <HappenousArt />, out: happenousOnPlay("product-index"), action: "Get it on Google Play" },
 ];
 
 export default function ProductsPage() {
@@ -21,16 +58,15 @@ export default function ProductsPage() {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/product" }])} />
       <PageTitle title={c.title} lead={c.lead} />
-      {/* One picture for each question: where you live, and what you do there. */}
+      {/* The products themselves, drawn: no scenes, no photographs (owner, 2027-01-01). */}
       <section aria-label="The two products" className="shell pairs gap-y-5">
-        {pair.map((p, i) => (
-          <article key={p.name} className="relative isolate flex min-h-[clamp(480px,72svh,700px)] flex-col justify-end overflow-hidden rounded-[4px]">
-            <Picture src={p.image} alt={p.alt} first={i === 0} sizes="(min-width: 768px) 50vw, 100vw" className="!absolute inset-0 -z-10" />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black via-black/45 to-black/5" />
-            <div className="flex flex-col items-start gap-4 p-6 lg:p-9">
+        {pair.map((p) => (
+          <article key={p.name} className="flex flex-col overflow-hidden rounded-[4px] bg-bg-2">
+            <div className="@container relative h-[clamp(400px,36vw,540px)] overflow-hidden">{p.art}</div>
+            <div className="flex flex-1 flex-col items-start gap-4 p-6 lg:p-9">
               <h2 className="t-h2"><Link href={p.href}>{p.name}</Link></h2>
-              <p className="t-lead max-w-[38ch] text-fg">{p.body}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <p className="t-lead max-w-[44ch] text-dim">{p.body}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-3">
                 <ButtonLink href={p.out}>{p.action}</ButtonLink>
                 <TextLink href={p.href} label={`About ${p.name}`} />
               </div>

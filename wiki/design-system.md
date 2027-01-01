@@ -31,6 +31,10 @@ the real apps are light. Their colours are tokens at the top of `stayonmap.css` 
 reversed: low numbers are surfaces, high numbers are text. Pin colours and activity hues are the apps' own.
 The one exception is the Happenous launch film on `/studio/content`: it is a published film, shown as it is.
 
+## Show the product, not a scene (owner, 2027-01-01: the product cards "look AI generated")
+On `/product` the two cards are the drawn products: map with StayScore, phone with check-in. Do not put generated scenes of people or
+streets on a product card. The real screens in `raw/footage/product-screens` are light, and carry Google's map and a member's name.
+
 ## Avoid
 Uppercase labels above headings, one coloured word in a headline, "→" on links, rows of identical rounded cards, glass, gradients
 in colour, a fade-up on every section.

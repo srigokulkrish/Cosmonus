@@ -852,3 +852,6 @@
 - "What we are still working out" moved from home to `/product/stayonmap`.
 - Every page moved onto three shared lines (see design-system.md, Alignment). New blocks: `Side`, `LinkRows`; new utilities: `thirds`, `pairs`, `t-side`.
 - The drawn phone's floating labels (`HappenousWorld`) were removed with the old layouts.
+
+## [2027-01-01] design | Product cards show the products
+- `/product`: the two generated photographs are replaced by the drawn StayOnMap map with its StayScore and the Happenous phone with its check-in.
