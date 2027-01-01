@@ -949,3 +949,4 @@
 
 ## [2027-01-01] design | Two scenes on the home page
 - Owner: "top give me a different particle, bottom give me a different one". The skyline is gone: the page opens on Earth at night and ends on a ring of threads.
+- Then: "below particle can be related to space". The ring of threads became Saturn.

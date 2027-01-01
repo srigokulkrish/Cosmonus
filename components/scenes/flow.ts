@@ -207,31 +207,58 @@ void place(){
   },
 };
 
-/** The end of the home page: many threads that together make one thing, each passing through the same middle. */
-const ring: SceneDef = {
-  // a_pos.x along the thread, a_pos.y which thread
+/**
+ * The end of the home page: from Earth at the top, out to Saturn. Its rings keep their real proportions (in planet radii: C from
+ * 1.24, B from 1.53, the Cassini Division at 1.95, A from 2.03 to 2.27 with the Encke gap), and the inner ones go round faster.
+ */
+const saturn: SceneDef = {
+  // 0 the planet (a_pos round, and from pole to pole), 1 a ring (a_pos.x round, a_pos.y how far out), 2 a star
   glsl: /* glsl */ `
+bool ball(vec3 o, vec3 d, float far_){ o.y/=0.9; d.y/=0.9; float a=dot(d,d), b=dot(o,d), c=dot(o,o)-0.985, h=b*b-a*c; if(h<0.0) return false; float t=(-b-sqrt(h))/a; return t>0.002&&t<far_; }
+bool rings(vec3 o, vec3 d){ float t=-o.y/d.y; if(t<0.0) return false; float r=length((o+d*t).xz); return r>1.53&&r<2.27&&(r<1.95||r>2.03); }
 void place(){
-  float a=a_pos.x*6.28318, b=a_pos.y*6.28318+a+u_time*0.06;
-  float r=1.18+0.16*sin(b*2.0+u_time*0.3);
-  float R=3.45;
-  vec3 o=vec3(cos(b)*(R+r*cos(a)),r*sin(a)*0.92,sin(b)*(R+r*cos(a)));
-  vec3 m=vec3(cos(b)*cos(a),sin(a),sin(b)*cos(a));
-  float x=0.98+0.1*sin(u_time*0.13), z=-0.3+0.06*sin(u_time*0.1);
-  mat3 X=mat3(1.0,0.0,0.0,0.0,cos(x),sin(x),0.0,-sin(x),cos(x)), Z=mat3(cos(z),sin(z),0.0,-sin(z),cos(z),0.0,0.0,0.0,1.0);
-  p=Z*(X*o)+vec3(u_mid,-10.0); m=Z*(X*m);
-  float face=dot(m,normalize(u_eye-p)), g=fract(a_pos.x-u_time*0.06+EXT);
-  light*=(face<0.0?0.3:0.55+0.5*max(0.0,m.y))+0.9*pow(1.0-abs(face),4.0)+1.5*smoothstep(0.92,1.0,g);
-  grown=smoothstep(0.0,0.25,u_rise*1.25-abs(a_pos.y*2.0-1.0));
+  if(KIND>1.5){ grown=smoothstep(0.0,0.5,u_rise); light*=0.7+0.3*sin(u_time*(0.3+RND)+RND*50.0); return; }
+  float S=2.3, x=0.44+0.05*sin(u_time*0.09), z=-0.36;
+  mat3 X=mat3(1.0,0.0,0.0,0.0,cos(x),sin(x),0.0,-sin(x),cos(x)), Z=mat3(cos(z),sin(z),0.0,-sin(z),cos(z),0.0,0.0,0.0,1.0), M=Z*X;
+  vec3 middle=vec3(u_mid,-10.0), eye=transpose(M)*(u_eye-middle)/S, sun=normalize(transpose(M)*vec3(-0.62,0.42,0.75)), q;
+  if(KIND<0.5){
+    float a=a_pos.x*6.28318+u_time*0.05, b=(a_pos.y-0.5)*3.14159;
+    vec3 d=vec3(cos(b)*cos(a),sin(b),cos(b)*sin(a)); q=d*vec3(1.0,0.9,1.0);
+    vec3 m=normalize(d/vec3(1.0,0.9,1.0)), v=normalize(eye-q); float face=dot(m,v);
+    float band=0.72+0.2*sin(b*17.0)+0.13*sin(b*41.0+1.0);
+    light*=step(0.0,face)*(0.03+1.15*pow(max(0.0,dot(m,sun)),0.8))*band*smoothstep(0.0,0.2,face);
+    if(rings(q,sun)) light*=0.3;
+    if(rings(q,v)) light*=0.25;
+    grown=smoothstep(0.0,0.25,u_rise*1.6-abs(a_pos.y-0.5));
+  } else {
+    float r=a_pos.y, a=a_pos.x*6.28318+u_time*0.42/pow(r,1.5);
+    q=vec3(cos(a)*r,0.0,sin(a)*r);
+    vec3 v=eye-q;
+    if(ball(q,v,1.0)) light=0.0;
+    if(ball(q,sun,99.0)) light*=0.05;
+    light*=0.8+0.5*RND;
+    grown=smoothstep(0.0,0.3,u_rise*2.2-0.5-(r-1.24)*0.9);
+  }
+  p=middle+M*q*S; size=0.8;
 }`,
   fine: true,
-  middle: (tall) => (tall ? [0.5, 3.4] : [3.7, 2.9]),
-  wall: -8,
-  wander: (t) => [3 + Math.sin(t * 0.25) * 4, 2.4 + Math.cos(t * 0.2) * 2],
-  fog: [24, 60],
-  focus: [17, 2.4],
-  camera: (t, s, tall) => ({ eye: [sway(t, 1.6), 2.4 + s * 3, tall ? 12 : 7.5], look: [0, tall ? 0 : 0.9, -10], fov: tall ? 50 : 42 }),
-  plan(put) { threads(150, 1000, (u, v, l) => put(u, l / 150, 0, 0, 0.24, 0, (l * 0.618) % 1)); },
+  middle: (tall) => (tall ? [0.3, 3.9] : [3.9, 2.9]),
+  wall: -9,
+  wander: (t) => [3.6 + Math.cos(t * 0.3) * 4, 2.8 + Math.sin(t * 0.3) * 1.6],
+  fog: [34, 90],
+  focus: [17, 1.2],
+  camera: (t, s, tall) => ({ eye: [sway(t, 1.8), 2.4 + s * 3, tall ? 12 : 7.5], look: [0, tall ? 0 : 0.9, -10], fov: tall ? 50 : 42 }),
+  plan(put, rnd) {
+    threads(130, 760, (u, v) => put(u, v, 0, 0, 0.42));
+    for (let l = 0; l < 150; l++) {
+      const r = 1.24 + (l / 149) * 1.03;
+      if ((r > 1.95 && r < 2.03) || Math.abs(r - 2.214) < 0.008) continue;
+      const light = (r < 1.53 ? 0.05 : r < 1.95 ? 0.185 : 0.12) * (0.45 + 0.85 * rnd()), start = rnd();
+      const n = Math.round(620 * r);
+      for (let i = 0; i < n; i++) put((i / n + start) % 1, r, 0, 1, light);
+    }
+    for (let i = 0; i < 900; i++) put(rnd() * 90 - 45, rnd() * 44 - 14, -46 - rnd() * 8, 2, 0.12 + Math.pow(rnd(), 7) * 0.9);
+  },
 };
 
-export const flow = { ring, both, meet, form, network, rhythm, people, signal };
+export const flow = { saturn, both, meet, form, network, rhythm, people, signal };

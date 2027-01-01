@@ -73,14 +73,14 @@ Motion answers a person, explains something, or carries the eye. CSS plus one sm
   parts), `People` (five sentences that draw themselves, on Careers), film previews on hover in `Screening`.
 - The orb always sits on pure black (`bg-black`): card, corner button, panel and picture (owner, 2027-01-01).
 - Orb: answers the microphone and the voice band by band, flows between states, and opens a little under the pointer.
-- **Every page ends in its own scene of light** (owner, 2027-01-01), through `<Closing scene="…">`. Home is `ring`; StayOnMap `homes`, Happenous `meet`, Products `both`,
+- **Every page ends in its own scene of light** (owner, 2027-01-01), through `<Closing scene="…">`. Home is `saturn`; StayOnMap `homes`, Happenous `meet`, Products `both`,
   Solutions `tower`, Design `form`, Development `code`, Intelligence `network`, Studio `lens`, Animation `zoetrope`, Content `rhythm`, About `terrain`,
   Careers `people`, Research `galaxy`, Blog `ocean`; research areas are mapped in `AreaPage.tsx`. Photography keeps its camera portrait. Contact opens with `signal`, beside the headline; nothing moves behind its form.
 - **No dotted drawings of people or things** (owner, 2027-01-01, three times: "clumsy"). No walkers, riders, pins or browser windows made of points. A scene shows what its page is about by how it
   moves, in threads and clouds packed close enough to read as one: `flow.ts`, with `fine: true` (no twinkle, soft focus by depth, phones draw every second point).
   `homes` is `streets.ts`: Chennai's real streets from OpenStreetMap, so its page carries the credit (`credit` on `Closing`). `both` and `homes` and `meet` wear the products' own colours; the company's scenes stay white.
   `engine.ts` draws; `globe.ts`, `scenes.ts`, `flow.ts` and `streets.ts` say what; `figures.ts` has only the zoetrope's runner.
-- Home opens on `globe.ts`, Earth at night from Natural Earth (`public/media/maps/earth.png`; land and towns, no borders, one pulse at Chennai), and ends on `ring` in `flow.ts`. The two are different on purpose (owner, 2027-01-01). Pauses off screen, has a pause button, drops points
+- Home opens on `globe.ts`, Earth at night from Natural Earth (`public/media/maps/earth.png`; land and towns, no borders, one pulse at Chennai), and ends further out, on `saturn` in `flow.ts` (real ring proportions). The two are different on purpose (owner, 2027-01-01). Pauses off screen, has a pause button, drops points
   if frames run long, still under reduced motion, and a photograph where WebGL2 is missing.
 - `.arrive` (large media opens as it enters) and `.read` (a statement brightens as you read) are scroll-driven CSS, no script.
 - `Film` plays only while visible, with a pause button, and never by itself under reduced motion or Save-Data.
