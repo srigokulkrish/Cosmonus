@@ -4,8 +4,11 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { CityEngine } from "./city-engine";
 
-/** The hero's city of light. Loads after the words, stops off screen, and holds still under reduced motion. */
-export function City() {
+/**
+ * The city of light. Loads after the words, stops off screen, and holds still under reduced motion. At the top of the page
+ * scrolling lifts away from it. With `arrive`, at the end, scrolling comes down to it and it is built as it is reached.
+ */
+export function City({ arrive = false }: { arrive?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const engine = useRef<CityEngine | undefined>(undefined);
   const [failed, setFailed] = useState(false);
@@ -17,23 +20,34 @@ export function City() {
     const canvas = ref.current;
     if (!canvas) return;
     let gone = false;
-    let seen = true;
+    let seen = !arrive;
+    let loading = false;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     const run = () => (seen && !document.hidden && !held.current ? engine.current?.start() : engine.current?.stop());
 
-    void import("./city-engine").then(({ CityEngine: Engine }) => {
-      if (gone) return;
-      setStill(calm);
-      try {
-        engine.current = new Engine(canvas, { share: coarse ? 0.45 : 1, maxDpr: coarse ? 1.5 : 1.75, still: calm });
-        engine.current.resize();
-        run();
-        canvas.style.opacity = "1";
-      } catch {
-        setFailed(true);
-      }
-    });
+    const height = () => {
+      if (!arrive) return Math.min(1, window.scrollY / canvas.clientHeight);
+      return Math.max(-0.3, Math.min(1, canvas.getBoundingClientRect().top / window.innerHeight));
+    };
+    const load = () => {
+      if (loading) return;
+      loading = true;
+      void import("./city-engine").then(({ CityEngine: Engine }) => {
+        if (gone) return;
+        setStill(calm);
+        try {
+          engine.current = new Engine(canvas, { share: coarse ? 0.45 : arrive ? 0.85 : 1, maxDpr: coarse ? 1.5 : 1.75, still: calm });
+          engine.current.scrolled(calm && arrive ? 0 : height());
+          engine.current.resize();
+          run();
+          canvas.style.opacity = "1";
+        } catch {
+          setFailed(true);
+        }
+      });
+    };
+    if (!arrive) load();
 
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -42,8 +56,15 @@ export function City() {
       engine.current?.point(Math.abs(x) <= 1 && Math.abs(y) <= 1 ? { x, y } : null);
     };
     const leave = () => engine.current?.point(null);
-    const scroll = () => engine.current?.scrolled(Math.min(1, window.scrollY / canvas.clientHeight));
-    const view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); });
+    const scroll = () => engine.current?.scrolled(height());
+    // Arriving: fetched a little early, but nothing is built until a third of it can be seen.
+    let built = !arrive;
+    const view = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) load();
+      built ||= e.intersectionRatio > 0.3;
+      seen = e.isIntersecting && built;
+      run();
+    }, arrive ? { rootMargin: "200px 0px", threshold: [0, 0.3, 0.5] } : undefined);
     const size = new ResizeObserver(() => engine.current?.resize());
     view.observe(canvas);
     size.observe(canvas);
@@ -62,7 +83,7 @@ export function City() {
       engine.current?.destroy();
       engine.current = undefined;
     };
-  }, []);
+  }, [arrive]);
 
   const toggle = () => {
     held.current = !held.current;

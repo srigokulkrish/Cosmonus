@@ -27,11 +27,8 @@ export const home = {
   },
   contact: {
     title: "Let's build something meaningful.",
-    options: [
-      { topic: "project", title: "A technology project", body: "Design, development or AI for your business" },
-      { topic: "studio", title: "A Studio project", body: "Photography, film or content for your brand" },
-      { topic: "support", title: "StayOnMap or Happenous", body: "Questions about using our products" },
-      { topic: "general", title: "Something else", body: "Partnerships, press or a good idea" },
-    ],
+    lead: "A product, a system, a film or a question. Tell us in a few lines.",
+    project: { label: "Start a project", href: "/contact?topic=project" },
+    studio: { label: "Brief the Studio", href: "/contact?topic=studio" },
   },
 };

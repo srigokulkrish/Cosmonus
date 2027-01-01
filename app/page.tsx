@@ -163,24 +163,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-line">
-        <div className="shell sec">
-          <h2 data-reveal="" className="t-h1 metal">{c.contact.title}</h2>
-          <div className="grid12 mt-[clamp(32px,4vw,56px)] gap-y-6">
-            <p className="t-body lg:col-span-4">
-              <span className="block text-dim">Write to us directly</span>
-              <a href={`mailto:${site.contactEmail}`} className="link inline-flex min-h-11 items-center t-h3">{site.contactEmail}</a>
-            </p>
-          <ul data-reveal="list" className="pairs list-none p-0 lg:col-span-8">
-            {c.contact.options.map((o) => (
-              <li key={o.topic}>
-                <Link href={`/contact?topic=${o.topic}`} className="group flex h-full flex-col gap-2 border-t border-edge py-6 transition-colors duration-200 hover:border-fg">
-                  <span className="t-h3 link">{o.title}</span>
-                  <span className="t-body text-dim">{o.body}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      {/* The page ends where it began: the same city, built as you arrive. */}
+      <section className="relative isolate flex min-h-[96svh] items-end overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <City arrive />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-bg to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-linear-to-t from-bg from-15% via-bg/80 via-60% to-transparent" />
+        </div>
+        <div className="shell grid12 pointer-events-none items-end gap-y-8 pb-[clamp(36px,5vw,72px)] max-sm:pb-24">
+          <h2 data-reveal="" className="t-display metal lg:col-span-8">{c.contact.title}</h2>
+          <div className="pointer-events-auto flex flex-col items-start gap-6 lg:col-span-4 lg:pb-2">
+            <p className="t-lead text-silver">{c.contact.lead}</p>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href={c.contact.project.href}>{c.contact.project.label}</ButtonLink>
+              <ButtonLink href={c.contact.studio.href} variant="secondary">{c.contact.studio.label}</ButtonLink>
+            </div>
+            <a href={`mailto:${site.contactEmail}`} className="link inline-flex min-h-11 items-center">{site.contactEmail}</a>
           </div>
         </div>
       </section>

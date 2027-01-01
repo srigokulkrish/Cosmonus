@@ -53,6 +53,9 @@ function seeded(seed: number) {
 
 const riverAt = (x: number) => -3.4 + 2.3 * Math.sin(x * 0.19 + 0.6) + 0.06 * x;
 
+/** The plan is the same every time, and the page shows it twice. */
+let planned: Float32Array | undefined;
+
 /** Builds the whole city as x, y, z, random, kind, light, speed, unused. */
 function plan(): Float32Array {
   const rnd = seeded(11);
@@ -175,7 +178,7 @@ export class CityEngine {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(program) ?? "link");
     this.program = program;
     for (const u of ["u_cam", "u_time", "u_rise", "u_px", "u_probe"]) this.at[u] = gl.getUniformLocation(program, u);
-    const data = plan();
+    const data = (planned ??= plan());
     this.count = data.length / 8;
     this.vao = gl.createVertexArray()!;
     gl.bindVertexArray(this.vao);
@@ -208,7 +211,7 @@ export class CityEngine {
     this.pointer.on = !!at;
     if (at) Object.assign(this.pointer, at);
   }
-  /** 0 at the top of the page, 1 once the hero has scrolled away. */
+  /** 0 is the usual view, 1 is high above it, and a little below 0 is nearer the street. */
   scrolled(v: number) { this.scroll = v; }
 
   start() {

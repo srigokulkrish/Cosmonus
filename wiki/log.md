@@ -890,3 +890,7 @@
 - The park portrait replaces the street one (`portrait-street.jpg` is no longer used), with its own camera settings.
 - The glass takes the burger's place in the roll. "When the place does not exist" and its three generated pictures are gone; one real
   photograph, the sea at dusk (`sea-dusk-wide.jpg`, from DSC03559), fills the width instead (owner: real image). The camera's clock had the wrong year: never show dates.
+
+## [2027-01-01] design | Home ends in the city it began with
+- "Let's build something meaningful": the city of light (`City arrive`) comes down to street level and is built as it is reached. Four topic
+  links became two buttons and the email address. The city's plan is worked out once and used twice.
