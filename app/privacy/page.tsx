@@ -19,8 +19,8 @@ const sections: LegalSection[] = [
       <>
         <p>This website does not ask you to create an account and does not use advertising trackers.</p>
         <p>
-          The <Link href="/contact">contact form</Link> sends us your name, email address and message, and your
-          phone number if you choose to give it. It reaches our inbox through Resend, an email delivery service, which processes it
+          The <Link href="/contact">contact form</Link> sends us your name, email address and message, and
+          anything else you choose to give: what you need and when, a budget, a link, your company or a phone number. It reaches our inbox through Resend, an email delivery service, which processes it
           for us and may keep a record of the delivery. This website keeps no copy of its own. To prevent abuse, our server counts
           messages by IP address in memory for up to a day, and writes none of them down.
         </p>

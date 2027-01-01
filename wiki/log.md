@@ -894,3 +894,8 @@
 ## [2027-01-01] design | Home ends in the city it began with
 - "Let's build something meaningful": the city of light (`City arrive`) comes down to street level and is built as it is reached. Four topic
   links became two buttons and the email address. The city's plan is worked out once and used twice.
+
+## [2027-01-01] feature | The contact form asks what someone needs; Photography ends with the camera on you
+- /contact: ten choices (as many as apply), a message, and for projects when, budget and a link; company joins phone as optional. Budget is
+  written in, not picked: no price levels have been given. Only message, name and email are required.
+- "Show people the real thing": `FocusPull` with the photographer (`photographer.jpg`, from DSC02687).

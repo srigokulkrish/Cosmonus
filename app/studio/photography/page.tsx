@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { JsonLd } from "@/components/site/JsonLd";
-import { Closing, Head, Steps } from "@/components/ui/Blocks";
+import { FocusPull } from "@/components/studio/FocusPull";
+import { Head, Steps, TextLink } from "@/components/ui/Blocks";
+import { ButtonLink } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
 import { photographyPage as c, photos, type Photo } from "@/content/studio";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -74,7 +76,25 @@ export default function PhotographyPage() {
           </div>
         </div>
       </section>
-      <Closing {...c.closing} second={{ href: "/studio/animation", label: "See animation and video" }} />
+      {/* The camera turns on the visitor: out of focus as they arrive, then sharp. */}
+      <section className="relative isolate overflow-hidden bg-black lg:flex lg:min-h-[96svh] lg:items-end">
+        <div className="relative h-[min(110vw,62svh)] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[64%]">
+          <FocusPull src={photos.photographer.src} alt={photos.photographer.alt} sizes="(min-width: 1024px) 64vw, 110vw" className="absolute inset-0" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-t from-black to-transparent to-40% lg:bg-linear-to-r lg:from-0% lg:to-45%" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-linear-to-t from-black/95 via-black/70 via-50% to-transparent max-lg:hidden" />
+        </div>
+        <div className="shell grid12 pointer-events-none relative items-end gap-y-8 pt-6 pb-16 lg:pt-40">
+          <h2 data-reveal="" className="t-display lg:col-span-7">{c.closing.title}</h2>
+          <div className="pointer-events-auto flex flex-col items-start gap-6 lg:col-span-4 lg:col-start-9 lg:pb-2">
+            <p className="t-lead">{c.closing.body}</p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <ButtonLink href={c.closing.href}>{c.closing.action}</ButtonLink>
+              <TextLink href="/studio/animation" label="See animation and video" />
+            </div>
+            <p className="t-small text-silver tabular-nums">{photos.photographer.specs.split(" · ").join(", ")}</p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -375,3 +375,23 @@
 }
 /* One thing replaced by another in the same place. */
 .swap { animation: rise 260ms var(--ease-out); }
+
+/* A photograph that finds its focus (components/studio/FocusPull.tsx). The sharp picture sits over a soft one behind a round
+   mask; `--fr` is how far the focus reaches. */
+@property --fr { syntax: "<length>"; inherits: true; initial-value: 2600px; }
+.focus-pull { --fr: 2600px; --fx: 50%; --fy: 50%; transition: --fr 1.1s var(--ease-out); cursor: crosshair; }
+.focus-pull[data-focus="out"] { --fr: 0px; }
+.focus-pull[data-focus="in"] { transition-delay: 500ms; }
+.focus-pull[data-focus="pull"] { --fr: 300px; transition-duration: 500ms; }
+.focus-pull .soft { filter: blur(14px); transform: scale(1.04); }
+.focus-pull .sharp { -webkit-mask-image: radial-gradient(circle var(--fr) at var(--fx) var(--fy), #000 55%, transparent); mask-image: radial-gradient(circle var(--fr) at var(--fx) var(--fy), #000 55%, transparent); }
+.brackets { position: absolute; left: var(--fx); top: var(--fy); width: clamp(120px, 15vw, 210px); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; transition: scale 260ms var(--ease-out), opacity 260ms; }
+.brackets i { position: absolute; width: 22px; height: 22px; border: solid #fff; border-width: 2px 0 0 2px; }
+.brackets i:nth-child(2) { right: 0; rotate: 90deg; }
+.brackets i:nth-child(3) { right: 0; bottom: 0; rotate: 180deg; }
+.brackets i:nth-child(4) { bottom: 0; rotate: 270deg; }
+.focus-pull[data-focus="out"] .brackets { scale: 1.5; opacity: 0.5; }
+.focus-pull[data-focus="in"] .brackets { animation: lock-on 900ms var(--ease-out); }
+.focus-pull[data-focus="pull"] .brackets { scale: 0.8; }
+@keyframes lock-on { 0% { scale: 1.5; } 35% { scale: 0.86; } 55% { scale: 1.1; } 75%, 88% { scale: 1; opacity: 1; } 81% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .focus-pull, .brackets { transition: none; animation: none !important; } }

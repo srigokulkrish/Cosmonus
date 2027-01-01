@@ -39,6 +39,12 @@ export const photos = {
     title: "After sunset", specs: "1/5 s · f/2.8 · ISO 160 · 72 mm", time: "19:08",
     note: "A fifth of a second softens the waves into brushstrokes and lets the last colour settle on the water.",
   },
+  photographer: {
+    src: `${PH}/photographer.jpg`, ratio: 1, position: "50% 50%",
+    alt: "The studio's photographer pointing a Sony camera straight at you, one eye beside the lens.",
+    title: "Behind the lens", specs: "1/100 s · f/2.8 · ISO 2000 · 75 mm",
+    note: "Sony α6700, 18–50 mm f/2.8.",
+  },
   sign: {
     src: `${PH}/sign-night.jpg`, ratio: 3 / 2, position: "50% 45%",
     alt: "A lit restaurant sign with marquee bulbs on a building front at night.",

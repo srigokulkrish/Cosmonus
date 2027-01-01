@@ -1,7 +1,7 @@
 import { toTopic, topics } from "@/components/contact/topics";
 import { fail, readBody, sameOrigin, visitorOf } from "@/lib/agent/http";
 import { checkLimit } from "@/lib/agent/limits";
-import { enquiryProblems, type Enquiry } from "@/lib/contact";
+import { enquiryEmail, enquiryFields, enquiryProblems, type Enquiry } from "@/lib/contact";
 
 /**
  * POST /api/contact — sends the contact form to CONTACT_TO_EMAIL through Resend, with the visitor as the reply address.
@@ -22,7 +22,9 @@ export async function POST(request: Request) {
     return fail("bad_request", 400);
   }
   const text = (k: string) => (typeof data[k] === "string" ? (data[k] as string) : "");
-  const enquiry: Enquiry = { name: oneLine(text("name")), email: oneLine(text("email")), phone: oneLine(text("phone")), message: text("message").trim() };
+  const enquiry = Object.fromEntries(enquiryFields.map((k) => [k, k === "message" ? text(k).trim() : oneLine(text(k))])) as Enquiry;
+  // Only the choices the form offers are ever repeated in the email.
+  const needs = Array.isArray(data.needs) ? data.needs.filter((n) => typeof n === "string") : [];
   if (enquiryProblems(enquiry).length) return fail("bad_request", 400);
   // A field people never see: whatever fills it in is a script, and is told nothing.
   if (text("extra")) return Response.json({ ok: true });
@@ -37,6 +39,7 @@ export async function POST(request: Request) {
   if (wait) return fail("rate_limited", 429, wait);
 
   const topic = topics.find((t) => t.value === toTopic(text("topic")))!;
+  const email = enquiryEmail(enquiry, needs, text("when"), topic.label);
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -47,8 +50,7 @@ export async function POST(request: Request) {
         from: process.env.CONTACT_FROM_EMAIL || "Cosmonus website <onboarding@resend.dev>",
         to: [to],
         reply_to: enquiry.email,
-        subject: `${topic.label}, from ${enquiry.name}`,
-        text: `${enquiry.message}\n\nName: ${enquiry.name}\nEmail: ${enquiry.email}\nPhone: ${enquiry.phone || "not given"}\nAbout: ${topic.label}`,
+        ...email,
       }),
     });
     if (res.ok) return Response.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });

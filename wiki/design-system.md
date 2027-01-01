@@ -66,6 +66,7 @@ Motion answers a person, explains something, or carries the eye. CSS plus one sm
   what is below the screen is held back, so pages are whole without script. `Head`, `Side`, `Rows`, `Steps`, `Picture` already carry it.
 - Header: a line slides under the section you are in; the panel unrolls; the phone menu's rows follow one another.
 - `drift` on `Picture`: slow parallax, large pictures only. `.zoom`: pictures you can choose between.
+- `FocusPull` (Photography's last section): a photograph that locks into focus on arrival and follows the mouse.
 - Demonstrations: `LiveMap` (pins that open), `PhoneDemo` (three steps, three screens), `Decide` (rule, model or person), `Flow` (connected
   parts), `People` (five sentences that draw themselves, on Careers), film previews on hover in `Screening`.
 - The orb always sits on pure black (`bg-black`): card, corner button, panel and picture (owner, 2027-01-01).
