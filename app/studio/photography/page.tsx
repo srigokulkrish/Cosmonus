@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { JsonLd } from "@/components/site/JsonLd";
-import { Closing, Head, Rows } from "@/components/ui/Blocks";
+import { Closing, Head, Steps } from "@/components/ui/Blocks";
 import { Picture } from "@/components/ui/Picture";
 import { photographyPage as c, photos, type Photo } from "@/content/studio";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -45,12 +45,23 @@ export default function PhotographyPage() {
           <Shot p={photos.sign} sizes={wide} className="lg:col-span-8" />
           <Shot p={photos.burger} sizes={third} className="lg:col-span-4" />
           <Shot p={photos.sun} sizes={third} className="lg:col-span-4" />
-          <Shot p={photos.street} sizes={wide} className="lg:col-span-8" />
+          <Shot p={photos.park} sizes={wide} className="lg:col-span-8" />
         </div>
       </section>
-      <section className="shell grid12 items-center gap-y-10 pb-[clamp(72px,9vw,150px)]">
-        <Shot p={photos.glass} sizes={third} className="lg:col-span-4" />
-        <div className="flex flex-col gap-8 lg:col-span-8"><h2 className="t-h2">{c.receive.title}</h2><Rows items={c.receive.items} /></div>
+      <section className="shell pb-[clamp(72px,9vw,150px)]">
+        <Head title={c.receive.title} lead={c.receive.lead} />
+        {/* Each grows by its own shape, so all four stand at one height. On a phone the banner takes its own line. */}
+        <ul data-reveal="list" className="mt-12 flex list-none flex-wrap gap-x-3 gap-y-6 p-0 sm:flex-nowrap sm:gap-x-5">
+          {c.receive.cuts.map((cut, i) => (
+            <li key={cut.name} style={{ flexGrow: cut.ratio }} className={`min-w-0 shrink basis-0 ${i ? "" : "max-sm:!basis-full"}`}>
+              <figure className="flex flex-col gap-3">
+                <Picture src={photos.glass.src} alt={i ? "" : photos.glass.alt} position={cut.position} ratio={String(cut.ratio)} sizes={i ? "(min-width: 640px) 25vw, 42vw" : "(min-width: 640px) 43vw, 100vw"} />
+                <figcaption className="t-small text-silver">{cut.name}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-[clamp(36px,4.5vw,64px)]"><Steps items={c.receive.items} numbered={false} /></div>
       </section>
       <section id="generated" className="bg-bg-2">
         <div className="shell sec">

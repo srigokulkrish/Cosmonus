@@ -884,3 +884,7 @@
 
 ## [2027-01-01] design | Ask Cosmonus AI, reworked
 - The orb lights the whole card; the description is replaced by two questions to tap and one field for typing or talking.
+
+## [2027-01-01] design | Photography: "What you receive" shows one photograph cut four ways
+- The glass photograph as a banner, shop listing, post and story, with the three kinds of picture under it.
+- The park portrait replaces the street one (`portrait-street.jpg` is no longer used), with its own camera settings.

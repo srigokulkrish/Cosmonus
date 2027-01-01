@@ -28,16 +28,10 @@ export const photos = {
     note: "Handheld at 1/10 s in a dim room. f/2.8 keeps the crust in focus and melts the table into soft blur.",
   },
   park: {
-    src: `${PH}/portrait-park.jpg`, ratio: 2 / 3, position: "50% 30%",
+    src: `${PH}/portrait-park.jpg`, ratio: 2 / 3, position: "50% 38%",
     alt: "A man in a beige hoodie standing under trees in a park, in soft evening light.",
     title: "Golden hour portrait", specs: "1/10 s · f/2.8 · ISO 50 · 75 mm", time: "17:38",
     note: "Warm, low sun filtered through the canopy. At 75 mm and f/2.8 the park falls away behind the subject.",
-  },
-  street: {
-    src: `${PH}/portrait-street.jpg`, ratio: 3 / 2, position: "60% 40%",
-    alt: "A man in a beige hoodie leaning on a railing while a car passes behind him in a bright street.",
-    title: "Motion blur", specs: "1/25 s · f/2.8 · ISO 250 · 75 mm", time: "19:16",
-    note: "1/25 s is slow enough to smear the passing car and fast enough to hold a still subject sharp.",
   },
   sign: {
     src: `${PH}/sign-night.jpg`, ratio: 3 / 2, position: "50% 45%",
@@ -121,6 +115,14 @@ export const photographyPage = {
   },
   receive: {
     title: "What you receive",
+    lead: "Finished photographs, cut for each place they will be seen. Here is one, four ways.",
+    /** One photograph in the shapes we deliver. `position` keeps the glass whole in each. */
+    cuts: [
+      { name: "Website banner", ratio: 16 / 9, position: "50% 80%" },
+      { name: "Shop listing", ratio: 1, position: "50% 92%" },
+      { name: "Post", ratio: 4 / 5, position: "50% 100%" },
+      { name: "Story", ratio: 9 / 16, position: "75% 50%" },
+    ],
     items: [
       { title: "Packshots", body: "The product on its own, clean and consistent across a whole range." },
       { title: "Lifestyle scenes", body: "The product where it belongs, in a place with its own light." },
