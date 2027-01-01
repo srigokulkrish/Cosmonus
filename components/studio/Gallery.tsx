@@ -14,7 +14,7 @@ export function Gallery({ items, label }: { items: Work[]; label: string }) {
       <ul ref={ref} tabIndex={0} aria-label={label} className="rail m-0 list-none gap-4 px-[clamp(20px,4vw,60px)] [scroll-padding-inline:clamp(20px,4vw,60px)] lg:gap-6">
         {items.map((w) => (
           <li key={w.src} className="flex shrink-0 snap-start flex-col gap-4" style={{ width: `calc(clamp(340px, 62vh, 640px) * ${w.ratio})`, maxWidth: "84vw" }}>
-            <div className="relative h-[clamp(340px,62vh,640px)] w-full overflow-hidden bg-bg-2">
+            <div data-reveal="image" className="zoom relative h-[clamp(340px,62vh,640px)] w-full bg-bg-2">
               <Image src={w.src} alt={w.alt} fill sizes={`(min-width: 700px) ${Math.round(640 * w.ratio)}px, 84vw`} className="object-cover" style={{ objectPosition: w.position }} />
             </div>
             <div className="flex flex-col gap-1">
@@ -26,7 +26,7 @@ export function Gallery({ items, label }: { items: Work[]; label: string }) {
       </ul>
       <div className="shell mt-8 flex gap-3">
         {([[-1, "Previous", "M9 2 4 7l5 5"], [1, "Next", "M5 2l5 5-5 5"]] as const).map(([way, name, d]) => (
-          <button key={name} type="button" onClick={() => go(way)} aria-label={name} className="flex size-12 items-center justify-center rounded-full border border-edge transition-colors duration-200 hover:border-fg">
+          <button key={name} type="button" onClick={() => go(way)} aria-label={name} className="flex size-12 items-center justify-center btn rounded-full border border-edge hover:border-fg">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={d} /></svg>
           </button>
         ))}

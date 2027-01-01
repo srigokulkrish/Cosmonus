@@ -15,7 +15,7 @@ export function AreaPage({ area: a }: { area: Area }) {
       <Picture first src={a.image} alt="" mono className="h-[clamp(300px,60svh,660px)]" />
       <section className="shell sec"><Side title={a.intro.title}><p className="t-lead max-w-[46rem] text-dim">{a.intro.body}</p></Side></section>
       <section aria-label="What it covers" className="shell">
-        <ul className="thirds list-none gap-y-12 p-0">
+        <ul data-reveal="list" className="thirds list-none gap-y-12 p-0">
           {a.cards.map((x) => <li key={x.title} className="flex flex-col gap-4">{x.image && <Picture src={x.image} alt={x.alt ?? ""} ratio="4 / 3" mono sizes="(min-width: 768px) 33vw, 100vw" />}<h3 className="t-h3">{x.title}</h3><p className="t-body text-dim">{x.body}</p></li>)}
         </ul>
       </section>

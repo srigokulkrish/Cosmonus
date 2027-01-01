@@ -58,7 +58,7 @@ export default function PhotographyPage() {
           <div className="grid12 mt-12 gap-y-6">
             {c.generated.frames.map((f, i) => (
               <figure key={f.src} className={`flex flex-col gap-3 ${["lg:col-span-12", "lg:col-span-8", "lg:col-span-4"][i] ?? "lg:col-span-4"}`}>
-                <Picture src={f.src} alt={f.alt} ratio={i ? undefined : "21 / 10"} sizes={i ? wide : "100vw"} className={i ? "h-[clamp(260px,36vw,560px)]" : "max-lg:!aspect-[3/2]"} />
+                <Picture drift={!i} src={f.src} alt={f.alt} ratio={i ? undefined : "21 / 10"} sizes={i ? wide : "100vw"} className={i ? "h-[clamp(260px,36vw,560px)]" : "max-lg:!aspect-[3/2]"} />
                 <figcaption className="t-small text-dim">{f.title}. Generated.</figcaption>
               </figure>
             ))}

@@ -28,7 +28,9 @@ all use them, and one gutter (`--gut`).
 ## Buttons (owner, 2027-01-01)
 - `primary`: Cosmonus violet `#635BFF`, white text (4.7:1). Also the chosen filter or topic, slider fill, the live dot and the voice button.
 - Buttons that open a product wear its colour, read from the live sites: StayOnMap `#0D8A5F`, Happenous `#FC4C02`. `ButtonLink` picks
-  this from the address, so nothing to remember. White on them is under 4.5:1, so they are set at 19px bold (large text, 3:1).
+  this from the address, so nothing to remember.
+- Every button is 16px, weight 500, no letter-spacing (`.btn`). The owner found the earlier 19px bold labels "broken". Known cost: white on
+  the orange is 3.3:1 and on the green 4.3:1, under WCAG AA's 4.5:1 for text this size.
 - `secondary`: outline. Links stay white and underlined.
 
 ## Studio pages (owner, 2027-01-01: "more visually appealing")
@@ -54,9 +56,19 @@ picture only set a mood, use type instead. The owner's own footage and the Studi
 
 ## Avoid
 Uppercase labels above headings, one coloured word in a headline, "→" on links, rows of identical rounded cards, glass, gradients
-in colour, a fade-up on every section.
+in colour.
 
-## Motion
+## Motion (owner, 2027-01-01: a motion system for the whole site)
+Motion answers a person, explains something, or carries the eye. CSS plus one small script; no animation library.
+- Timings: micro 160ms, hover 240ms, reveal 560–600ms, page 380ms. `--ease-out`, and `--spring` for things that settle. Only transform,
+  opacity and clip-path move. Nothing runs under reduced motion, and nothing that starts by itself lasts over five seconds without a stop.
+- `components/site/Motion.tsx`: page fade, `data-reveal` (rise, `list`, `words`, `image`, `play`) and the lean and light on `.btn`. Only
+  what is below the screen is held back, so pages are whole without script. `Head`, `Side`, `Rows`, `Steps`, `Picture` already carry it.
+- Header: a line slides under the section you are in; the panel unrolls; the phone menu's rows follow one another.
+- `drift` on `Picture`: slow parallax, large pictures only. `.zoom`: pictures you can choose between.
+- Demonstrations: `LiveMap` (pins that open), `PhoneDemo` (three steps, three screens), `Decide` (rule, model or person), `Flow` (connected
+  parts), `People` (five sentences that draw themselves, on Careers), film previews on hover in `Screening`.
+- Orb: answers the microphone and the voice band by band, flows between states, and opens a little under the pointer.
 - Home hero: `components/home/city-engine.ts`, a WebGL2 point-cloud city. Pauses off screen, has a pause button, drops points
   if frames run long, still under reduced motion, and a photograph where WebGL2 is missing.
 - `.arrive` (large media opens as it enters) and `.read` (a statement brightens as you read) are scroll-driven CSS, no script.

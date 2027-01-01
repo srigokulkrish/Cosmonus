@@ -1,5 +1,5 @@
 import { Inter, Outfit } from "next/font/google";
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { ICONS, type IconName } from "./icons";
 import "./happenous.css";
 
@@ -36,10 +36,13 @@ export function Icon({ name, className = "icon" }: { name: IconName; className?:
   );
 }
 
+/** The Happenous scope as a class, for script components that should not load this file. */
+export const hxScope = `hx ${outfit.variable} ${inter.variable}`;
+
 /** Wraps a block in the Happenous scope: its tokens, its faces. */
 export function Hx({ children, className = "", id, as: Tag = "div" }: { children: ReactNode; className?: string; id?: string; as?: "div" | "section" }) {
   return (
-    <Tag id={id} className={`hx ${outfit.variable} ${inter.variable} ${className}`}>
+    <Tag id={id} className={`${hxScope} ${className}`}>
       {children}
     </Tag>
   );
@@ -92,10 +95,9 @@ const picks: { c: Colour; icon: IconName; title: string; when: string; crew: Per
   { c: "sky", icon: "bike", title: "Sunday ride along the coast", when: "Sun, meet 5:15 · ride 5:30–8:00 AM", crew: [P.A, P.V, P.J, P.M], more: 3, going: "7 going", where: "~6 km" },
 ];
 
-export function Phone() {
+function HappeningScreen() {
   return (
-    <div className="phone" aria-hidden="true">
-      <div className="screen">
+    <>
         <div className="sbar">
           <span>7:42</span>
           <i />
@@ -162,10 +164,44 @@ export function Phone() {
             </span>
           ))}
         </div>
-      </div>
-    </div>
+    </>
   );
 }
+
+export function Phone() {
+  return <div className="phone" aria-hidden="true"><div className="screen"><HappeningScreen /></div></div>;
+}
+
+const bar = (title: string) => (
+  <>
+    <div className="sbar"><span>7:42</span><i /></div>
+    <div className="appbar"><b>{title}</b></div>
+  </>
+);
+const run = <span className="mini"><span className="cv c-sun"><Icon name="footprints" /></span><span><b>Sunrise run by the beach</b><small>Today, 6:30 AM</small></span></span>;
+
+/** The phone at each of the three steps on the Happenous page: find, show up, keep going. */
+export const stepScreens = [
+  <HappeningScreen key="find" />,
+  <Fragment key="here">
+    {bar("Check in")}
+    <div className="flex flex-1 flex-col gap-4 px-4 pt-3">
+      {run}
+      <p className="text-[12.5px] leading-[18px] text-[var(--n-500)]">Type the six characters under the Host&rsquo;s code.</p>
+      <div className="flex justify-between">{[..."K7PQ4X"].map((ch) => <span key={ch} className="ci-ch !h-[50px] !w-[38px] !text-[20px]">{ch}</span>)}</div>
+      <span className="pillbtn justify-center !py-3"><Icon name="check" /> Checked in</span>
+      <span className="mini"><Crew people={[P.M, P.A, P.Pr, P.K]} /><b>4 of 5 here</b></span>
+    </div>
+  </Fragment>,
+  <Fragment key="after">
+    {bar("How was it?")}
+    <div className="flex flex-1 flex-col gap-4 px-4 pt-3">
+      {run}
+      <div className="checks !gap-3 !py-4">{["Turned up on time", "Was who they said they were", "Good to be around"].map((t) => <span key={t}><Icon name="check" /> {t}</span>)}</div>
+      <span className="mini"><Crew people={[P.M, P.A]} /><span><b>Go again together?</b><small>Add each other as Buddies</small></span></span>
+    </div>
+  </Fragment>,
+];
 
 /* ================================================================ small product pieces */
 

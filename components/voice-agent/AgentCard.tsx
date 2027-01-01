@@ -29,11 +29,12 @@ export function AgentCard() {
   const fresh = status === "idle" && !messages.length;
   return (
     <article ref={ref} id="speak" aria-labelledby="speak-title" className="relative grid overflow-hidden rounded-[4px] bg-bg-2 lg:row-span-3 lg:grid-rows-subgrid">
-      <div className="relative h-(--card-art) overflow-hidden bg-bg">
-        <Orb signal={agent.signal} size="full" />
+      <div className="relative h-(--card-art) overflow-visible">
+        {/* The same ground as the words below, and the light reaches down toward them, so the card is one thing. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[118%] [mask-image:linear-gradient(#000_72%,transparent)]"><Orb signal={agent.signal} size="full" lift={0.15} /></div>
         <OrbButton className="absolute inset-0 m-auto size-[62%]" />
       </div>
-      <div className="flex flex-col gap-3 p-6 lg:p-7">
+      <div className="relative flex flex-col gap-3 p-6 lg:p-7">
         <h3 id="speak-title" className="t-side">{copy.card.title}</h3>
         {fresh && <p className="t-body text-dim">{copy.card.body}</p>}
         <Caption className={fresh ? "empty:hidden !items-start !text-left" : "min-h-[76px] !items-start !justify-start !text-left"} />

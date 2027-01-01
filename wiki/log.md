@@ -869,3 +869,8 @@
 ## [2027-01-01] design | Studio pages rebuilt around the work; Happenous map header and city strip
 - Studio: showreel, edge-to-edge photographs and films, shot-by-shot breakdown, a calendar of pictures. "Interior, practical light" was really an animated haircut: renamed.
 - Happenous: dark map behind the header, and the twenty cities on a moving orange strip in place of the old list.
+
+## [2027-01-01] design | One motion system, lighter buttons, and a whole AI card
+- Motion across the site from one script and CSS: see design-system, Motion. New: LiveMap, PhoneDemo, Decide, Flow, People.
+- All buttons 16px medium. The AI card is one ground, with the orb's light fading into its words. Solutions' offerings open and close.
+- Selected work on the home page is photographs only.

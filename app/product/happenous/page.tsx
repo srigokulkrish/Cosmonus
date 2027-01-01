@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { ActivityCard, CheckInDemo, Phone, HostDemo, Hx, SceneTile } from "@/components/happenous/Happenous";
+import { ActivityCard, CheckInDemo, Phone, HostDemo, Hx, hxScope, SceneTile, stepScreens } from "@/components/happenous/Happenous";
 import { CityStrip } from "@/components/happenous/CityStrip";
 import { Around, HeaderMap } from "@/components/happenous/HeaderMap";
+import { PhoneDemo } from "@/components/happenous/PhoneDemo";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Closing, Faq, Head, Read, Rows, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
@@ -71,15 +72,7 @@ export default function HappenousPage() {
 
       <section id="how" className="shell pb-[clamp(60px,7.5vw,120px)]">
         <h2 className="t-h2">{c.how.title.join(" ")}</h2>
-        <ol className="mt-12 thirds list-none gap-y-12 p-0">
-          {c.how.steps.map((s, i) => (
-            <li key={s.title} className="flex flex-col gap-5">
-              <Hx><SceneTile scene={s.scene} colour={s.colour} label={s.label} /></Hx>
-              <h3 className="t-h3">{i + 1}. {s.title}</h3>
-              <p className="t-body text-dim">{s.body}</p>
-            </li>
-          ))}
-        </ol>
+        <PhoneDemo scope={hxScope} className="mt-12" steps={c.how.steps} screens={c.how.steps.map((s, i) => ({ label: s.label, art: stepScreens[i] }))} />
       </section>
 
       <section className="bg-bg-2">
@@ -109,7 +102,7 @@ export default function HappenousPage() {
 
       <section className="border-t border-line">
         <div className="shell sec">
-          <Side title={c.safety.title.join(" ")} lead={c.safety.lead}><ul className="pairs list-none gap-y-10 p-0">
+          <Side title={c.safety.title.join(" ")} lead={c.safety.lead}><ul data-reveal="list" className="pairs list-none gap-y-10 p-0">
             {c.safety.cards.map((s) => (
               <li key={s.title} className="flex flex-col gap-4">
                 <Hx><SceneTile scene={s.scene} colour={s.colour} size="sm" label={s.label} /></Hx>

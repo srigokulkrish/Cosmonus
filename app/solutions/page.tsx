@@ -38,7 +38,7 @@ export default function SolutionsPage() {
       </section>
       <section className="shell sec">
         <Head title={c.proof.title} lead={c.proof.lead} />
-        <ul className="mt-12 thirds list-none gap-y-12 p-0">
+        <ul data-reveal="list" className="mt-12 thirds list-none gap-y-12 p-0">
           {c.proof.items.map((p) => (
             <li key={p.title}>
               <SmartLink href={p.href} className="group flex flex-col gap-4">

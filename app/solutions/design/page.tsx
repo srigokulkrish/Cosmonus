@@ -53,7 +53,7 @@ export default function DesignPage() {
       </section>
       <section className="shell">
         <h2 className="t-h2">{c.frames.title}</h2>
-        <ol className="mt-12 thirds list-none gap-y-10 p-0">
+        <ol data-reveal="list" className="mt-12 thirds list-none gap-y-10 p-0">
           {c.frames.items.map((f) => (
             <li key={f.stage} className="flex flex-col gap-4">
               <div className="h-[clamp(340px,29vw,440px)] overflow-hidden rounded-[4px]"><StageArt stage={f.stage} /></div>

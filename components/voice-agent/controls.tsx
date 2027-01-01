@@ -19,7 +19,7 @@ const PATHS = {
 
 export function Icon({ name, size = 20 }: { name: keyof typeof PATHS; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="swap" width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={PATHS[name]} />
     </svg>
   );
@@ -133,7 +133,7 @@ export function Controls({ chat, onChat, canEnd = true }: { chat: boolean; onCha
           <button
             type="button"
             onClick={agent.press}
-            className="flex h-12 items-center gap-2.5 rounded-full bg-violet pr-5 pl-4 text-base font-medium text-white transition-colors duration-200 hover:bg-violet-deep focus-visible:outline-white"
+            className="btn flex h-12 items-center gap-2.5 rounded-full bg-violet pr-5 pl-4 text-white hover:bg-violet-deep focus-visible:outline-white"
           >
             <Icon name="mic" />
             {messages.length ? copy.resume : copy.start}
@@ -160,9 +160,9 @@ export function Controls({ chat, onChat, canEnd = true }: { chat: boolean; onCha
         onClick={agent.press}
         aria-label={label}
         title={label}
-        className="mx-1 flex size-14 items-center justify-center rounded-full bg-violet text-white transition-colors duration-200 hover:bg-violet-deep focus-visible:outline-white"
+        className="btn mx-1 flex size-14 items-center justify-center rounded-full bg-violet text-white hover:bg-violet-deep focus-visible:outline-white"
       >
-        <Icon name={status === "listening" ? "check" : canListen && status === "speaking" ? "mic" : "stop"} size={22} />
+        <Icon key={status} name={status === "listening" ? "check" : canListen && status === "speaking" ? "mic" : "stop"} size={22} />
       </button>
       <IconButton name="type" label="Chat and transcript" pressed={chat} onClick={onChat} />
       {canEnd && <IconButton name="close" label="End the conversation" onClick={agent.end} />}
@@ -223,6 +223,8 @@ export function OrbButton({ className }: { className: string }) {
     <button
       type="button"
       onClick={agent.press}
+      onPointerEnter={() => agent.near(true)}
+      onPointerLeave={() => agent.near(false)}
       aria-label={copy.press[status]}
       // The button below does the same: one stop is enough for the keyboard.
       tabIndex={-1}

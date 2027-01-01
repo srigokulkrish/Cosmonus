@@ -26,7 +26,7 @@ export default function ResearchPage() {
             <p className="t-body text-dim">{lead.summary}</p>
           </div>
         </Link>
-        <ul className="mt-16 thirds list-none gap-y-12 p-0">
+        <ul data-reveal="list" className="mt-16 thirds list-none gap-y-12 p-0">
           {rest.map((n) => (
             <li key={n.slug}>
               <Link href={`/company/research/${n.slug}`} className="group flex flex-col gap-4">

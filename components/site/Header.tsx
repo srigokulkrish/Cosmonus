@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { menuForPath, menus, type MenuId } from "@/lib/site";
 import { Logo } from "./Logo";
 
@@ -17,6 +17,8 @@ export function Header() {
   const root = useRef<HTMLElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
   const timer = useRef(0);
+  const list = useRef<HTMLUListElement>(null);
+  const mark = useRef<HTMLLIElement>(null);
 
   // A new page closes everything.
   const [lastPath, setLastPath] = useState(pathname);
@@ -46,12 +48,30 @@ export function Header() {
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setOpen(next), ms);
   };
-  const menu = menus.find((m) => m.id === open);
+  // The panel keeps its last menu while it rolls back up.
+  const [last, setLast] = useState<MenuId>(menus[0].id);
+  if (open && open !== last) setLast(open);
+  const menu = menus.find((m) => m.id === last)!;
+
+  // One line under the section you are in; it slides to whichever menu is open.
+  const marked = open ?? current;
+  useEffect(() => {
+    const place = () => {
+      const at = list.current?.querySelector<HTMLElement>(`[data-menu="${marked}"]`);
+      if (!mark.current) return;
+      mark.current.style.opacity = at ? "1" : "0";
+      if (at) mark.current.style.transform = `translateX(${at.offsetLeft}px) scaleX(${at.offsetWidth / 100})`;
+    };
+    place();
+    void document.fonts.ready.then(place);
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [marked]);
 
   return (
     <header
       ref={root}
-      className="sticky top-0 z-40 bg-bg"
+      className="site-header sticky top-0 z-40 bg-bg"
       onPointerLeave={(e) => e.pointerType === "mouse" && later(null, 180)}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {
@@ -66,11 +86,13 @@ export function Header() {
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden lg:col-span-6 lg:block">
-          <ul className="flex list-none items-center gap-7 p-0">
+          <ul ref={list} className="relative flex list-none items-center gap-7 p-0">
+            <li ref={mark} role="presentation" aria-hidden="true" className="menu-mark pointer-events-none absolute bottom-1 left-0 h-px w-[100px] origin-left bg-fg opacity-0" />
             {menus.map((m) => (
               <li key={m.id} className="flex items-center" onPointerEnter={(e) => e.pointerType === "mouse" && later(m.id, open ? 60 : 110)}>
                 <Link
                   href={m.href}
+                  data-menu={m.id}
                   onClick={() => later(null, 0)}
                   className={`flex h-11 items-center text-base tracking-[-0.01em] transition-colors duration-200 hover:text-fg ${current === m.id || open === m.id ? "text-fg" : "text-dim"}`}
                 >
@@ -93,7 +115,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2 lg:col-span-2 lg:justify-self-end">
-          <Link href="/contact" className="inline-flex h-11 items-center rounded-full bg-violet px-5 text-base font-medium tracking-[-0.01em] text-white transition-colors duration-200 hover:bg-violet-deep">
+          <Link href="/contact" className="btn inline-flex h-11 items-center rounded-full bg-violet px-5 text-white hover:bg-violet-deep">
             Contact
           </Link>
           <button type="button" onClick={() => sheet.current?.showModal()} aria-haspopup="dialog" className="h-11 rounded-full border border-edge px-5 text-base lg:hidden">
@@ -102,11 +124,12 @@ export function Header() {
         </div>
       </div>
 
-      {menu && (
-        <div
+      <div
+          data-open={!!open}
+          inert={!open}
           id={`menu-${menu.id}`}
           onPointerEnter={() => clearTimeout(timer.current)}
-          className="absolute inset-x-0 top-full hidden border-y border-line bg-bg lg:block"
+          className="menu-panel absolute inset-x-0 top-full hidden border-y border-line bg-bg lg:block"
         >
           <div key={menu.id} className="open-down shell grid12 pt-9 pb-12">
             <div className="col-span-4 flex flex-col items-start gap-3">
@@ -129,9 +152,8 @@ export function Header() {
             </ul>
           </div>
         </div>
-      )}
 
-      <dialog ref={sheet} aria-label="Menu" className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-bg text-fg backdrop:bg-bg">
+      <dialog ref={sheet} aria-label="Menu" className="sheet m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-bg text-fg backdrop:bg-bg">
         <div className="shell flex h-[72px] items-center justify-between">
           <Link href="/" aria-label="Cosmonus home" onClick={() => sheet.current?.close()} className="flex h-11 items-center">
             <Logo />
@@ -141,8 +163,8 @@ export function Header() {
           </button>
         </div>
         <nav aria-label="Mobile" className="shell pt-4 pb-12">
-          {menus.map((m) => (
-            <div key={m.id} className="border-t border-line py-5">
+          {menus.map((m, i) => (
+            <div key={m.id} style={{ "--i": i } as CSSProperties} className="sheet-row border-t border-line py-5">
               <Link href={m.href} onClick={() => sheet.current?.close()} className="flex min-h-12 items-center text-[34px] leading-none tracking-[-0.035em]">
                 {m.label}
               </Link>
@@ -157,8 +179,8 @@ export function Header() {
               </ul>
             </div>
           ))}
-          <div className="border-t border-line pt-7">
-            <Link href="/contact" onClick={() => sheet.current?.close()} className="flex h-13 items-center justify-center rounded-full bg-violet text-[17px] font-medium text-white">
+          <div style={{ "--i": menus.length } as CSSProperties} className="sheet-row border-t border-line pt-7">
+            <Link href="/contact" onClick={() => sheet.current?.close()} className="btn flex h-13 items-center justify-center rounded-full bg-violet text-white">
               Contact
             </Link>
           </div>

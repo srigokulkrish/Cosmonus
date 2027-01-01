@@ -13,6 +13,7 @@ export function Picture({
   position,
   className = "",
   first = false,
+  drift = false,
 }: {
   src: string;
   alt: string;
@@ -23,9 +24,11 @@ export function Picture({
   className?: string;
   /** Above the fold: loaded first. */
   first?: boolean;
+  /** Large pictures: moves a little slower than the page. */
+  drift?: boolean;
 }) {
   return (
-    <div className={`relative overflow-hidden bg-bg-2 ${className}`} style={ratio ? { aspectRatio: ratio } : undefined}>
+    <div data-reveal={first ? undefined : "image"} className={`relative overflow-hidden bg-bg-2 ${drift ? "drift" : ""} ${className}`} style={ratio ? { aspectRatio: ratio } : undefined}>
       <Image src={src} alt={alt} fill sizes={sizes} preload={first} className={`object-cover ${mono ? "mono" : ""}`} style={position ? { objectPosition: position } : undefined} />
     </div>
   );

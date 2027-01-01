@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { People } from "@/components/company/People";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Closing, PageTitle, Rows, Side, Steps } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
@@ -18,11 +19,11 @@ export default function CareersPage() {
         <Picture src="/media/company/index-blog.jpg" alt="Someone writing on a whiteboard in a sunlit room." mono sizes="(min-width: 1024px) 33vw, 100vw" position="75% 50%" className="h-[clamp(240px,38vw,580px)] lg:col-span-4" />
       </section>
       <section className="shell sec"><Side title={"What we care about"}><Rows items={c.values} /></Side></section>
-      {/* Said out loud, one after another. */}
+      {/* Each sentence draws its own small picture. */}
       <section className="bg-bg-2">
         <div className="shell sec grid12 gap-y-10">
           <div className="flex flex-col gap-5 lg:col-span-4"><h2 className="t-side">{c.people.title}</h2><p className="t-body text-dim">{c.people.lead}</p></div>
-          <ul className="list-none p-0 lg:col-span-8">{c.people.items.map((p) => <li key={p} className="t-h2 py-1.5">{p}</li>)}</ul>
+          <div className="lg:col-span-8"><People items={c.people.items} /></div>
         </div>
       </section>
       <section className="shell sec">

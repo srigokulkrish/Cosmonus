@@ -17,7 +17,7 @@ export default function AboutPage() {
       <section className="shell sec"><div className="grid12"><Read text={c.belief} className="t-h2 lg:col-span-8" /></div></section>
       <section className="shell">
         <h2 className="t-h2">{c.divisions.title}</h2>
-        <ul className="mt-12 thirds list-none p-0">
+        <ul data-reveal="list" className="mt-12 thirds list-none p-0">
           {c.divisions.items.map((d) => (
             <li key={d.title} className="flex flex-col items-start gap-4 border-t border-edge py-7">
               <h3 className="t-h3">{d.title}</h3>
@@ -33,7 +33,7 @@ export default function AboutPage() {
       </section>
       <section className="bg-bg-2">
         <div className="shell sec">
-          <Side title={c.principles.title}><ul className="pairs list-none gap-y-10 p-0">{c.principles.items.map((p) => <li key={p.title} className="flex flex-col gap-2.5"><h3 className="t-h3">{p.title}</h3><p className="t-body text-dim">{p.body}</p></li>)}</ul></Side>
+          <Side title={c.principles.title}><ul data-reveal="list" className="pairs list-none gap-y-10 p-0">{c.principles.items.map((p) => <li key={p.title} className="flex flex-col gap-2.5"><h3 className="t-h3">{p.title}</h3><p className="t-body text-dim">{p.body}</p></li>)}</ul></Side>
         </div>
       </section>
       <Closing {...c.closing} />

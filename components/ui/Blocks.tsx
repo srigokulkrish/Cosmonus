@@ -1,13 +1,16 @@
 import type { ReactNode } from "react";
 import { ButtonLink, SmartLink } from "./Button";
 
+/** A title whose words can arrive one after another (components/site/Motion.tsx). */
+const Words = ({ text }: { text: ReactNode }) => typeof text === "string" ? text.split(" ").flatMap((w, i) => [i ? " " : "", <span key={i} className="inline-block">{w}</span>]) : text;
+
 /** A section's opening: a title across two thirds, and a line or a link in the last one. */
 export function Head({ title, lead, link }: { title: ReactNode; lead?: string; link?: { href: string; label: string } }) {
   return (
     <div className="grid12 items-end gap-y-5">
-      <h2 className="t-h2 lg:col-span-8">{title}</h2>
+      <h2 data-reveal={typeof title === "string" ? "words" : ""} className="t-h2 lg:col-span-8"><Words text={title} /></h2>
       {(lead || link) && (
-        <div className="flex flex-col items-start gap-3 lg:col-span-4">
+        <div data-reveal="" className="flex flex-col items-start gap-3 lg:col-span-4">
           {lead && <p className="t-lead text-dim">{lead}</p>}
           {link && <TextLink {...link} />}
         </div>
@@ -20,7 +23,7 @@ export function Head({ title, lead, link }: { title: ReactNode; lead?: string; l
 export function Side({ title, lead, children, className = "" }: { title: ReactNode; lead?: string; children: ReactNode; className?: string }) {
   return (
     <div className={`grid12 gap-y-8 ${className}`}>
-      <div className="flex flex-col gap-5 lg:col-span-4">
+      <div data-reveal="" className="flex flex-col gap-5 lg:col-span-4">
         <h2 className="t-side">{title}</h2>
         {lead && <p className="t-body text-dim">{lead}</p>}
       </div>
@@ -53,7 +56,7 @@ export function PageTitle({ title, lead, children }: { title: ReactNode; lead: s
 /** Name, then what it means, a rule between rows. Made for the right-hand side of `Side`. */
 export function Rows({ items }: { items: { title: string; body: string }[] }) {
   return (
-    <dl className="border-b border-line">
+    <dl data-reveal="list" className="border-b border-line">
       {items.map((i) => (
         <div key={i.title} className="pairs gap-y-2 border-t border-line py-6">
           <dt className="t-h3">{i.title}</dt>
@@ -67,7 +70,7 @@ export function Rows({ items }: { items: { title: string; body: string }[] }) {
 /** A full-width list of places to go: name, what it is, and a note such as how far it has got. */
 export function LinkRows({ items }: { items: { href: string; title: string; body: string; note?: string }[] }) {
   return (
-    <ul className="list-none border-b border-line p-0">
+    <ul data-reveal="list" className="list-none border-b border-line p-0">
       {items.map((i) => (
         <li key={i.href}>
           <SmartLink href={i.href} className="group grid12 gap-y-1.5 border-t border-line py-6 lg:items-baseline">
@@ -84,7 +87,7 @@ export function LinkRows({ items }: { items: { href: string; title: string; body
 /** Steps that really are in order: three across the page, or four as two pairs beside a title. `numbered` off when the titles already say so. */
 export function Steps({ items, numbered = true }: { items: { title: string; body: string }[]; numbered?: boolean }) {
   return (
-    <ol className={`${items.length === 3 ? "thirds" : "pairs"} list-none gap-y-9 p-0`}>
+    <ol data-reveal="list" className={`${items.length === 3 ? "thirds" : "pairs"} list-none gap-y-9 p-0`}>
       {items.map((s, i) => (
         <li key={s.title} className="flex flex-col gap-3 border-t border-edge pt-5">
           <h3 className="t-h3">{numbered && <span className="text-dim">{i + 1}. </span>}{s.title}</h3>
@@ -111,7 +114,7 @@ export type FaqItem = { q: string; a: string };
 export function Faq({ title = "Questions", items }: { title?: string; items: FaqItem[] }) {
   return (
     <section className="shell sec">
-      <Side title={title}><div className="border-b border-line">
+      <Side title={title}><div data-reveal="list" className="border-b border-line">
         {items.map((i) => (
           <details key={i.q} className="group border-t border-line">
             <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
@@ -133,8 +136,8 @@ export function Closing({ title, body, href, action, second }: { title: string; 
   return (
     <section className="border-t border-line">
       <div className="shell sec grid12 items-end gap-y-8">
-        <h2 className="t-h1 lg:col-span-8">{title}</h2>
-        <div className="flex flex-col items-start gap-6 lg:col-span-4">
+        <h2 data-reveal="words" className="t-h1 lg:col-span-8"><Words text={title} /></h2>
+        <div data-reveal="" className="flex flex-col items-start gap-6 lg:col-span-4">
           {body && <p className="t-lead text-dim">{body}</p>}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href={href}>{action}</ButtonLink>

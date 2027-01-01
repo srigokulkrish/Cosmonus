@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
       <section className="shell sec">
         <h2 className="t-h2 mb-10">Read next</h2>
-        <ul className="thirds list-none gap-y-12 p-0">{more.map((m) => <li key={m.slug}><PostCard post={{ ...m, minutes: readingTime(m) }} /></li>)}</ul>
+        <ul data-reveal="list" className="thirds list-none gap-y-12 p-0">{more.map((m) => <li key={m.slug}><PostCard post={{ ...m, minutes: readingTime(m) }} /></li>)}</ul>
       </section>
     </>
   );

@@ -105,6 +105,11 @@ export class VoiceAgent {
     sample: (now) => this.sample(now),
   };
 
+  /** The pointer is over the orb: it opens a little, to say it can be pressed. */
+  near = (on: boolean) => {
+    this.signal.near = on;
+  };
+
   constructor() {
     this.speaker = new Speaker({
       onSentence: (text) => {

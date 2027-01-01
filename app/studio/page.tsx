@@ -14,7 +14,7 @@ const prints = [photos.corn, photos.sign, photos.burger, photos.glass];
 
 function Discipline({ id, d, bright = false }: { id: string; d: (typeof c.disciplines)[number]; bright?: boolean }) {
   return (
-    <div className="grid12 items-end gap-y-5">
+    <div data-reveal="list" className="grid12 items-end gap-y-5">
       <h2 id={id} className="t-h1 lg:col-span-8">{d.name}</h2>
       <div className="flex flex-col items-start gap-3 lg:col-span-4">
         <p className={`t-lead ${bright ? "" : "text-dim"}`}>{d.body}</p>
@@ -47,7 +47,7 @@ export default function StudioPage() {
         <div className="shell"><Discipline id="photography" d={photo} /></div>
         <div className="mt-12 flex gap-1.5 max-lg:snap-x max-lg:overflow-x-auto lg:gap-2" role="group" aria-label="Photographs" tabIndex={0}>
           {prints.map((p) => (
-            <div key={p.src} style={{ "--r": p.ratio } as CSSProperties} className="max-lg:w-[72vw] max-lg:shrink-0 max-lg:snap-center lg:flex-[var(--r)_1_0%]"><Picture src={p.src} alt={p.alt} position={p.position} sizes="(min-width: 1024px) 40vw, 80vw" className="h-[clamp(380px,42vw,760px)]" /></div>
+            <div key={p.src} style={{ "--r": p.ratio } as CSSProperties} className="max-lg:w-[72vw] max-lg:shrink-0 max-lg:snap-center lg:flex-[var(--r)_1_0%]"><Picture src={p.src} alt={p.alt} position={p.position} drift sizes="(min-width: 1024px) 40vw, 80vw" className="h-[clamp(380px,42vw,760px)]" /></div>
           ))}
         </div>
       </section>
@@ -70,7 +70,7 @@ export default function StudioPage() {
       {/* The photographer, at the size of the claim. */}
       <section className="bg-bg-2">
         <div className="grid items-stretch lg:grid-cols-2">
-          <Picture src={photos.lens1.src} alt={photos.lens1.alt} position="50% 62%" sizes="(min-width: 1024px) 50vw, 100vw" className="h-[clamp(440px,54vw,860px)]" />
+          <Picture src={photos.lens1.src} alt={photos.lens1.alt} position="50% 62%" drift sizes="(min-width: 1024px) 50vw, 100vw" className="h-[clamp(440px,54vw,860px)]" />
           <div className="flex flex-col justify-center gap-6 px-[clamp(20px,4vw,60px)] py-16"><h2 className="t-h1">{c.lens.title}</h2><p className="t-lead max-w-[36rem] text-dim">{c.lens.body}</p></div>
         </div>
       </section>

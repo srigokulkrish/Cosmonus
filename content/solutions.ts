@@ -170,6 +170,7 @@ export const developmentPage = {
   },
   checkin: {
     title: "What is under one code",
+    flow: ["Host's phone", "A code, new every five minutes", "Your phone", "Checked in", "Reviews open"],
     lead: "Someone types six characters at a meeting point on Happenous. Here is what that has to settle.",
     items: [
       { title: "The code", body: "It changes every five minutes, so a screenshot from earlier does not count." },
@@ -209,6 +210,12 @@ export const intelligencePage = {
       { title: "Use a rule", body: "When the answer can be written down. It is cheap, quick and the same every time." },
       { title: "Use a model", body: "When the input is messy: speech, photographs, free text. It needs limits, and a plan for when it is wrong." },
       { title: "Ask a person", body: "When a mistake would hurt someone, or cannot be undone. Software can prepare the decision, not make it." },
+    ],
+    askLabel: "Choose a request to see who should answer it",
+    ask: [
+      { text: "How far is the nearest metro?", to: 0, why: "Here: two points on a map and a distance. StayOnMap measures it." },
+      { text: "Turn this message into a listing", to: 1, why: "Here: people write the same home a hundred ways. The owner still confirms it." },
+      { text: "Should this account be closed?", to: 2, why: "Here: software gathers the reports. Someone reads them and decides." },
     ],
   },
   where: {

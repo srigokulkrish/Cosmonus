@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { ProductIntelligenceArt } from "@/components/solutions/Art";
 import { JsonLd } from "@/components/site/JsonLd";
+import { Decide } from "@/components/solutions/Decide";
 import { Offerings } from "@/components/solutions/Offerings";
 import { ScoreDemo } from "@/components/solutions/ScoreDemo";
-import { Closing, Head, LinkRows, PageTitle, Rows, Side, Steps, TextLink } from "@/components/ui/Blocks";
+import { Closing, Head, LinkRows, PageTitle, Rows, Side, TextLink } from "@/components/ui/Blocks";
 import { getSolution, intelligencePage as c, solutionsPage } from "@/content/solutions";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -35,7 +36,7 @@ export default function IntelligencePage() {
       <Offerings items={s.offerings} />
       <section className="shell sec-t">
         <Head title={c.choose.title} lead={c.choose.lead} />
-        <div className="mt-12"><Steps items={c.choose.steps} numbered={false} /></div>
+        <div className="mt-12"><Decide ask={c.choose.ask} steps={c.choose.steps} label={c.choose.askLabel} /></div>
       </section>
       <section className="shell sec">
         <Head title={c.where.title} lead={c.where.lead} />

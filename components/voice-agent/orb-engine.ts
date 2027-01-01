@@ -15,6 +15,8 @@ export type OrbSignal = {
   level: number;
   /** 16 frequency bands, low to high, 0–1. */
   spectrum: Float32Array;
+  /** The pointer is over it. */
+  near?: boolean;
   sample?: (now: number) => void;
 };
 
@@ -150,7 +152,7 @@ void main(){
 
   vec3 white=vec3(1.0,0.985,0.96), ivory=vec3(1.0,0.93,0.82), gold=vec3(1.0,0.76,0.42);
   vec3 col=mix(white,ivory,smoothstep(0.35,0.7,a_rnd.z));
-  col=mix(col,gold,smoothstep(0.70,0.86,fract(a_rnd.z*7.0+a_rnd.x))*0.85);
+  col=mix(col,gold,smoothstep(0.70,0.86,fract(a_rnd.z*7.0+a_rnd.x))*0.95);
   // Metallic glint: a few grains catch the light for an instant.
   float glint=pow(max(0.0,sin(t*(0.7+a_rnd.x*1.6)+a_rnd.w*80.0)),40.0)*step(0.8,a_rnd.y);
   v_color=vec4(col*alpha*(1.0+glint*4.0),1.0);
@@ -403,10 +405,10 @@ export class OrbEngine {
     const s = this.signal;
     s.sample?.(now);
     const ease = (rate: number) => 1 - Math.exp(-dt * rate);
-    const toward = (k: keyof OrbEngine["w"], on: boolean, up: number, down: number) => {
-      this.w[k] += ((on ? 1 : 0) - this.w[k]) * ease(on ? up : down);
+    const toward = (k: keyof OrbEngine["w"], on: boolean, up: number, down: number, rest = 0) => {
+      this.w[k] += ((on ? 1 : rest) - this.w[k]) * ease(on ? up : down);
     };
-    toward("listen", s.state === "listening", 2.6, 1.7);
+    toward("listen", s.state === "listening", 2.6, 1.7, s.near && s.state === "idle" ? 0.3 : 0);
     toward("think", s.state === "thinking", 1.9, 2.2);
     toward("speak", s.state === "speaking", 3.4, 1.5);
 

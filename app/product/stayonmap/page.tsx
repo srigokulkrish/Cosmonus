@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LiveMap } from "@/components/stayonmap/LiveMap";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ResearchArt } from "@/components/stayonmap/ResearchArt";
 import { DrawnMap, Example, FactPanel, FilterChips, SceneTile, SearchBar, StayScorePanel, Sx } from "@/components/stayonmap/StayOnMap";
@@ -30,8 +31,8 @@ export default function StayOnMapPage() {
       </header>
       {/* The map is the product, so it gets the whole width. */}
       <Sx className="relative h-[clamp(440px,68svh,760px)] overflow-hidden [&_.sx-map]:h-full [&_.sx-map]:rounded-none">
-        <div role="img" aria-label={c.hero.figure} className="h-full">
-          <DrawnMap me={{ x: 46, y: 52 }} />
+        <div className="h-full">
+          <LiveMap base={<DrawnMap me={{ x: 46, y: 52 }} pins={[]} clusters={[{ x: 38, y: 48, count: 5 }]} />} />
           <div className="absolute inset-x-5 top-5 z-[4] flex max-w-[460px] flex-col gap-2.5 lg:top-8 lg:left-[clamp(20px,4vw,60px)]" aria-hidden="true"><SearchBar /><FilterChips /></div>
           <Example>Example listings</Example>
         </div>
@@ -48,7 +49,7 @@ export default function StayOnMapPage() {
       <section id="how" className="border-t border-line">
         <div className="shell sec">
           <h2 className="t-h2">Three steps, nobody in between</h2>
-          <ol className="mt-12 thirds list-none gap-y-12 p-0">
+          <ol data-reveal="list" className="mt-12 thirds list-none gap-y-12 p-0">
             {c.how.steps.map((s, i) => (
               <li key={s.title} className="flex flex-col gap-5">
                 <Sx><SceneTile scene={s.scene} tone={s.tone} label={s.label} /></Sx>
@@ -69,7 +70,7 @@ export default function StayOnMapPage() {
           <div className={`flex flex-col items-start gap-6 lg:col-span-4`}>
             <h2 className="t-side">{s.title.join(" ")}</h2>
             <p className="t-body">{s.lead}</p>
-            <dl className="w-full border-b border-line">
+            <dl data-reveal="list" className="w-full border-b border-line">
               {s.points.map((p) => (
                 <div key={p.title} className="flex flex-col gap-1.5 border-t border-line py-5">
                   <dt className="text-[19px] tracking-[-0.015em]">{p.title}</dt>
@@ -99,7 +100,7 @@ export default function StayOnMapPage() {
       {/* The questions this product raised, and how far each has got (moved here from the home page, owner 2027-01-01). */}
       <section id="research" className="shell sec-t">
         <Head title="What we are still working out" lead="Open questions behind StayOnMap. Each note says how far the work has got." link={{ href: "/company/research", label: "All research" }} />
-        <ul className="thirds mt-[clamp(32px,4vw,56px)] list-none gap-y-10 p-0">
+        <ul data-reveal="list" className="thirds mt-[clamp(32px,4vw,56px)] list-none gap-y-10 p-0">
           {notes.filter((n) => n.kind !== "Company news").map((n) => (
             <li key={n.slug}>
               <Link href={`/company/research/${n.slug}`} className="group flex flex-col gap-4">

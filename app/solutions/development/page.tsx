@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CheckInDemo } from "@/components/happenous/Happenous";
 import { JsonLd } from "@/components/site/JsonLd";
+import { Flow } from "@/components/solutions/Flow";
 import { Offerings } from "@/components/solutions/Offerings";
 import { SceneTile, Sx } from "@/components/stayonmap/StayOnMap";
 import { Closing, PageTitle, Rows } from "@/components/ui/Blocks";
@@ -34,12 +35,12 @@ export default function DevelopmentPage() {
           <p className="t-body text-dim">{c.checkin.lead}</p>
           <CheckInDemo label={happenous.checkin.figure} />
         </div>
-        <div className="lg:col-span-8"><Rows items={c.checkin.items} /></div>
+        <div className="flex flex-col gap-10 lg:col-span-8"><Flow nodes={c.checkin.flow} /><Rows items={c.checkin.items} /></div>
       </section>
       <section className="bg-bg-2">
         <div className="shell sec">
           <h2 className="t-h2">{c.beliefs.title}</h2>
-          <ul className="mt-12 thirds list-none gap-y-10 p-0">{c.beliefs.items.map((b) => <li key={b.title} className="flex flex-col gap-3"><h3 className="t-h3">{b.title}</h3><p className="t-body text-dim">{b.body}</p></li>)}</ul>
+          <ul data-reveal="list" className="mt-12 thirds list-none gap-y-10 p-0">{c.beliefs.items.map((b) => <li key={b.title} className="flex flex-col gap-3"><h3 className="t-h3">{b.title}</h3><p className="t-body text-dim">{b.body}</p></li>)}</ul>
         </div>
       </section>
       <Closing {...solutionsPage.closing} second={{ href: "/solutions/intelligence", label: "See Intelligence" }} />
