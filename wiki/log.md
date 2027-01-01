@@ -888,4 +888,5 @@
 ## [2027-01-01] design | Photography: "What you receive" shows one photograph cut four ways
 - The burger photograph as a banner, shop listing, post and story, with the three kinds of picture under it.
 - The park portrait replaces the street one (`portrait-street.jpg` is no longer used), with its own camera settings.
-- The sea at dusk (`sea-dusk.jpg`, from DSC03559) joins the roll in the burger's place. The camera's clock had the wrong year: never show dates.
+- The glass takes the burger's place in the roll. "When the place does not exist" and its three generated pictures are gone; one real
+  photograph, the sea at dusk (`sea-dusk-wide.jpg`, from DSC03559), fills the width instead (owner: real image). The camera's clock had the wrong year: never show dates.

@@ -46,7 +46,7 @@ export const menus: Menu[] = [
     desc: "Creative production and visual experiences for brands.",
     overview: "The Studio",
     links: [
-      { name: "Photography", href: "/studio/photography", desc: "Product photography and generated imagery" },
+      { name: "Photography", href: "/studio/photography", desc: "Products, places and people, shot for real" },
       { name: "Animation and video", href: "/studio/animation", desc: "Animated films, launch films and short loops" },
       { name: "Content creation", href: "/studio/content", desc: "Films, reels and posts in your brand's voice" },
     ],

@@ -43,7 +43,7 @@ export default function PhotographyPage() {
         <Head title={<span id="roll">{c.roll.title}</span>} lead={c.roll.lead} />
         <div className="grid12 mt-12 gap-y-12">
           <Shot p={photos.sign} sizes={wide} className="lg:col-span-8" />
-          <Shot p={photos.sea} sizes={third} className="lg:col-span-4" />
+          <Shot p={photos.glass} sizes={third} className="lg:col-span-4" />
           <Shot p={photos.sun} sizes={third} className="lg:col-span-4" />
           <Shot p={photos.park} sizes={wide} className="lg:col-span-8" />
         </div>
@@ -63,18 +63,15 @@ export default function PhotographyPage() {
         </ul>
         <div className="mt-[clamp(36px,4.5vw,64px)]"><Steps items={c.receive.items} numbered={false} /></div>
       </section>
-      <section id="generated" className="bg-bg-2">
-        <div className="shell sec">
-          <Head title={c.generated.title} lead={c.generated.lead} />
-          <div className="grid12 mt-12 gap-y-6">
-            {c.generated.frames.map((f, i) => (
-              <figure key={f.src} className={`flex flex-col gap-3 ${["lg:col-span-12", "lg:col-span-8", "lg:col-span-4"][i] ?? "lg:col-span-4"}`}>
-                <Picture drift={!i} src={f.src} alt={f.alt} ratio={i ? undefined : "21 / 10"} sizes={i ? wide : "100vw"} className={i ? "h-[clamp(260px,36vw,560px)]" : "max-lg:!aspect-[3/2]"} />
-                <figcaption className="t-small text-dim">{f.title}. Generated.</figcaption>
-              </figure>
-            ))}
+      <section className="relative isolate flex min-h-[92svh] items-end overflow-hidden">
+        <Picture drift src={photos.sea.src} alt={photos.sea.alt} position={photos.sea.position} sizes="(max-aspect-ratio: 3/2) 140vh, 100vw" className="!absolute inset-0 -z-10" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-bg via-black/45 to-transparent" />
+        <div className="shell grid12 items-end gap-y-6 pt-40 pb-16">
+          <h2 data-reveal="" className="t-display lg:col-span-8">{c.place.title}</h2>
+          <div className="flex flex-col gap-3 lg:col-span-4 lg:pb-2">
+            <p className="t-body">{c.place.body}</p>
+            <p className="t-small text-silver tabular-nums">{photos.sea.specs.split(" · ").join(", ")}, taken at {photos.sea.time}</p>
           </div>
-          <p className="t-lead mt-12 max-w-[40ch]">{c.generated.rule}</p>
         </div>
       </section>
       <Closing {...c.closing} second={{ href: "/studio/animation", label: "See animation and video" }} />

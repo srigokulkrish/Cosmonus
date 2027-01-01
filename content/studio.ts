@@ -34,8 +34,8 @@ export const photos = {
     note: "Warm, low sun filtered through the canopy. At 75 mm and f/2.8 the park falls away behind the subject.",
   },
   sea: {
-    src: `${PH}/sea-dusk.jpg`, ratio: 2 / 3, position: "50% 45%",
-    alt: "Waves rolling in at dusk under a peach and blue sky, the colours reflected in the wet shore.",
+    src: `${PH}/sea-dusk-wide.jpg`, ratio: 3 / 2, position: "50% 60%",
+    alt: "Waves rolling in at dusk under a peach and blue sky, their crests blurred by a slow shutter.",
     title: "After sunset", specs: "1/5 s · f/2.8 · ISO 160 · 72 mm", time: "19:08",
     note: "A fifth of a second softens the waves into brushstrokes and lets the last colour settle on the water.",
   },
@@ -71,8 +71,6 @@ export const photos = {
   },
 } satisfies Record<string, Photo>;
 
-
-const IMG = "/media/image-generation";
 
 export const studioPage = {
   meta: {
@@ -110,7 +108,7 @@ export const studioPage = {
 export const photographyPage = {
   meta: {
     title: "Photography: products shot for real, worlds imagined",
-    description: "Product photography in full manual and natural light, retouched for stores and ads, plus art-directed generated imagery. From Cosmonus Studio.",
+    description: "Product photography in full manual and natural light, retouched for stores and ads, on location or at a table. From Cosmonus Studio.",
   },
   title: "Real light, real products.",
   lead: "We photograph the product itself, so what a customer sees is what arrives. No flash, full manual, retouched for stores, marketplaces and ads.",
@@ -135,15 +133,9 @@ export const photographyPage = {
       { title: "Detail close-ups", body: "Texture, material and finish, close enough to answer a question before it is asked." },
     ],
   },
-  generated: {
-    title: "When the place does not exist",
-    lead: "Some briefs need a street at first light, or a hundred images that feel like one family. We direct image models the way we direct a camera: a brief first, then a point of view, then a great deal of editing.",
-    frames: [
-      { src: `${IMG}/frame-lane.jpg`, alt: "A narrow lane at first light, laundry overhead and a bicycle against a blue wall.", title: "First light, old city lane" },
-      { src: `${IMG}/frame-rooftops.jpg`, alt: "Rooftops, water tanks and trees at dusk, a few windows beginning to glow.", title: "Rooftops before the lights" },
-      { src: `${IMG}/frame-doorway.jpg`, alt: "An open doorway on a quiet street in soft morning light.", title: "A doorway on a quiet street" },
-    ],
-    rule: "A generated image never stands in for a real product, home or person where someone would take it as a record.",
+  place: {
+    title: "The place is real too.",
+    body: "The sea after sunset, photographed as it was. If a brief needs somewhere that does not exist, we can generate it, and we always tell you which pictures are generated.",
   },
   closing: { title: "Show people the real thing.", body: "Tell us what you sell and where the pictures will live.", href: "/contact?topic=studio", action: "Plan a shoot" },
 };
