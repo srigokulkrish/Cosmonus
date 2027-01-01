@@ -11,7 +11,7 @@ belongs to the voice orb**. Cosmonus violet is for buttons and selected things o
 - `bg #080808` · `bg-2 #111111` · `surface #181818` · `fg #F5F5F5` · `dim #A1A1AA` · `line #292929` · `silver #C9CCD2`.
 - `edge #6B6B72`: borders of things you can press or type in (3:1 on `bg`, which `line` is not).
 - All of Tailwind's own colours are switched off, so a stray `bg-blue-500` produces nothing.
-- One typeface, Host Grotesk. Sizes: `t-display`, `t-h1`, `t-h2`, `t-h3`, `t-lead`, `t-body`, `t-small`. Weight stays at 400–500.
+- Two typefaces (owner chose this pair, 2027-01-01): **Bricolage Grotesque** 700 for headlines (`t-display`, `t-h1`, `t-h2`, `t-side`, `t-h3`, menu names, the big score; `font-display`), **Instrument Sans** 400–500 for everything else (`t-lead`, `t-body`, `t-small`, buttons, menus). The logo is a picture and the products' own interfaces keep their own fonts.
 - `metal`: a white-to-silver fall, on page titles only.
 - Layout: `shell` (1560px, fluid gutter), `grid12` (12 columns from 1024px), `sec` / `sec-t` (section spacing). The owner has
   twice asked for less content and less empty space: keep `sec` at its present size or smaller.

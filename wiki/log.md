@@ -961,3 +961,7 @@
 
 ## [2027-01-01] design | The light look removed
 - Owner: "remove the light mode, it doesn't look good at all". The button, the second set of colours and the privacy line are gone; it never went live. The spacecraft stay.
+
+## [2027-01-01] design | New typefaces: Bricolage Grotesque and Instrument Sans
+- Owner picked this pair ("option one", for Cosmonus). Headlines are Bricolage Grotesque 700, everything else Instrument Sans; Host Grotesk is gone. Logo and the products' own interfaces unchanged.
+- `--font-display` / `--font-sans` in `app/globals.css`, loaded in `app/layout.tsx`. Small headings are spaced a little wider than before, because bold sets tighter.

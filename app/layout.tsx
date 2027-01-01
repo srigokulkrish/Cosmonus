@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Host_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { Analytics } from "@/components/site/Analytics";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -11,8 +11,9 @@ import { siteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// One family for everything: see wiki/design-system.md.
-const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host", display: "swap" });
+// Headlines in Bricolage Grotesque, everything else in Instrument Sans: see wiki/design-system.md.
+const headline = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variable: "--font-headline", display: "swap" });
+const text = Instrument_Sans({ subsets: ["latin"], variable: "--font-text", display: "swap" });
 
 export const viewport: Viewport = { themeColor: "#080808", colorScheme: "dark" };
 
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={host.variable}>
+    <html lang="en" className={`${headline.variable} ${text.variable}`}>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-violet focus:px-5 focus:py-3 focus:text-white">
           Skip to content

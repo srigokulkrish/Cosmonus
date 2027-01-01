@@ -16,7 +16,7 @@ export function ScoreDemo({ note }: { note: string }) {
   return (
     <div className="grid12 gap-y-9 border-y border-line py-[clamp(28px,4vw,56px)]">
       <output htmlFor={keys.map((k) => `score-${k}`).join(" ")} className="flex flex-col justify-between gap-6 lg:col-span-4">
-        <span className="text-[clamp(104px,13vw,200px)] leading-[0.8] tracking-[-0.06em] tabular-nums">{score.toFixed(1)}</span>
+        <span className="font-display font-bold text-[clamp(104px,13vw,200px)] leading-[0.8] tracking-[-0.04em] tabular-nums">{score.toFixed(1)}</span>
         <span className="t-body text-dim">
           {even ? "Every rating is the same, so nothing is pulling the score either way." : <>{high} is lifting this score. {low} is holding it back.</>}
         </span>

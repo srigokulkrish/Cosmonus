@@ -27,7 +27,8 @@
   --color-stayonmap: #0b1612;
   --color-happenous: #1d110b;
 
-  --font-sans: var(--font-host), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-headline), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-text), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -70,41 +71,46 @@
   padding-top: clamp(60px, 7.5vw, 120px);
 }
 
-/* Type: one family. Size does the work; weight stays at 400–500. */
+/* Type: headlines are Bricolage Grotesque, bold; everything you read is Instrument Sans at 400–500. */
 @utility t-display {
+  font-family: var(--font-display);
   font-size: clamp(46px, 8vw, 128px);
   line-height: 0.95;
   letter-spacing: -0.045em;
-  font-weight: 400;
+  font-weight: 700;
   text-wrap: balance;
 }
 @utility t-h1 {
+  font-family: var(--font-display);
   font-size: clamp(42px, 6.2vw, 96px);
   line-height: 0.98;
   letter-spacing: -0.042em;
-  font-weight: 400;
+  font-weight: 700;
   text-wrap: balance;
 }
 @utility t-h2 {
+  font-family: var(--font-display);
   font-size: clamp(33px, 4.3vw, 66px);
   line-height: 1.02;
   letter-spacing: -0.036em;
-  font-weight: 400;
+  font-weight: 700;
   text-wrap: balance;
 }
 /* A section title in the left-hand third. */
 @utility t-side {
+  font-family: var(--font-display);
   font-size: clamp(30px, 2.9vw, 46px);
   line-height: 1.06;
-  letter-spacing: -0.033em;
-  font-weight: 400;
+  letter-spacing: -0.028em;
+  font-weight: 700;
   text-wrap: balance;
 }
 @utility t-h3 {
+  font-family: var(--font-display);
   font-size: clamp(23px, 2vw, 30px);
   line-height: 1.14;
-  letter-spacing: -0.024em;
-  font-weight: 400;
+  letter-spacing: -0.016em;
+  font-weight: 700;
   text-wrap: balance;
 }
 @utility t-lead {

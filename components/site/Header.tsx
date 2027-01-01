@@ -142,7 +142,7 @@ export function Header() {
               {menu.links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className="group flex flex-col gap-1.5">
-                    <span className="text-[30px] leading-tight tracking-[-0.03em] text-silver transition-colors duration-200 group-hover:text-white">{l.name}</span>
+                    <span className="font-display font-bold text-[30px] leading-tight tracking-[-0.03em] text-silver transition-colors duration-200 group-hover:text-white">{l.name}</span>
                     <span className="t-small text-dim">{l.desc}</span>
                   </Link>
                 </li>
@@ -161,7 +161,7 @@ export function Header() {
         <nav aria-label="Mobile" className="shell pt-4 pb-12">
           {menus.map((m, i) => (
             <div key={m.id} style={{ "--i": i } as CSSProperties} className="sheet-row border-t border-line py-5">
-              <Link href={m.href} onClick={() => sheet.current?.close()} className="flex min-h-12 items-center text-[34px] leading-none tracking-[-0.035em]">
+              <Link href={m.href} onClick={() => sheet.current?.close()} className="flex min-h-12 items-center font-display font-bold text-[34px] leading-none tracking-[-0.035em]">
                 {m.label}
               </Link>
               <ul className="grid list-none grid-cols-2 gap-x-4 p-0">
