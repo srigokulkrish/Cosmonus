@@ -3,7 +3,6 @@ import { ActivityCard, CheckInDemo, Phone, HostDemo, Hx, SceneTile } from "@/com
 import { JsonLd } from "@/components/site/JsonLd";
 import { Closing, Faq, Head, Read, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
-import { Picture } from "@/components/ui/Picture";
 import { happenous as c } from "@/content/products";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -18,10 +17,7 @@ export default function HappenousPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/product" }, { name: "Happenous", path: "/product/happenous" }])} />
       {faq && <JsonLd data={faq} />}
 
-      <header className="relative isolate overflow-hidden">
-        <Picture first src="/media/happenous/card-activities.jpg" alt="" sizes="100vw" position="50% 60%" className="!absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/50 lg:bg-transparent lg:bg-linear-to-r lg:from-black/85 lg:via-black/50 lg:to-black/20" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-bg to-transparent" />
+      <header className="bg-happenous">
         <div className="shell grid12 min-h-[calc(100svh-72px)] items-center gap-y-12 py-14">
           <div className="flex flex-col items-start gap-7 lg:col-span-8">
             <h1 className="t-display"><span className="sr-only">Happenous: </span>{c.hero.title.join(" ")}</h1>

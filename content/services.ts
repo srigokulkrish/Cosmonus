@@ -91,9 +91,9 @@ export const servicesPage = {
     title: "Our proof is what we run ourselves.",
     lead: "We would rather show you our own live products than a wall of logos. Each of these was designed, built and is maintained here.",
     items: [
-      { title: "A rental marketplace", body: "StayOnMap: a live map, listings, owner and tenant chat, visit requests and rental agreements, on the web and Android.", href: "/product/stayonmap", image: "/media/stayonmap/step-1.jpg", alt: "A young man on a residential street looking at his phone." },
-      { title: "A social app for real life", body: "Happenous: activities, hosting, group chat and check-in, live on Google Play in twenty Indian cities.", href: "/product/happenous", image: "/media/home/product-happenous.jpg", alt: "Friends playing football in a park at sunset." },
-      { title: "A voice assistant", body: "The assistant on this site listens, answers aloud from our own published pages, and says so when it does not know.", href: "/#speak", image: "/media/animation/band.jpg", alt: "A dark cinema with a thin ring of light on the screen." },
+      { title: "A rental marketplace", body: "StayOnMap: a live map, listings, owner and tenant chat, visit requests and rental agreements, on the web and Android.", href: "/product/stayonmap", art: "map" as const },
+      { title: "A social app for real life", body: "Happenous: activities, hosting, group chat and check-in, live on Google Play in twenty Indian cities.", href: "/product/happenous", art: "phone" as const },
+      { title: "A voice assistant", body: "The assistant on this site listens, answers aloud from our own published pages, and says so when it does not know.", href: "/#speak", art: "orb" as const },
     ],
   },
   process: {
@@ -129,9 +129,9 @@ export const designPage = {
   frames: {
     title: "From a sketch to a street",
     items: [
-      { src: "/media/web/step-1.jpg", alt: "A paper sketch of a phone screen with a pen resting on it.", title: "Draw it roughly", body: "Paper is fast, and nobody is precious about it." },
-      { src: "/media/studio/step-3.jpg", alt: "A designer working on layouts across a wide monitor at dusk.", title: "Fill it with real things", body: "Real listings, real names, real lengths. Tidy sample data hides problems." },
-      { src: "/media/about/step-2.jpg", alt: "A phone held up on a street, its map matching the street behind it.", title: "Take it outside", body: "If it cannot be read in sunlight with one hand, it is not finished." },
+      { stage: "sketch" as const, title: "Draw it roughly", body: "Paper is fast, and nobody is precious about it." },
+      { stage: "real" as const, title: "Fill it with real things", body: "Real listings, real names, real lengths. Tidy sample data hides problems." },
+      { stage: "outside" as const, title: "Take it outside", body: "If it cannot be read in sunlight with one hand, it is not finished." },
     ],
   },
   avoid: {

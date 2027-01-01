@@ -15,6 +15,9 @@
   /* Form edges: 3:1 against the background, which --color-line is not. */
   --color-edge: #6b6b72;
   --color-silver: #c9ccd2;
+  /* The ground each product's drawings stand on. */
+  --color-stayonmap: #0b1612;
+  --color-happenous: #1d110b;
 
   --font-sans: var(--font-host), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

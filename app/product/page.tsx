@@ -39,7 +39,7 @@ function StayOnMapArt() {
 /** Finding an activity, then turning up to it. The check-in joins once the card is wide enough. */
 function HappenousArt() {
   return (
-    <div className="relative h-full bg-[#1d110b]">
+    <div className="relative h-full bg-happenous">
       <Hx className="absolute inset-x-0 top-9 flex justify-center @min-[600px]:inset-x-auto @min-[600px]:left-7">
         <div role="img" aria-label="The Happenous app, simplified: activities happening nearby, such as a sunrise run and badminton doubles."><Phone /></div>
       </Hx>

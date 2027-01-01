@@ -855,3 +855,7 @@
 
 ## [2027-01-01] design | Product cards show the products
 - `/product`: the two generated photographs are replaced by the drawn StayOnMap map with its StayScore and the Happenous phone with its check-in.
+
+## [2027-01-01] design | No generated photographs on home, Happenous or Services
+- Replaced by drawn products, real code from this site and the live orb (`components/services/Art.tsx`, `OrbPicture`); the careers picture on home and the robot arm on Intelligence are now type only.
+- Kept: the Studio's work, and the owner's own film on `/services/development`.

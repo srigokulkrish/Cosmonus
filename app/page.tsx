@@ -9,7 +9,6 @@ import { selected } from "@/components/studio/works";
 import { Head, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
 import { Film } from "@/components/ui/Film";
-import { Picture } from "@/components/ui/Picture";
 import { AgentCard } from "@/components/voice-agent/AgentCard";
 import { home as c } from "@/content/home";
 import { services } from "@/content/services";
@@ -96,12 +95,10 @@ export default function HomePage() {
             body={c.products.happenous.body}
             facts={c.products.happenous.facts}
             art={
-              <>
-                <Picture src="/media/home/product-happenous.jpg" alt="" sizes="(min-width: 1024px) 33vw, 100vw" className="!absolute inset-0" />
-                <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
+              <div className="h-full bg-happenous">
                 {/* The phone stands at the bottom edge, its lower half out of frame. */}
                 <Hx className="absolute inset-x-0 top-[9%] flex justify-center"><div role="img" aria-label="The Happenous app, simplified: activities happening nearby, such as a sunrise run and badminton doubles."><Phone /></div></Hx>
-              </>
+              </div>
             }
           >
             <ButtonLink href={happenousOnPlay("home-card")}>Get it on Google Play</ButtonLink>
@@ -149,10 +146,9 @@ export default function HomePage() {
         <div className="pt-10 lg:pt-14"><Gallery items={selected} label="Selected Studio work" /></div>
       </section>
 
-      <section className="shell sec grid12 items-end gap-y-8">
-        <Picture src="/media/home/band-careers.jpg" alt="People working around a table covered in maps, by a window over the city." ratio="16 / 10" mono sizes="(min-width: 1024px) 66vw, 100vw" className="arrive lg:col-span-8" />
+      <section className="shell sec grid12 items-end gap-y-6">
+        <h2 className="t-h1 metal lg:col-span-8">{c.careers.title}</h2>
         <div className="flex flex-col items-start gap-5 lg:col-span-4">
-          <h2 className="t-side">{c.careers.title}</h2>
           <p className="t-body text-dim">{c.careers.body}</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href="/contact?topic=careers" variant="secondary">{c.careers.action}</ButtonLink>

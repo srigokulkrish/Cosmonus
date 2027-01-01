@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProofArt, ServiceArt } from "@/components/services/Art";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Closing, Faq, Head, PageTitle, Side, Steps } from "@/components/ui/Blocks";
 import { ButtonLink, SmartLink } from "@/components/ui/Button";
-import { Picture } from "@/components/ui/Picture";
 import { services, servicesPage as c } from "@/content/services";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/services" });
-
-const pictures: Record<string, { src: string; alt: string }> = {
-  design: { src: "/media/web/step-1.jpg", alt: "A paper sketch of a phone screen with a pen beside it." },
-  development: { src: "/media/web/step-2.jpg", alt: "A developer working across two monitors at dusk." },
-  intelligence: { src: "/media/systems/band.jpg", alt: "Two operators in front of a wall-sized map of a city's traffic." },
-};
 
 export default function ServicesPage() {
   return (
@@ -26,7 +20,7 @@ export default function ServicesPage() {
           <article key={s.id}>
             <div className="grid12 gap-y-6">
               <Link href={s.href} tabIndex={-1} aria-hidden="true" className={`lg:col-span-8 ${i % 2 ? "lg:order-2" : ""}`}>
-                <Picture {...pictures[s.id]} first={i === 0} mono sizes="(min-width: 1024px) 66vw, 100vw" className="h-full min-h-[280px] lg:min-h-[520px]" />
+                <div className="h-[clamp(400px,38vw,560px)] overflow-hidden rounded-[4px]"><ServiceArt id={s.id} /></div>
               </Link>
               <div className="flex flex-col items-start justify-between gap-8 lg:col-span-4">
                 <div className="flex flex-col gap-4">
@@ -48,7 +42,7 @@ export default function ServicesPage() {
           {c.proof.items.map((p) => (
             <li key={p.title}>
               <SmartLink href={p.href} className="group flex flex-col gap-4">
-                <Picture src={p.image} alt={p.alt} ratio="4 / 3" sizes="(min-width: 1024px) 33vw, 100vw" />
+                <div className="relative h-[clamp(300px,24vw,380px)] overflow-hidden rounded-[4px]"><ProofArt art={p.art} /></div>
                 <h3 className="t-h3 link">{p.title}</h3>
                 <p className="t-body text-dim">{p.body}</p>
               </SmartLink>

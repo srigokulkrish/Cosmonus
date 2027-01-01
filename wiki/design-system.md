@@ -32,8 +32,9 @@ reversed: low numbers are surfaces, high numbers are text. Pin colours and activ
 The one exception is the Happenous launch film on `/studio/content`: it is a published film, shown as it is.
 
 ## Show the product, not a scene (owner, 2027-01-01: the product cards "look AI generated")
-On `/product` the two cards are the drawn products: map with StayScore, phone with check-in. Do not put generated scenes of people or
-streets on a product card. The real screens in `raw/footage/product-screens` are light, and carry Google's map and a member's name.
+Applies to home, `/product`, `/product/happenous` and all of `/services`. Pictures there are the drawn products, our own code, or the live
+orb (`components/services/Art.tsx`), on the grounds `bg-stayonmap` and `bg-happenous`. No generated scenes of people or streets; where a
+picture only set a mood, use type instead. The owner's own footage and the Studio's labelled work stay. The real screens in `raw/footage/product-screens` are light, and carry Google's map and a member's name.
 
 ## Avoid
 Uppercase labels above headings, one coloured word in a headline, "→" on links, rows of identical rounded cards, glass, gradients

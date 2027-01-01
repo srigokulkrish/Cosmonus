@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { StageArt } from "@/components/services/Art";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Offerings } from "@/components/services/Offerings";
 import { DrawnMap, ListingCard, Sx } from "@/components/stayonmap/StayOnMap";
 import { Closing, Head, PageTitle, Rows, Side } from "@/components/ui/Blocks";
-import { Picture } from "@/components/ui/Picture";
 import { designPage as c, getService, servicesPage } from "@/content/services";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -44,8 +44,8 @@ export default function DesignPage() {
         <h2 className="t-h2">{c.frames.title}</h2>
         <ol className="mt-12 thirds list-none gap-y-10 p-0">
           {c.frames.items.map((f) => (
-            <li key={f.src} className="flex flex-col gap-4">
-              <Picture src={f.src} alt={f.alt} ratio="3 / 2" mono sizes="(min-width: 1024px) 33vw, 100vw" />
+            <li key={f.stage} className="flex flex-col gap-4">
+              <div className="h-[clamp(340px,29vw,440px)] overflow-hidden rounded-[4px]"><StageArt stage={f.stage} /></div>
               <h3 className="t-h3">{f.title}</h3>
               <p className="t-body text-dim">{f.body}</p>
             </li>
