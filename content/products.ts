@@ -288,7 +288,7 @@ export const happenous = {
     photos: [
       { src: "cafe-crew", title: "Coffee", alt: "Three friends talking across a small table in a dim café.", position: "50% 56%", span: "col-span-2 lg:col-span-1 lg:row-span-2" },
       { src: "photo-walk", title: "Photo walks", where: "Jaipur", alt: "Two people photographing a palace courtyard in Jaipur, in silhouette.", position: "50% 60%", span: "col-span-2" },
-      { src: "board-games", title: "Board games", alt: "Four people leaning over a card game at a wooden table.", position: "50% 60%", span: "" },
+      { src: "after-ride", title: "Beach days", alt: "Friends sitting round a table outside a thatched snack shop by the beach, talking.", position: "24% 100%", span: "" },
       { src: "books", title: "Reading groups", alt: "Two young men sitting on the grass, one reading aloud from a book.", position: "50% 74%", span: "" },
       { src: "city-walk", title: "City walks", where: "Ahmedabad", alt: "A group of young people on a walk through an old lane in Ahmedabad.", position: "50% 74%", span: "col-span-2" },
       { src: "pottery", title: "Workshops", alt: "People bent over pottery wheels in a shared studio.", position: "60% 70%", span: "" },

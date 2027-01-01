@@ -935,3 +935,7 @@
 
 ## [2027-01-01] design | A real map under the cities
 - Owner: "add maps here, a small dot is enough". StayOnMap's 47 cities and Happenous's twenty now sit on a map of India as small dots.
+
+## [2027-01-01] design | A new Happenous header
+- Owner: "happenous header doesn't look nice". The beach shack, brown slab and cropped phone gave way to friends at a card game fading out of the black page, two-line headline, and the whole app beside them. The phone follows the photograph's width so it never covers a face.
+- `CityStrip` is slimmer. In "doing", the beach photograph takes the card game's place, so no picture repeats on the page.

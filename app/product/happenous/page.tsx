@@ -23,11 +23,11 @@ export default function HappenousPage() {
       <JsonLd data={appJsonLd({ type: "MobileApplication", name: "Happenous", description: c.meta.description, path: "/product/happenous", category: "SocialNetworkingApplication", os: "Android", url: "https://happenous.com", store: HAPPENOUS_PLAY })} />
       {faq && <JsonLd data={faq} />}
 
-      {/* People first: the photograph takes two thirds and runs off the page, the app stands at its edge. */}
-      <header className="grid overflow-hidden bg-happenous lg:min-h-[calc(100svh-72px-84px)] lg:grid-cols-[5fr_7fr]">
-        <div className="flex flex-col items-start justify-center gap-7 px-[clamp(20px,4vw,60px)] py-10 lg:py-14 min-[1560px]:pl-[calc((100vw-1560px)/2+60px)]">
+      {/* People first: one photograph comes out of the dark page, and the whole app stands over the person with their back to us. */}
+      <header className="relative isolate overflow-hidden lg:flex lg:min-h-[max(640px,calc(100svh-72px-76px))] lg:items-center">
+        <div className="relative z-10 flex flex-col items-start gap-6 px-[clamp(20px,4vw,60px)] pt-8 pb-10 lg:w-[56%] lg:gap-7 lg:py-14 min-[1560px]:pl-[calc((100vw-1560px)/2+60px)]">
           <Breadcrumbs trail={[{ name: "Products", path: "/product" }, { name: "Happenous", path: "/product/happenous" }]} />
-          <h1 className="t-h1"><span className="sr-only">Happenous: </span>{c.hero.title.join(" ")}</h1>
+          <h1 className="t-h1"><span className="sr-only">Happenous: </span>{c.hero.title.map((line, i) => <span key={line} className="block lg:whitespace-nowrap">{i > 0 && " "}{line}</span>)}</h1>
           <p className="t-lead max-w-[30ch] text-silver">Find what&apos;s happening near you, join the people doing it, and go.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href={c.hero.primary.href}>{c.hero.primary.label}</ButtonLink>
@@ -35,10 +35,9 @@ export default function HappenousPage() {
           </div>
           <p className="t-small text-silver">{c.hero.fine}</p>
         </div>
-        <div className="relative min-h-[520px]">
-          <Picture first src="/media/happenous/people/after-ride.jpg" alt="Friends sitting round a table outside a thatched snack shop by the beach, talking." sizes="(width >= 64rem) 60vw, 100vw" position="24% 100%" className="!absolute inset-0" />
-          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/45 to-transparent to-50%" />
-          <div className="absolute right-[clamp(20px,4vw,60px)] bottom-[-60px] xl:bottom-[-120px] max-lg:hidden"><Device first src="/media/app/happenous-happening.jpg" label={c.journey.steps[0].label} className="w-[190px] xl:w-[270px]" /></div>
+        <div className="relative h-[clamp(340px,92vw,620px)] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[30%] lg:-z-10 lg:h-auto">
+          <Picture first src="/media/happenous/people/board-games.jpg" alt="Four friends round a wooden table, in the middle of a card game." sizes="(width >= 64rem) 75vw, 150vw" position="50% 40%" className="!absolute inset-0 !bg-transparent mask-t-from-75% lg:mask-t-from-100% lg:mask-l-from-45% lg:mask-l-to-100%" />
+          <div className="absolute top-1/2 right-[max(4vw,15vw-135px)] -translate-y-1/2 max-lg:hidden"><Device first src="/media/app/happenous-happening.jpg" label={c.journey.steps[0].label} className="w-[230px] xl:w-[270px]" /></div>
         </div>
       </header>
       <div className="relative z-10"><CityStrip cities={happenousCities.map(([name]) => name)} /></div>

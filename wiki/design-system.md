@@ -40,7 +40,7 @@ all use them, and one gutter (`--gut`).
   `animation/card-explainer.mp4` (watermarked).
 
 ## Happenous header and strip (owner brief, 2027-01-01)
-- It is a social network that starts with an activity, and must not read as a sports app: no running pictures, no generic sport. Header: friends at a beach shack (`people/after-ride.jpg`) with the real app at its edge.
+- It is a social network that starts with an activity, and must not read as a sports app: no running pictures, no generic sport. Header: friends at a card game (`people/board-games.jpg`) fading out of the black page, no coloured slab, with the whole real app over the person whose back is turned. It replaced the beach shack, whose pale sky and shop sign fought the headline (owner: "doesn't look nice").
 - Under it, `CityStrip`: orange, white type and icons, moving left to right, with a stop button; under reduced motion it is a still row that scrolls by hand.
 
 ## No white panels (owner, 2027-01-01)
