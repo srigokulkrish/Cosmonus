@@ -17,6 +17,7 @@ export function Film({
   fit = "cover",
   className = "",
   first = false,
+  button = "right-3 bottom-3",
 }: {
   src: string;
   poster?: string;
@@ -27,6 +28,8 @@ export function Film({
   fit?: "cover" | "contain";
   className?: string;
   first?: boolean;
+  /** Where the pause button sits. */
+  button?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const held = useRef(false);
@@ -97,7 +100,7 @@ export function Film({
         type="button"
         onClick={toggle}
         aria-label={`${playing ? "Pause" : "Play"} film: ${label}`}
-        className="absolute right-3 bottom-3 z-10 flex size-11 items-center justify-center rounded-full bg-black/55 text-white transition-colors duration-200 hover:bg-black"
+        className={`absolute ${button} z-10 flex size-11 items-center justify-center rounded-full bg-black/55 text-white transition-colors duration-200 hover:bg-black`}
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
           <path d={playing ? "M3 2h3v10H3zM8 2h3v10H8z" : "M3.5 1.5v11l8.5-5.5z"} />

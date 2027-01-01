@@ -899,3 +899,9 @@
 - /contact: ten choices (as many as apply), a message, and for projects when, budget and a link; company joins phone as optional. Budget is
   written in, not picked: no price levels have been given. Only message, name and email are required.
 - "Show people the real thing": `FocusPull` with the photographer (`photographer.jpg`, from DSC02687).
+
+## [2027-01-01] design | Content creation rebuilt around the work; clearer contact fields
+- /studio/content: a wall of tall films and photographs, the launch film on a phone with chapters (`LaunchFilm`), and the example month as one
+  row of large pictures under its 28 days (`MonthReel`). The old calendar loaded 130px thumbnails into taller boxes, and its empty days read
+  as broken images. `sport-cycling-offroad.mp4` shows a real drink can: never use it.
+- /contact: label and an example inside each box, a star on what is needed.

@@ -210,16 +210,31 @@ export const contentPage = {
     title: "We did it for our own launch",
     body: "When Happenous went live on Android, the Studio made its launch film: vertical, silent-friendly, and built from the app itself. It runs for a minute and never needs the sound on.",
     film: { src: "/media/happenous/launch-vertical.mp4", label: "The Happenous Android launch film: app screens and city activities" },
+    /** Seconds, read from the film itself. */
+    chapters: [
+      { at: 0, name: "Priya just moved to Chennai" },
+      { at: 8, name: "She finds a Sunday run" },
+      { at: 26, name: "She turns up, and checks in" },
+      { at: 32, name: "Six of them, one route" },
+      { at: 44, name: "Live now on Android" },
+    ],
   },
   plan: {
     title: "How one idea becomes a month",
     lead: "An example plan for a product launch. Yours will follow your brief.",
-    // `days`: which day of the week (0 is Monday) each piece goes out, and a picture from the Studio's own work.
-    weeks: [
-      { title: "Week one", body: "The launch film, wide and vertical, and a still from it for everywhere else.", days: [{ on: 0, what: "Film", src: "/media/studio/showreel.jpg" }, { on: 2, what: "Vertical cut", src: "/media/video/sport-skiing.jpg" }, { on: 4, what: "Still", src: "/media/video/shot-4.jpg" }] },
-      { title: "Week two", body: "Three short reels, each answering one question people ask.", days: [{ on: 1, what: "Reel", src: "/media/animation/haircut-chair.jpg" }, { on: 3, what: "Reel", src: "/media/video/shot-3.jpg" }, { on: 5, what: "Reel", src: "/media/video/sport-cycling.jpg" }] },
-      { title: "Week three", body: "Product photographs in use, with captions in your voice.", days: [{ on: 0, what: "Photo", src: "/media/photography/burger.jpg" }, { on: 3, what: "Photo", src: "/media/photography/glass-table.jpg" }, { on: 6, what: "Photo", src: "/media/photography/corn-fire.jpg" }] },
-      { title: "Week four", body: "What people responded to, made again in a new way.", days: [{ on: 2, what: "New cut", src: "/media/video/shot-6.jpg" }, { on: 5, what: "New frame", src: "/media/photography/sign-night.jpg" }] },
+    // Example pieces, from the Studio's own work. `day` counts from the first Monday, 0 to 27.
+    pieces: [
+      { day: 0, title: "The launch film, wide", note: "Week one, Monday", src: "/media/video/shot-1.jpg", ratio: 16 / 9, shape: 16 / 9, alt: "A figure in a magenta suit lying on a blue floor, seen from above." },
+      { day: 2, title: "The same film, tall", note: "Week one, Wednesday", src: "/media/video/shot-5.jpg", ratio: 9 / 16, shape: 16 / 9, position: "46% 50%", alt: "A woman in a silver collar looking into the camera, lit in magenta." },
+      { day: 4, title: "A still from it", note: "Week one, Friday", src: "/media/video/shot-4.jpg", ratio: 4 / 5, shape: 16 / 9, alt: "A figure in a silver suit walking away through lit water in the dark." },
+      { day: 8, title: "First reel", note: "Week two, Tuesday", src: "/media/animation/haircut-chair.jpg", ratio: 9 / 16, shape: 16 / 9, position: "62% 50%", alt: "An animated man with a big beard looking alarmed in a barber's chair." },
+      { day: 10, title: "Second reel", note: "Week two, Thursday", src: "/media/studio/crossing-tall.jpg", ratio: 9 / 16, alt: "A city crossing in black and white, seen from directly above." },
+      { day: 12, title: "Third reel", note: "Week two, Saturday", src: "/media/studio/showreel.jpg", ratio: 9 / 16, shape: 16 / 9, position: "46% 50%", alt: "A rally car climbing the wall of a concrete skate park." },
+      { day: 14, title: "The product, in use", note: "Week three, Monday", src: "/media/photography/burger.jpg", ratio: 4 / 5, shape: 2 / 3, position: "50% 70%", alt: "Close-up of a crispy fried chicken burger in a glossy bun." },
+      { day: 17, title: "A caption in your voice", note: "Week three, Thursday", src: "/media/photography/glass-table.jpg", ratio: 2 / 3, shape: 2 / 3, alt: "A glass on a wooden café table." },
+      { day: 20, title: "Where to find it", note: "Week three, Sunday", src: "/media/photography/sign-night.jpg", ratio: 3 / 2, shape: 3 / 2, alt: "A lit restaurant sign at night." },
+      { day: 23, title: "What worked, cut again", note: "Week four, Wednesday", src: "/media/video/shot-3.jpg", ratio: 16 / 9, shape: 16 / 9, alt: "A close-up of an eye above magenta cloth." },
+      { day: 26, title: "What comes next", note: "Week four, Saturday", src: "/media/photography/sea-dusk-wide.jpg", ratio: 3 / 2, shape: 3 / 2, alt: "Waves at dusk under a peach sky." },
     ],
   },
   receive: {

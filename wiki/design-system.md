@@ -84,3 +84,7 @@ products or Studio work.
 ## Header
 Each label links to its overview; its panel opens on hover or from the small button beside it. Escape, leaving, or a new page
 closes it. Below 1024px the menu is a full-screen `<dialog>`.
+
+## Fields and cropped pictures
+- Form boxes hold their label and a short example inside one box (`.field`). What is needed has a star, and one line above the form explains it.
+- A wide picture cropped into a tall box must ask for its width as shown before cropping (`shape` in `Gallery`, `vh` in `sizes`), or it loads too small and looks soft.

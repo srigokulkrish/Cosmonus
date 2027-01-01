@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 
-export type Work = { src: string; alt: string; ratio: number; title: string; note: string; position?: string };
+export type Work = { src: string; alt: string; ratio: number; title: string; note: string; position?: string; /** The file's own shape, when it is wider than the box it is cropped to. */ shape?: number };
 
 /** A gallery that scrolls sideways. Every picture keeps its own shape, at one height. */
 export function Gallery({ items, label }: { items: Work[]; label: string }) {
@@ -15,7 +15,7 @@ export function Gallery({ items, label }: { items: Work[]; label: string }) {
         {items.map((w) => (
           <li key={w.src} className="flex shrink-0 snap-start flex-col gap-4" style={{ width: `calc(clamp(340px, 62vh, 640px) * ${w.ratio})`, maxWidth: "84vw" }}>
             <div data-reveal="image" className="zoom relative h-[clamp(340px,62vh,640px)] w-full bg-bg-2">
-              <Image src={w.src} alt={w.alt} fill sizes={`(min-width: 700px) ${Math.round(640 * w.ratio)}px, 84vw`} className="object-cover" style={{ objectPosition: w.position }} />
+              <Image src={w.src} alt={w.alt} fill sizes={w.shape ? `max(${Math.round(340 * w.shape)}px, ${Math.round(62 * w.shape)}vh)` : `(min-width: 700px) ${Math.round(640 * w.ratio)}px, 84vw`} className="object-cover" style={{ objectPosition: w.position }} />
             </div>
             <div className="flex flex-col gap-1">
               <h3 className="text-[19px] tracking-[-0.015em]">{w.title}</h3>
