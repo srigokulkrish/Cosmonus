@@ -49,7 +49,7 @@ export default function ContentPage() {
         </ul>
       </section>
       <Faq items={c.faq} />
-      <Closing scene="ride" {...c.closing} second={{ href: "/studio/photography", label: "See photography" }} />
+      <Closing scene="rhythm" {...c.closing} second={{ href: "/studio/photography", label: "See photography" }} />
     </>
   );
 }

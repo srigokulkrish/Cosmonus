@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { SceneEngine } from "./engine";
 
-export type SceneName = "city" | keyof typeof import("./scenes").scenes;
+export type SceneName = "city" | "homes" | keyof typeof import("./scenes").scenes;
 
 /**
  * A scene made of light. Loads after the words, stops off screen, and holds still under reduced motion. At the top of the page
@@ -35,12 +35,12 @@ export function Scene({ name = "city", arrive = false }: { name?: SceneName; arr
     const load = () => {
       if (loading) return;
       loading = true;
-      const plan = name === "city" ? import("./city").then((m) => m.city) : import("./scenes").then((m) => m.scenes[name]);
+      const plan = name === "city" ? import("./city").then((m) => m.city) : name === "homes" ? import("./streets").then((m) => m.load()) : import("./scenes").then((m) => m.scenes[name]);
       void Promise.all([import("./engine"), plan]).then(([{ SceneEngine: Engine }, scene]) => {
         if (gone) return;
         setStill(calm);
         try {
-          engine.current = new Engine(canvas, scene, { share: coarse ? 0.45 : arrive ? 0.85 : 1, maxDpr: coarse ? 1.5 : 2, still: calm });
+          engine.current = new Engine(canvas, scene, { share: coarse ? 0.5 : arrive && !scene.fine ? 0.85 : 1, maxDpr: coarse ? 1.5 : 2, still: calm });
           engine.current.scrolled(calm && arrive ? 0 : height());
           engine.current.resize();
           run();
@@ -48,9 +48,15 @@ export function Scene({ name = "city", arrive = false }: { name?: SceneName; arr
         } catch {
           setFailed(true);
         }
-      });
+      }).catch(() => { if (!gone) setFailed(true); });
     };
-    if (!arrive) load();
+    // At the top of a page the words, the form and everything else come first.
+    let wait = 0;
+    const idle = () => { wait = window.setTimeout(load, 300); };
+    if (!arrive) {
+      if (document.readyState === "complete") idle();
+      else window.addEventListener("load", idle, { once: true });
+    }
 
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -63,7 +69,7 @@ export function Scene({ name = "city", arrive = false }: { name?: SceneName; arr
     // Arriving: fetched a little early, but nothing is built until a third of it can be seen.
     let built = !arrive;
     const view = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) load();
+      if (arrive && e.isIntersecting) load();
       built ||= e.intersectionRatio > 0.3;
       seen = e.isIntersecting && built;
       run();
@@ -77,6 +83,8 @@ export function Scene({ name = "city", arrive = false }: { name?: SceneName; arr
     document.addEventListener("visibilitychange", run);
     return () => {
       gone = true;
+      window.clearTimeout(wait);
+      window.removeEventListener("load", idle);
       view.disconnect();
       size.disconnect();
       window.removeEventListener("pointermove", move);

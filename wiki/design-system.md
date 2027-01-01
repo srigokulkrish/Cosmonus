@@ -74,12 +74,12 @@ Motion answers a person, explains something, or carries the eye. CSS plus one sm
 - The orb always sits on pure black (`bg-black`): card, corner button, panel and picture (owner, 2027-01-01).
 - Orb: answers the microphone and the voice band by band, flows between states, and opens a little under the pointer.
 - **Every page ends in its own scene of light** (owner, 2027-01-01), through `<Closing scene="…">`. Home is the city; StayOnMap `homes`, Happenous `meet`, Products `both`,
-  Solutions `tower`, Design `screens`, Development `code`, Intelligence `network`, Studio `lens`, Animation `zoetrope`, Content `ride`, About `terrain`,
-  Careers `people`, Research `galaxy`, Blog `ocean`; research areas are mapped in `AreaPage.tsx`. Photography keeps its camera portrait and Contact its form.
-  `components/scenes/engine.ts` draws, `city.ts` and `scenes.ts` say what, `figures.ts` has the runner, walker and rider.
-  People are solid (`solid: true`): a first pass draws every point as an unlit disc into depth, so bodies hide what is behind them, then the lit points go on top.
-  `cover` is that disc's radius and has to stay under half of the limb's `thick`, or the limb hides itself. Points on a body are evenly spread, never random.
-  Places are real: `meet` is people out together on Chennai's beach, with its lighthouse and fishing boats; `ride` is a mountain road drawn in section lines.
+  Solutions `tower`, Design `form`, Development `code`, Intelligence `network`, Studio `lens`, Animation `zoetrope`, Content `rhythm`, About `terrain`,
+  Careers `people`, Research `galaxy`, Blog `ocean`; research areas are mapped in `AreaPage.tsx`. Photography keeps its camera portrait. Contact opens with `signal`, beside the headline; nothing moves behind its form.
+- **No dotted drawings of people or things** (owner, 2027-01-01, three times: "clumsy"). No walkers, riders, pins or browser windows made of points. A scene shows what its page is about by how it
+  moves, in threads and clouds packed close enough to read as one: `flow.ts`, with `fine: true` (no twinkle, soft focus by depth, phones draw every second point).
+  `homes` is `streets.ts`: Chennai's real streets from OpenStreetMap, so its page carries the credit (`credit` on `Closing`). `both` and `homes` and `meet` wear the products' own colours; the company's scenes stay white.
+  `engine.ts` draws; `city.ts`, `scenes.ts`, `flow.ts` and `streets.ts` say what; `figures.ts` has only the zoetrope's runner.
 - Home hero: `components/scenes/city.ts`, a WebGL2 point-cloud city. Pauses off screen, has a pause button, drops points
   if frames run long, still under reduced motion, and a photograph where WebGL2 is missing.
 - `.arrive` (large media opens as it enters) and `.read` (a statement brightens as you read) are scroll-driven CSS, no script.

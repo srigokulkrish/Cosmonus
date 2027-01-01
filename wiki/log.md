@@ -939,3 +939,7 @@
 ## [2027-01-01] design | A new Happenous header
 - Owner: "happenous header doesn't look nice". The beach shack, brown slab and cropped phone gave way to friends at a card game fading out of the black page, two-line headline, and the whole app beside them. The phone follows the photograph's width so it never covers a face.
 - `CityStrip` is slimmer. In "doing", the beach photograph takes the card game's place, so no picture repeats on the page.
+
+## [2027-01-01] design | New scenes: flow instead of figures
+- Owner: "i still dont like the clumsy particle animation", and Contact had none. Seven scenes replaced: StayOnMap (real Chennai streets at night, `public/media/maps/chennai-streets.bin`), Products (two ribbons), Happenous (lights that find each other), Design (one changing form), Intelligence (scattered to sorted), Content (a beat in water), Careers (a flock). Contact opens with threads meeting beside its headline.
+- Engine: `fine`, `focus`, `hue` and `middle`. The walker and rider are gone from `figures.ts`.

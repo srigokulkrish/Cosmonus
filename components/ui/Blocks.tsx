@@ -135,7 +135,7 @@ export function Faq({ title = "Questions", items }: { title?: string; items: Faq
 }
 
 /** The last thing on a page: one sentence and one place to go. */
-export function Closing({ scene, title, body, href, action, second }: { scene: SceneName; title: string; body?: string; href: string; action: string; second?: { href: string; label: string } }) {
+export function Closing({ scene, title, body, href, action, second, credit }: { scene: SceneName; credit?: React.ReactNode; title: string; body?: string; href: string; action: string; second?: { href: string; label: string } }) {
   return (
     <section className="relative isolate flex min-h-[96svh] items-end overflow-hidden">
       <div className="absolute inset-0 -z-10">
@@ -143,6 +143,7 @@ export function Closing({ scene, title, body, href, action, second }: { scene: S
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-bg to-transparent" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-bg from-15% via-bg/75 via-55% to-transparent" />
       </div>
+      {credit && <p className="absolute top-24 left-[clamp(20px,4vw,60px)] text-[12px] text-dim min-[1560px]:left-[calc((100vw-1560px)/2+60px)]">{credit}</p>}
       <div className="shell grid12 pointer-events-none items-end gap-y-8 pb-[clamp(36px,5vw,72px)] max-sm:pb-24">
         <h2 data-reveal="" className="t-display metal lg:col-span-8">{title}</h2>
         <div className="pointer-events-auto flex flex-col items-start gap-6 lg:col-span-4 lg:pb-2">

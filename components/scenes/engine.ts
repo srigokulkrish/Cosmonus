@@ -8,7 +8,7 @@ export type Vec3 = [number, number, number];
 /** Adds one point. `kind` and `ext` mean whatever the scene's own GLSL says they mean. */
 export type Put = (x: number, y: number, z: number, kind: number, light: number, speed?: number, ext?: number) => void;
 export type SceneDef = {
-  /** GLSL: helper functions, and `void place()`, which sets p, light, size and grown from a_pos, KIND, SPEED, EXT and RND. */
+  /** GLSL: helper functions, and `void place()`, which sets p, light, size, hue and grown from a_pos, KIND, SPEED, EXT and RND. */
   glsl: string;
   plan: (put: Put, rnd: () => number) => void;
   /** `s` is the scroll: 1 as the scene arrives, 0 once it fills the screen. `tall` is a phone held upright. */
@@ -26,6 +26,12 @@ export type SceneDef = {
   solid?: boolean;
   /** Depths where the far haze begins and ends. */
   fog?: [number, number];
+  /** Threads and clouds packed close enough to read as one: no twinkle, no ripple, every point drawn. */
+  fine?: boolean;
+  /** The depth that is sharp, and how quickly the rest goes soft, as through a lens. */
+  focus?: [number, number];
+  /** `u_mid`: where the subject sits, when a phone needs it somewhere else. */
+  middle?: (tall: boolean) => [number, number];
 };
 
 const vert = (s: SceneDef) => /* glsl */ `#version 300 es
@@ -41,9 +47,11 @@ uniform mat4 u_cam;
 uniform float u_time, u_rise, u_px;
 uniform vec3 u_probe; // x and z (or x and y on a wall), strength
 uniform vec3 u_eye;
+uniform vec2 u_mid;
 uniform float u_mask, u_zoom; // 1 while only depth is drawn; pixels for one unit at a distance of one
 out float v_light;
-vec3 p, nrm; float light, size, grown, cover, edge;
+out vec3 v_tone;
+vec3 p, nrm, hue; float light, size, grown, cover, edge;
 // Light on a solid surface: the sun, a little sky, and a bright rim where the surface turns away. edge is how much rim.
 float shade(vec3 q, vec3 n, vec3 sun){
   float facing=abs(dot(n,normalize(u_eye-q))), rim=1.0-facing;
@@ -53,18 +61,25 @@ float shade(vec3 q, vec3 n, vec3 sun){
 float grow(vec2 xz){ return smoothstep(0.0,1.0,(u_rise*${(s.reach ?? 52).toFixed(1)}-length(xz-vec2(0.0,-7.0)))/9.0); }
 ${s.glsl}
 void main(){
-  p=a_pos; light=a_meta.z; size=1.0; grown=1.0; cover=0.0; edge=1.0; nrm=vec3(0.0);
+  p=a_pos; light=a_meta.z; size=1.0; grown=1.0; cover=0.0; edge=1.0; nrm=vec3(0.0); hue=vec3(0.95,0.97,1.0);
   place();
+  v_tone=hue;
   if(u_mask>0.5) p-=nrm*cover;
   float d=distance(${s.wall === undefined ? "p.xz" : "p.xy"},u_probe.xy);
   float near=exp(-d*d/5.5)*u_probe.z*${s.solid ? "0.07" : "1.0"};
   float ring=exp(-pow(d-mod(u_time*1.7,11.0),2.0)*5.0)*exp(-d*0.24)*u_probe.z;
-  p.y+=near*0.05*sin(u_time*3.0+RND*40.0);
+  ${s.fine ? "" : "p.y+=near*0.05*sin(u_time*3.0+RND*40.0);"}
   gl_Position=u_cam*vec4(p,1.0);
   float depth=gl_Position.w;
   float fog=smoothstep(${(s.fog?.[1] ?? 50).toFixed(1)},${(s.fog?.[0] ?? 16).toFixed(1)},depth)*smoothstep(1.5,5.0,depth);
   float twinkle=0.8+0.2*sin(u_time*(0.5+RND)+RND*60.0);
   v_light=(light*twinkle*1.55+near*(0.35+light)*1.7*step(0.001,light)+ring*${s.solid ? "0.1" : "0.7"}*(0.3+light)*step(0.001,light))*fog*grown;
+  ${s.fine ? `v_light=light*1.5*(1.0+near*0.9)*fog*grown;
+  float blur=min(5.0,${s.focus ? `abs(1.0-${s.focus[0].toFixed(1)}/depth)*${s.focus[1].toFixed(1)}` : "0.0"});
+  float wide=size*27.0/depth+blur, sharp=max(1.0,size*27.0/depth);
+  v_light*=min(1.0,pow(sharp/max(wide,1.0),1.5));
+  gl_PointSize=clamp(u_px*wide,1.1,9.0*u_px); if(v_light<0.002) gl_Position=vec4(2.0,2.0,2.0,1.0);
+  return;` : ""}
   if(u_mask>0.5){
     gl_PointSize=cover*u_zoom*2.0/max(depth,0.1);
     if(cover<=0.0||grown<0.5) gl_Position=vec4(2.0,2.0,2.0,1.0);
@@ -74,8 +89,8 @@ void main(){
 }`;
 const FRAG = /* glsl */ `#version 300 es
 precision mediump float;
-in float v_light; out vec4 o;
-void main(){ vec2 q=gl_PointCoord*2.0-1.0; float r=dot(q,q); if(r>1.0) discard; float a=v_light*(1.0-r*0.75); o=vec4(vec3(0.95,0.97,1.0)*a,a); }`;
+in float v_light; in vec3 v_tone; out vec4 o;
+void main(){ vec2 q=gl_PointCoord*2.0-1.0; float r=dot(q,q); if(r>1.0) discard; float a=v_light*(1.0-r*0.75); o=vec4(v_tone*a,a); }`;
 
 function seeded(seed: number) {
   let a = seed;
@@ -90,7 +105,10 @@ function seeded(seed: number) {
 /** A plan is the same every time, so a page that shows a scene twice works it out once. */
 const planned = new Map<SceneDef, Float32Array>();
 
-/** x, y, z, random, kind, light, speed, ext for every point, in random order, so drawing fewer still covers the whole scene. */
+/**
+ * x, y, z, random, kind, light, speed, ext for every point, in random order, so drawing fewer still covers the whole scene.
+ * `fine` threads go every other point first, so half of them is still an even line.
+ */
 function bake(scene: SceneDef): Float32Array {
   const rnd = seeded(11);
   const out: number[] = [];
@@ -98,7 +116,8 @@ function bake(scene: SceneDef): Float32Array {
   const n = out.length / 8;
   const data = new Float32Array(out.length);
   const order = Array.from({ length: n }, (_, i) => i);
-  for (let i = n - 1; i > 0; i--) {
+  if (scene.fine) for (let i = 0, half = Math.ceil(n / 2); i < n; i++) order[i] = i < half ? i * 2 : (i - half) * 2 + 1;
+  else for (let i = n - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1));
     [order[i], order[j]] = [order[j], order[i]];
   }
@@ -159,7 +178,7 @@ export class SceneEngine {
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(program) ?? "link");
     this.program = program;
-    for (const u of ["u_cam", "u_time", "u_rise", "u_px", "u_probe", "u_eye", "u_mask", "u_zoom"]) this.at[u] = gl.getUniformLocation(program, u);
+    for (const u of ["u_cam", "u_time", "u_rise", "u_px", "u_probe", "u_eye", "u_mask", "u_zoom", "u_mid"]) this.at[u] = gl.getUniformLocation(program, u);
     const data = planned.get(this.scene) ?? bake(this.scene);
     planned.set(this.scene, data);
     this.count = data.length / 8;
@@ -278,6 +297,7 @@ export class SceneEngine {
     gl.uniform1f(this.at.u_px, this.dpr * Math.min(1.25, 0.8 + h / this.dpr / 2600) * Math.sqrt(Math.min(1.6, this.opts.share / this.share)));
     gl.uniform3f(this.at.u_probe, this.probe.x, this.probe.z, this.rise);
     gl.uniform3f(this.at.u_eye, ...eye);
+    gl.uniform2f(this.at.u_mid, ...(this.scene.middle?.(tall) ?? [0, 0]));
     const count = Math.floor(this.count * this.share);
     if (this.scene.solid) {
       // Fewer points have to cover the same surface, so each covers more.

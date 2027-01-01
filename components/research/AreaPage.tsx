@@ -6,7 +6,7 @@ import { Picture } from "@/components/ui/Picture";
 import { areaPath, type Area } from "@/content/areas";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
-const SCENE: Record<string, SceneName> = { spatial: "terrain", "trust-score": "homes", workflow: "code", automation: "tower", experiments: "galaxy", systems: "network" };
+const SCENE: Record<string, SceneName> = { spatial: "terrain", "trust-score": "network", workflow: "code", automation: "tower", experiments: "galaxy", systems: "network" };
 
 /** One research area: how we think about it, how it works and how far it has got. */
 export function AreaPage({ area: a }: { area: Area }) {
