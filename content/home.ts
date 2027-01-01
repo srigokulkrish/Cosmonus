@@ -10,35 +10,16 @@ export const home = {
     { name: "Studio", href: "/studio", body: "Photography, animated film and content, made for brands." },
   ],
   products: {
-    title: "Two products for life in a city",
-    lead: "Both are live, and both begin with the same thing: where you are.",
-    stayonmap: {
-      title: "Find a home. Skip the broker.",
-      body: "Every home sits on the map with its rent on the pin. You talk to the owner directly, and nobody takes a commission.",
-      facts: [
-        ["Where", "47 cities across seven Indian states"],
-        ["On", "Web and Android"],
-        ["Cost", "Free to list, free to browse"],
-        ["Trust", "Scored by people who lived there"],
-      ],
-    },
-    happenous: {
-      title: "Less scrolling. More doing.",
-      body: "A social app that starts with an activity, not a profile. Find a run, a board game or a Sunday ride nearby, and go with the people doing it.",
-      facts: [
-        ["Where", "Twenty Indian cities"],
-        ["On", "Android, with iPhone coming soon"],
-        ["Cost", "Free"],
-        ["Trust", "Reviews only from people who turned up"],
-      ],
-    },
+    title: "Two products for life in a city, and an AI that knows them",
+    lead: "Both products are live. Not sure where to start? Ask.",
+    stayonmap: { title: "StayOnMap", body: "Find a home without a broker. Every home is on the map with its rent on the pin, and you talk to the owner directly.", facts: "Web and Android, 47 cities, no commission" },
+    happenous: { title: "Happenous", body: "Find a run, a board game or a Sunday ride nearby, and go with the people doing it. It starts with an activity, not a profile.", facts: "Android, twenty cities, iPhone coming soon" },
   },
   services: { title: "What we design and build for businesses", lead: "The same team that makes our products, working on yours." },
   studio: {
     title: "AI for range. People for taste.",
     lead: "Cosmonus Studio makes photography, film and content for brands. Machines help us explore more. People choose what is worth keeping.",
   },
-  research: { title: "What we are still working out", lead: "Questions our products raised. Each note says how far the work has got." },
   careers: {
     title: "Work on things you can walk past.",
     body: "We are a small team building for streets, homes and the people in them. We care about craft, and about never claiming what we have not built. There are no open roles right now, but we always want to meet people who make things.",

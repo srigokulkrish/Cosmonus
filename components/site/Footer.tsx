@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="shell flex flex-col gap-16 pt-16 pb-10">
+      <div className="shell flex flex-col gap-14 pt-14 pb-8">
         <div className="grid12 gap-y-12">
           <div className="flex flex-col items-start gap-4 lg:col-span-4">
             <Link href="/" aria-label="Cosmonus home" className="flex h-11 items-center">
@@ -16,7 +16,7 @@ export function Footer() {
               {site.contactEmail}
             </a>
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-8">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-(--gut) gap-y-10 sm:grid-cols-4 lg:col-span-8">
             {menus.map((m) => (
               <div key={m.id} className="flex flex-col">
                 <Link href={m.href} className="flex min-h-10 items-center font-medium">

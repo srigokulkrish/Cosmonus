@@ -1,8 +1,8 @@
 # Voice agent
 
-An AI assistant visitors can talk or type to, shown as an orb of light particles. Full size on home (`AgentStage`,
+An AI assistant visitors can talk or type to, shown as an orb of light particles. On home as a card (`AgentCard`,
 `#speak`), compact in the corner of every page (`AgentDock`). Both show the same conversation; the dock steps aside while
-the stage is on screen.
+the card is on screen.
 
 ## Set up
 1. Sign in at https://aistudio.google.com/apikey, choose **Create API key** and copy it. No card is needed for the free tier.
@@ -37,7 +37,7 @@ The microphone needs HTTPS or `localhost`. Your quota for each model: https://ai
 ## Look (owner, 2027-01-01: less content, less space, more appealing)
 - The orb leads. Before a conversation: one line, one button, a quiet "Type". During it: mute, main action, chat, end. No lead
   paragraph and a one-line note; the full explanation lives on the Privacy page.
-- Stage height is fixed (520px phone, 580px desktop). Typing and transcript are one "Chat" panel; on wide screens the orb slides left for it.
+- The card takes the height of the two product cards beside it. Typing and transcript open as one "Chat" panel over the card.
 - Page buttons appear only after a sentence has been said, so words never sit on the orb. Spoken answers aim for about 25 words.
 
 ## Voice and pronunciation
@@ -55,6 +55,10 @@ The microphone needs HTTPS or `localhost`. Your quota for each model: https://ai
   so every visitor hears the same voice, and update the Privacy page (paid content is not used to improve Google's products).
 - Replies are signed, and the voice endpoint speaks only signed text, so nobody can spend the quota on their own words.
 - How it talks (contractions, everyday words, short turns) is set at the top of `lib/agent/prompt.ts`, with sample exchanges at the end.
+
+## Where it lives (owner, 2027-01-01)
+The third card beside StayOnMap and Happenous on the home page (`components/voice-agent/AgentCard.tsx`, still `#speak`), and the
+floating orb on every page, which steps aside while the card is on screen. The full-width "Speak with Cosmonus" section is gone.
 
 ## Hearing (2027-01-01)
 - Computers: the browser's recognition and our own recording run together; whichever has words answers.

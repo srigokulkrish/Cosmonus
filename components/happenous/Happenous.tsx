@@ -167,37 +167,6 @@ export function Phone() {
   );
 }
 
-const bubbles: { c: Colour; icon: IconName; label: string; small: string; crew?: Person[]; style: CSSProperties; right?: boolean }[] = [
-  { c: "sun", icon: "footprints", label: "Running", small: "6:30 AM", crew: [P.M, P.A, P.Pr], style: { left: "-2%", top: "6%" } },
-  { c: "peach", icon: "coffee", label: "Coffee", small: "4 going", style: { left: "-1%", top: "33%" } },
-  { c: "grass", icon: "feather", label: "Badminton", small: "Priya is in the Crew", crew: [P.R, P.D, P.Pr], style: { left: "-3%", top: "62%" } },
-  { c: "mint", icon: "camera", label: "Photo walk", small: "Today", style: { left: "100%", top: "18%" }, right: true },
-  { c: "sky", icon: "bike", label: "Cycling", small: "Sunday", style: { left: "102%", top: "58%" }, right: true },
-  { c: "blush", icon: "hand", label: "Pottery", small: "Sat · 1 spot left", style: { left: "56%", top: "91%" } },
-];
-
-/** The drawn phone in its world: a map, and the things happening around it. */
-export function HappenousWorld({ label }: { label: string }) {
-  return (
-    <Hx>
-        <figure className="world m-0" role="img" aria-label={label}>
-          <Phone />
-          {bubbles.map((b, i) => (
-            <div key={b.label} className={`wb${b.right ? " r" : ""}`} style={{ ...b.style, ["--i" as string]: i }} aria-hidden="true">
-              <span className={`bub c-${b.c}`}>
-                <span className="ic3">
-                  <Icon name={b.icon} />
-                </span>
-                {b.label} <small>{b.small}</small>
-                {b.crew && <Crew people={b.crew} />}
-              </span>
-            </div>
-          ))}
-        </figure>
-    </Hx>
-  );
-}
-
 /* ================================================================ small product pieces */
 
 export type ActivityExample = {

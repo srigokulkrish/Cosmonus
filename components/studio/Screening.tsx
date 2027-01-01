@@ -15,7 +15,7 @@ export function Screening({ clips }: { clips: Clip[] }) {
       <div className="shell grid12 gap-y-8 pt-8">
         <div aria-live="polite" className="flex flex-col gap-2 lg:col-span-4">
           <h2 className="t-h3">{clip.title}</h2>
-          <p className="t-body max-w-[40ch] text-dim">{clip.note}</p>
+          <p className="t-body text-dim">{clip.note}</p>
           <p className="t-small text-dim tabular-nums">{clip.specs}</p>
         </div>
         <ul className="grid list-none grid-cols-3 gap-3 p-0 sm:grid-cols-5 lg:col-span-8">

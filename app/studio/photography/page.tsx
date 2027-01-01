@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/JsonLd";
-import { Closing, Head, PageTitle, Rows } from "@/components/ui/Blocks";
+import { Closing, Head, PageTitle, Rows, Side } from "@/components/ui/Blocks";
 import { Picture } from "@/components/ui/Picture";
 import { photographyPage as c, photos, type Photo } from "@/content/studio";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -26,25 +26,25 @@ export default function PhotographyPage() {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Studio", path: "/studio" }, { name: "Photography", path: "/studio/photography" }])} />
       <PageTitle title={c.title} lead={c.lead} />
-      {/* Hung like prints: each keeps its own shape and its own space. */}
+      {/* Hung like prints: each keeps its own shape, all on the same three lines. */}
       <section aria-label={c.roll.title} className="shell">
-        <div className="grid12 items-end gap-y-14 lg:gap-y-20">
-          <Shot p={photos.burger} sizes={half} className="lg:col-span-5" />
-          <Shot p={photos.glass} sizes={third} className="lg:col-span-4 lg:col-start-8" />
-          <Shot p={photos.sign} sizes="100vw" className="lg:col-span-12" />
+        <div className="grid12 gap-y-12">
+          <Shot p={photos.burger} sizes={third} className="lg:col-span-4" />
+          <Shot p={photos.glass} sizes={third} className="lg:col-span-4" />
+          <Shot p={photos.corn} sizes={third} className="lg:col-span-4" />
           <Shot p={photos.sun} sizes={third} className="lg:col-span-4" />
-          <Shot p={photos.corn} sizes={half} className="lg:col-span-5 lg:col-start-7" />
+          <Shot p={photos.sign} sizes="(min-width: 1024px) 66vw, 100vw" className="lg:col-span-8" />
         </div>
         <p className="t-body mt-14 max-w-[56ch] text-dim">{c.roll.title}. {c.roll.lead}</p>
       </section>
-      <section className="shell sec grid12 gap-y-10"><h2 className="t-h2 lg:col-span-4">{c.receive.title}</h2><div className="lg:col-span-8"><Rows items={c.receive.items} /></div></section>
+      <section className="shell sec"><Side title={c.receive.title}><Rows items={c.receive.items} /></Side></section>
       <section id="generated" className="bg-bg-2">
         <div className="shell sec">
           <Head title={c.generated.title} lead={c.generated.lead} />
           <div className="grid12 mt-12 gap-y-6">
             {c.generated.frames.map((f, i) => (
-              <figure key={f.src} className={`flex flex-col gap-3 ${i ? "lg:col-span-6" : "lg:col-span-12"}`}>
-                <Picture src={f.src} alt={f.alt} ratio={i ? "3 / 2" : "21 / 10"} sizes={i ? half : "100vw"} className={i ? "" : "max-lg:!aspect-[3/2]"} />
+              <figure key={f.src} className={`flex flex-col gap-3 ${["lg:col-span-12", "lg:col-span-8", "lg:col-span-4"][i] ?? "lg:col-span-4"}`}>
+                <Picture src={f.src} alt={f.alt} ratio={i ? undefined : "21 / 10"} sizes={i ? half : "100vw"} className={i ? "h-[clamp(260px,36vw,560px)]" : "max-lg:!aspect-[3/2]"} />
                 <figcaption className="t-small text-dim">{f.title}. Generated.</figcaption>
               </figure>
             ))}

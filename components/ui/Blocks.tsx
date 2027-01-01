@@ -1,17 +1,30 @@
 import type { ReactNode } from "react";
 import { SmartLink } from "./Button";
 
-/** A section's opening: a large title, and a line or a link to its right. */
-export function Head({ title, lead, link, as: Tag = "h2", id }: { title: ReactNode; lead?: string; link?: { href: string; label: string }; as?: "h1" | "h2"; id?: string }) {
+/** A section's opening: a title across two thirds, and a line or a link in the last one. */
+export function Head({ title, lead, link }: { title: ReactNode; lead?: string; link?: { href: string; label: string } }) {
   return (
-    <div className="grid12 items-end gap-y-6">
-      <Tag id={id} className={`lg:col-span-7 ${Tag === "h1" ? "t-h1 metal" : "t-h2"}`}>{title}</Tag>
+    <div className="grid12 items-end gap-y-5">
+      <h2 className="t-h2 lg:col-span-8">{title}</h2>
       {(lead || link) && (
-        <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:col-start-9 lg:pb-1.5">
+        <div className="flex flex-col items-start gap-3 lg:col-span-4">
           {lead && <p className="t-lead text-dim">{lead}</p>}
           {link && <TextLink {...link} />}
         </div>
       )}
+    </div>
+  );
+}
+
+/** The other way to open a section: its title in the first third, its content across the other two. */
+export function Side({ title, lead, children, className = "" }: { title: ReactNode; lead?: string; children: ReactNode; className?: string }) {
+  return (
+    <div className={`grid12 gap-y-8 ${className}`}>
+      <div className="flex flex-col gap-5 lg:col-span-4">
+        <h2 className="t-side">{title}</h2>
+        {lead && <p className="t-body text-dim">{lead}</p>}
+      </div>
+      <div className="min-w-0 lg:col-span-8">{children}</div>
     </div>
   );
 }
@@ -24,12 +37,12 @@ export function TextLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-/** A page's opening when type alone carries it. */
+/** A page's opening when type alone carries it. Same two edges as Head. */
 export function PageTitle({ title, lead, children }: { title: ReactNode; lead: string; children?: ReactNode }) {
   return (
-    <header className="shell grid12 gap-y-8 pt-[clamp(48px,7vw,112px)] pb-[clamp(40px,5vw,80px)]">
-      <h1 className="t-h1 metal lg:col-span-10">{title}</h1>
-      <div className="flex flex-col items-start gap-8 lg:col-span-5">
+    <header className="shell grid12 items-end gap-y-7 pt-[clamp(44px,6vw,96px)] pb-[clamp(36px,4.5vw,72px)]">
+      <h1 className="t-h1 metal lg:col-span-8">{title}</h1>
+      <div className="flex flex-col items-start gap-6 lg:col-span-4">
         <p className="t-lead text-dim">{lead}</p>
         {children}
       </div>
@@ -37,29 +50,45 @@ export function PageTitle({ title, lead, children }: { title: ReactNode; lead: s
   );
 }
 
-/** Name on the left, what it means on the right, a rule between rows. */
+/** Name, then what it means, a rule between rows. Made for the right-hand side of `Side`. */
 export function Rows({ items }: { items: { title: string; body: string }[] }) {
   return (
     <dl className="border-b border-line">
       {items.map((i) => (
-        <div key={i.title} className="grid gap-x-8 gap-y-2 border-t border-line py-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div key={i.title} className="pairs gap-y-2 border-t border-line py-6">
           <dt className="t-h3">{i.title}</dt>
-          <dd className="t-body max-w-[56ch] text-dim">{i.body}</dd>
+          <dd className="t-body text-dim">{i.body}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-/** Steps that really are in order. `numbered` off when the titles already say so. */
+/** A full-width list of places to go: name, what it is, and a note such as how far it has got. */
+export function LinkRows({ items }: { items: { href: string; title: string; body: string; note?: string }[] }) {
+  return (
+    <ul className="list-none border-b border-line p-0">
+      {items.map((i) => (
+        <li key={i.href}>
+          <SmartLink href={i.href} className="group grid12 gap-y-1.5 border-t border-line py-6 lg:items-baseline">
+            <span className="t-h3 lg:col-span-4"><span className="link">{i.title}</span></span>
+            <span className={`t-body text-dim ${i.note ? "lg:col-span-4" : "lg:col-span-8"}`}>{i.body}</span>
+            {i.note && <span className="t-small lg:col-span-4">{i.note}</span>}
+          </SmartLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Steps that really are in order: three across the page, or four as two pairs beside a title. `numbered` off when the titles already say so. */
 export function Steps({ items, numbered = true }: { items: { title: string; body: string }[]; numbered?: boolean }) {
   return (
-    <ol className="grid list-none gap-x-8 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
+    <ol className={`${items.length === 3 ? "thirds" : "pairs"} list-none gap-y-9 p-0`}>
       {items.map((s, i) => (
         <li key={s.title} className="flex flex-col gap-3 border-t border-edge pt-5">
-          {numbered && <span className="t-small text-dim">{i + 1}</span>}
-          <h3 className="t-h3">{s.title}</h3>
-          <p className="t-body max-w-[36ch] text-dim">{s.body}</p>
+          <h3 className="t-h3">{numbered && <span className="text-dim">{i + 1}. </span>}{s.title}</h3>
+          <p className="t-body text-dim">{s.body}</p>
         </li>
       ))}
     </ol>
@@ -69,7 +98,7 @@ export function Steps({ items, numbered = true }: { items: { title: string; body
 /** Words that brighten as they are scrolled into reading position. */
 export function Read({ text, className = "" }: { text: string; className?: string }) {
   return (
-    <p className={`read t-h2 ${className}`}>
+    <p className={`read ${className || "t-h2"}`}>
       {text.split(" ").map((w, i) => (
         <span key={i}>{w} </span>
       ))}
@@ -81,9 +110,8 @@ export type FaqItem = { q: string; a: string };
 
 export function Faq({ title = "Questions", items }: { title?: string; items: FaqItem[] }) {
   return (
-    <section className="shell sec grid12 gap-y-10">
-      <h2 className="t-h2 lg:col-span-4">{title}</h2>
-      <div className="border-b border-line lg:col-span-8">
+    <section className="shell sec">
+      <Side title={title}><div className="border-b border-line">
         {items.map((i) => (
           <details key={i.q} className="group border-t border-line">
             <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
@@ -95,7 +123,7 @@ export function Faq({ title = "Questions", items }: { title?: string; items: Faq
             <p className="t-body max-w-[64ch] pb-7 text-dim">{i.a}</p>
           </details>
         ))}
-      </div>
+      </div></Side>
     </section>
   );
 }

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/site/JsonLd";
 import { DrawnMap, Example, FactPanel, FilterChips, SceneTile, SearchBar, StayScorePanel, Sx } from "@/components/stayonmap/StayOnMap";
-import { Closing, Faq, Read, TextLink } from "@/components/ui/Blocks";
+import { Closing, Faq, Head, Read, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
 import { stayonmap as c } from "@/content/products";
+import { notes } from "@/content/research";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/product/stayonmap" });
@@ -35,9 +37,9 @@ export default function StayOnMapPage() {
         </div>
       </Sx>
 
-      <section className="shell sec grid12 gap-y-12">
-        <Read text={c.story.title} className="lg:col-span-5" />
-        <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
+      <section className="shell sec grid12 gap-y-8">
+        <Read text={c.story.title} className="t-side lg:col-span-4" />
+        <div className="flex max-w-[46rem] flex-col gap-5 lg:col-span-8">
           <p className="t-lead">{c.intro.body}</p>
           {c.story.paragraphs.slice(0, 2).map((p) => <p key={p} className="t-body text-dim">{p}</p>)}
         </div>
@@ -46,7 +48,7 @@ export default function StayOnMapPage() {
       <section id="how" className="border-t border-line">
         <div className="shell sec">
           <h2 className="t-h2">Three steps, nobody in between</h2>
-          <ol className="mt-12 grid list-none gap-x-6 gap-y-12 p-0 lg:grid-cols-3">
+          <ol className="mt-12 thirds list-none gap-y-12 p-0">
             {c.how.steps.map((s, i) => (
               <li key={s.title} className="flex flex-col gap-5">
                 <Sx><SceneTile scene={s.scene} tone={s.tone} label={s.label} /></Sx>
@@ -60,14 +62,14 @@ export default function StayOnMapPage() {
 
       {[{ s: c.neighbourhood, link: undefined, panel: <FactPanel />, photo: "/media/spatial/card-surroundings.jpg", alt: "An apartment block from above with a park, shops and a road around it." }, { s: c.reading, link: c.reading.link, panel: <StayScorePanel />, photo: "/media/trust-score/step-1.jpg", alt: "A person at a building's gate at dusk, checking a phone." }].map(({ s, link, panel, photo, alt }, i) => (
         <section key={s.label} className="shell grid12 items-start gap-y-10 pb-[clamp(60px,7.5vw,120px)]">
-          <div className={`relative flex min-h-[560px] items-center justify-center p-6 lg:sticky lg:top-24 lg:col-span-6 ${i ? "lg:order-2 lg:col-start-7" : ""}`}>
+          <div className={`relative flex min-h-[560px] items-center justify-center p-6 lg:sticky lg:top-24 lg:col-span-8 ${i ? "lg:order-2" : ""}`}>
             <Picture src={photo} alt={alt} sizes="(min-width: 1024px) 50vw, 100vw" className="!absolute inset-0" />
             <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
             <Sx className="relative w-full max-w-[380px] [&_.panel]:w-full"><div role="img" aria-label={s.figure}>{panel}</div><p className="mt-3 text-center text-sm !text-white">Example</p></Sx>
           </div>
-          <div className={`flex flex-col items-start gap-6 lg:col-span-5 ${i ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-8"}`}>
-            <h2 className="t-h2">{s.title.join(" ")}</h2>
-            <p className="t-lead text-dim">{s.lead}</p>
+          <div className={`flex flex-col items-start gap-6 lg:col-span-4`}>
+            <h2 className="t-side">{s.title.join(" ")}</h2>
+            <p className="t-body">{s.lead}</p>
             <dl className="w-full border-b border-line">
               {s.points.map((p) => (
                 <div key={p.title} className="flex flex-col gap-1.5 border-t border-line py-5">
@@ -83,8 +85,7 @@ export default function StayOnMapPage() {
 
       <section className="bg-bg-2">
         <div className="shell sec">
-          <h2 className="t-h2 max-w-[16em]">One account, both sides of the door</h2>
-          <div className="mt-12 grid gap-x-[clamp(32px,6vw,100px)] gap-y-14 lg:grid-cols-2">
+          <Side title="One account, both sides of the door"><div className="pairs gap-y-10">
             {c.audiences.columns.map((col) => (
               <div key={col.label} className="flex flex-col gap-5">
                 <h3 className="t-h3">{col.label}</h3>
@@ -93,8 +94,24 @@ export default function StayOnMapPage() {
                 </ul>
               </div>
             ))}
-          </div>
+          </div></Side>
         </div>
+      </section>
+      {/* The questions this product raised, and how far each has got (moved here from the home page, owner 2027-01-01). */}
+      <section id="research" className="shell sec-t">
+        <Head title="What we are still working out" lead="Open questions behind StayOnMap. Each note says how far the work has got." link={{ href: "/company/research", label: "All research" }} />
+        <ul className="thirds mt-[clamp(32px,4vw,56px)] list-none gap-y-10 p-0">
+          {notes.filter((n) => n.kind !== "Company news").map((n) => (
+            <li key={n.slug}>
+              <Link href={`/company/research/${n.slug}`} className="group flex flex-col gap-4">
+                <Picture src={n.cover.image} alt="" ratio="3 / 2" mono sizes="(min-width: 1024px) 33vw, 100vw" />
+                <h3 className="t-h3 link">{n.title}</h3>
+                <p className="t-body text-dim">{n.summary}</p>
+                <p className="t-small">{n.kind}, {n.status.toLowerCase()}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
       <Faq items={c.faq.items} />
       <Closing title={c.close.title} body="Browse homes across seven states, request a visit and talk to the owner directly." href={c.close.href} action={c.close.action} second={{ href: "/product/happenous", label: "See Happenous" }} />

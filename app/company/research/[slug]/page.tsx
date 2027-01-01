@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Article } from "@/components/ui/Article";
+import { LinkRows } from "@/components/ui/Blocks";
 import { Picture } from "@/components/ui/Picture";
 import { areaHref, getNote, notes } from "@/content/research";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -63,16 +64,16 @@ export default async function ResearchNotePage({ params }: Props) {
       </header>
       <Picture first src={note.cover.image} alt={note.cover.alt} mono className="h-[clamp(240px,56svh,600px)]" />
       <div className="shell grid12 gap-y-8 pt-[clamp(40px,6vw,96px)]">
-        <dl className="t-small flex flex-wrap gap-x-10 gap-y-4 self-start lg:sticky lg:top-28 lg:col-span-3 lg:flex-col">
+        <dl className="t-small flex flex-wrap gap-x-10 gap-y-4 self-start lg:sticky lg:top-28 lg:col-span-4 lg:flex-col">
           <div><dt className="text-dim">Status</dt><dd>{note.status}</dd></div>
           <div><dt className="text-dim">Kind</dt><dd>{note.kind}</dd></div>
           <div><dt className="text-dim">Area</dt><dd><Link href={areaHref[note.area]} className="link">{note.area}</Link></dd></div>
         </dl>
-        <article className="lg:col-span-8 lg:col-start-5"><Article sections={note.body} /></article>
+        <article className="lg:col-span-8"><Article sections={note.body} /></article>
       </div>
       <section className="shell sec">
         <h2 className="t-h2 mb-10">More research</h2>
-        <ul className="list-none border-b border-line p-0">{more.map((m) => <li key={m.slug}><Link href={`/company/research/${m.slug}`} className="group grid gap-x-8 gap-y-1.5 border-t border-line py-6 md:grid-cols-2"><span className="t-h3 link">{m.title}</span><span className="t-body text-dim">{m.summary}</span></Link></li>)}</ul>
+        <LinkRows items={more.map((m) => ({ href: `/company/research/${m.slug}`, title: m.title, body: m.summary }))} />
       </section>
     </>
   );

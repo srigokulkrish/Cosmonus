@@ -20,7 +20,24 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Layout: one shell, twelve columns. */
+/* Layout: one shell, twelve columns, and three lines everything starts on: columns 1, 5 and 9. `thirds` and `pairs` use the
+   same gutter, so a row of three, or a pair in the right-hand eight, lands on those lines too. See wiki/design-system.md. */
+@utility thirds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--gut);
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@utility pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--gut);
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @utility shell {
   width: 100%;
   max-width: 1560px;
@@ -30,7 +47,7 @@
 @utility grid12 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  column-gap: clamp(16px, 2vw, 32px);
+  column-gap: var(--gut);
   @media (width >= 64rem) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
@@ -61,6 +78,14 @@
   font-size: clamp(33px, 4.3vw, 66px);
   line-height: 1.02;
   letter-spacing: -0.036em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+/* A section title in the left-hand third. */
+@utility t-side {
+  font-size: clamp(30px, 2.9vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -0.033em;
   font-weight: 400;
   text-wrap: balance;
 }
@@ -100,6 +125,9 @@
 }
 
 @layer base {
+  :root {
+    --gut: clamp(16px, 2vw, 32px);
+  }
   html {
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;

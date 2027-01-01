@@ -49,11 +49,11 @@ export default function BlogPage() {
       <PageTitle title={blog.masthead.title} lead={blog.masthead.lead} />
       <div className="shell">
         <Link href={`/company/blog/${featured.slug}`} className="group grid12 items-end gap-y-6">
-          <Picture first src={featured.cover.image} alt="" ratio="16 / 10" mono sizes="(min-width: 1024px) 58vw, 100vw" className="lg:col-span-7" />
-          <div className="flex flex-col gap-4 lg:col-span-5">
+          <Picture first src={featured.cover.image} alt="" ratio="16 / 10" mono sizes="(min-width: 1024px) 66vw, 100vw" className="lg:col-span-8" />
+          <div className="flex flex-col gap-4 lg:col-span-4">
             <p className="t-body text-dim">{blog.featuredLabel}</p>
-            <h2 className="t-h2 link decoration-1">{featured.title}</h2>
-            <p className="t-lead text-dim">{featured.summary}</p>
+            <h2 className="t-side link decoration-1">{featured.title}</h2>
+            <p className="t-body text-dim">{featured.summary}</p>
           </div>
         </Link>
       </div>

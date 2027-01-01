@@ -846,3 +846,9 @@
 - Owner: StayOnMap and other elements looked white on the dark site. Both products' drawings are now dark; a light research cover and the white film on `/studio` were replaced.
 - Less empty space between sections, one duplicate drawing and one duplicate photo removed. `framer-motion` and `animejs` uninstalled.
 - Voice: phones now fall back to our own recording and answer; a silent microphone says so. Wiki pages rewritten for the new site.
+
+## [2027-01-01] design | Three home cards and one grid for every page
+- Home: StayOnMap, Happenous and the assistant are three equal cards; the separate "Speak with Cosmonus" section is removed.
+- "What we are still working out" moved from home to `/product/stayonmap`.
+- Every page moved onto three shared lines (see design-system.md, Alignment). New blocks: `Side`, `LinkRows`; new utilities: `thirds`, `pairs`, `t-side`.
+- The drawn phone's floating labels (`HappenousWorld`) were removed with the old layouts.

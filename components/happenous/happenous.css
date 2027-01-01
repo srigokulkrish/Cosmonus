@@ -153,30 +153,6 @@
 .hx .tabbar span.on::before { content: ''; position: absolute; top: -9px; left: 50%; width: 22px; height: 2px; margin-left: -11px; border-radius: 0 0 2px 2px; background: var(--brand); }
 .hx .tabbar .icon { width: 17px; height: 17px; }
 
-/* ---------------------------------------------------------------- hero */
-
-.hx .world { position: relative; width: 100%; max-width: 620px; aspect-ratio: 600 / 660; margin-inline: auto; }
-
-.hx .world .phone { position: absolute; left: 52%; top: 50%; --w: min(292px, 46%); translate: -50% -50%; z-index: 2; }
-.hx .world .wb { position: absolute; z-index: 3; }
-.hx .world .wb.r { translate: -100% 0; }
-.hx .world .mpin { z-index: 1; }
-/* On a phone the stage gets a fixed height and the phone a fixed size, so the drawn screen stays
-   readable; the floating labels would only cover it, so they go. */
-@media (max-width: 640px) {
-  .hx .world { aspect-ratio: auto; height: 560px; }
-  .hx .world .phone { --w: 250px; }
-  .hx .world .wb { display: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hx .world .phone { animation: hx-rise 520ms 80ms var(--ease-enter) both; }
-  .hx .world .wb { animation: hx-pop 280ms var(--ease-enter) both; animation-delay: calc(360ms + var(--i, 0) * 70ms); }
-  .hx .world .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hx-draw 900ms cubic-bezier(0.4, 0, 0.2, 1) 760ms both; }
-}
-@keyframes hx-rise { from { opacity: 0; transform: translateY(18px); } }
-@keyframes hx-pop { from { opacity: 0; transform: scale(0.88); } }
-@keyframes hx-draw { to { stroke-dashoffset: 0; } }
-
 /* ---------------------------------------------------------------- tiles (the idea, steps, safety) */
 /* A coloured stage for one small piece of the product, in place of a photograph. */
 .hx-vis { position: relative; display: flex; align-items: center; justify-content: center; height: 280px; padding: 20px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--c, #888) 13%, #0e0e0f); }

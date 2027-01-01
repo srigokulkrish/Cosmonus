@@ -93,7 +93,7 @@ export function ContactForm({ initialTopic = "general" }: { initialTopic?: Topic
       <FieldShell id={ids.message} label="Your message" hint={chosen.ask} error={errors.message}>
         <textarea ref={messageRef} id={ids.message} name="message" rows={7} required value={values.message} onChange={onField("message")} className={`${control} min-h-44 resize-y py-3.5 leading-normal`} {...described("message", true)} />
       </FieldShell>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="pairs gap-y-6">
         <FieldShell id={ids.name} label="Name" error={errors.name}>
           <input ref={nameRef} id={ids.name} name="name" type="text" autoComplete="name" required value={values.name} onChange={onField("name")} className={`${control} h-13`} {...described("name")} />
         </FieldShell>

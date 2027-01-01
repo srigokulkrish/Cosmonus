@@ -61,11 +61,11 @@ export function Header() {
       }}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && e.relatedTarget && setOpen(null)}
     >
-      <div className="shell flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" aria-label="Cosmonus home" className="flex h-11 items-center">
+      <div className="shell flex h-[72px] items-center justify-between lg:grid12">
+        <Link href="/" aria-label="Cosmonus home" className="flex h-11 items-center justify-self-start lg:col-span-4">
           <Logo />
         </Link>
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden lg:col-span-6 lg:block">
           <ul className="flex list-none items-center gap-7 p-0">
             {menus.map((m) => (
               <li key={m.id} className="flex items-center" onPointerEnter={(e) => e.pointerType === "mouse" && later(m.id, open ? 60 : 110)}>
@@ -92,7 +92,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:col-span-2 lg:justify-self-end">
           <Link href="/contact" className="inline-flex h-11 items-center rounded-full bg-fg px-5 text-base font-medium tracking-[-0.01em] text-bg transition-colors duration-200 hover:bg-silver">
             Contact
           </Link>
@@ -109,7 +109,7 @@ export function Header() {
           className="absolute inset-x-0 top-full hidden border-y border-line bg-bg lg:block"
         >
           <div key={menu.id} className="open-down shell grid12 pt-9 pb-12">
-            <div className="col-span-4 flex flex-col items-start gap-3 pr-8">
+            <div className="col-span-4 flex flex-col items-start gap-3">
               <p className="t-lead max-w-[24ch] text-dim">{menu.desc}</p>
               {menu.overview && (
                 <Link href={menu.href} className="link flex min-h-11 items-center font-medium">
@@ -117,7 +117,7 @@ export function Header() {
                 </Link>
               )}
             </div>
-            <ul className="col-span-8 grid list-none grid-cols-2 gap-x-8 gap-y-7 p-0">
+            <ul className="pairs col-span-8 list-none gap-y-7 p-0">
               {menu.links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} className="group flex flex-col gap-1.5">

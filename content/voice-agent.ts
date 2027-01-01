@@ -19,7 +19,8 @@ export const voiceAgent = {
     [/₹\s?([\d,]+)/g, "$1 rupees"],
     [/\s[—–]\s/g, ", "],
   ] as [RegExp, string][],
-  title: "Speak with Cosmonus.",
+  /** The card beside the products on the home page. */
+  card: { title: "Ask Cosmonus AI", body: "Talk or type. It knows our products, services and Studio, and answers out loud." },
   launcher: "Talk to Cosmonus",
   /** Always on screen, so keep it one line. The full explanation is on the Privacy page. */
   privacy: "Uses Google Gemini. AI can be wrong.",

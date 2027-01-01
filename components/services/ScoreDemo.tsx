@@ -14,14 +14,14 @@ export function ScoreDemo({ note }: { note: string }) {
   const high = keys.reduce((a, b) => (r[b] > r[a] ? b : a));
   const even = r[low] === r[high];
   return (
-    <div className="grid gap-x-[clamp(32px,6vw,110px)] gap-y-12 bg-bg-2 p-[clamp(24px,5vw,80px)] lg:grid-cols-2">
-      <output htmlFor={keys.map((k) => `score-${k}`).join(" ")} className="flex flex-col justify-between gap-8">
-        <span className="text-[clamp(110px,16vw,250px)] leading-[0.8] tracking-[-0.06em] tabular-nums">{score.toFixed(1)}</span>
-        <span className="t-lead max-w-[30ch] text-dim">
+    <div className="grid12 gap-y-9 border-y border-line py-[clamp(28px,4vw,56px)]">
+      <output htmlFor={keys.map((k) => `score-${k}`).join(" ")} className="flex flex-col justify-between gap-6 lg:col-span-4">
+        <span className="text-[clamp(104px,13vw,200px)] leading-[0.8] tracking-[-0.06em] tabular-nums">{score.toFixed(1)}</span>
+        <span className="t-body text-dim">
           {even ? "Every rating is the same, so nothing is pulling the score either way." : <>{high} is lifting this score. {low} is holding it back.</>}
         </span>
       </output>
-      <div className="flex flex-col justify-center gap-7">
+      <div className="flex flex-col justify-center gap-5 lg:col-span-8">
         {keys.map((k) => (
           <div key={k} className="flex flex-col gap-2">
             <label htmlFor={`score-${k}`} className="flex justify-between text-[19px]"><span>{k}</span><span className="tabular-nums text-dim">{r[k].toFixed(1)}</span></label>

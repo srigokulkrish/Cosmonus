@@ -17,6 +17,14 @@ belongs to the voice orb**. Nothing else gets an accent.
   twice asked for less content and less empty space: keep `sec` at its present size or smaller.
 - Media is square-cornered (0–4px). Buttons are pills.
 
+## Alignment (owner, 2027-01-01: "in many pages there is no alignment")
+From 1024px everything starts on one of three lines: columns 1, 5 and 9 of `grid12`. Header, footer, headings, lists and pictures
+all use them, and one gutter (`--gut`).
+- `Head`: title across 8 columns, lead or link in the last 4. `Side`: title in the first 4 (`t-side`), content in the other 8.
+- `thirds` for three of anything; `pairs` for two columns, which land on lines 5 and 9 inside `Side`.
+- Spans are 4, 8 or 12. Do not use 5, 6 or 7, or `col-start`. Exceptions: the two large product tiles on `/product` are halves, and
+  the Studio reel scrolls sideways.
+
 ## No white panels (owner, 2027-01-01)
 Nothing on the site sits on a white or pale ground. The StayOnMap and Happenous drawings are dark versions made for this site;
 the real apps are light. Their colours are tokens at the top of `stayonmap.css` and `happenous.css`, with the neutral scale

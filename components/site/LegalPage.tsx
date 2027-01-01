@@ -6,10 +6,12 @@ export type LegalSection = { title: string; body: ReactNode };
 export function LegalPage({ title, lead, updated, sections }: { title: string; lead: ReactNode; updated: string; sections: LegalSection[] }) {
   return (
     <article className="shell pt-[clamp(48px,7vw,112px)] pb-[clamp(60px,7.5vw,120px)]">
-      <header className="flex max-w-[46rem] flex-col gap-6 pb-[clamp(40px,5vw,80px)]">
-        <h1 className="t-h1 metal">{title}</h1>
-        <p className="t-lead text-dim">{lead}</p>
-        <p className="t-small text-dim">Last updated {updated}</p>
+      <header className="grid12 items-end gap-y-5 pb-[clamp(36px,4.5vw,72px)]">
+        <h1 className="t-h1 metal lg:col-span-4">{title}</h1>
+        <div className="flex max-w-[46rem] flex-col gap-3 lg:col-span-8">
+          <p className="t-lead text-dim">{lead}</p>
+          <p className="t-small text-dim">Last updated {updated}</p>
+        </div>
       </header>
       {sections.map((s) => (
         <section key={s.title} className="grid12 gap-y-4 border-t border-line py-10">

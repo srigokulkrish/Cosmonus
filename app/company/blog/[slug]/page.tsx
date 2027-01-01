@@ -79,13 +79,13 @@ export default async function BlogPostPage({ params }: Props) {
       </header>
       <Picture first src={post.cover.image} alt={post.cover.alt} mono className="h-[clamp(240px,56svh,600px)]" />
       <div className="shell grid12 gap-y-8 pt-[clamp(40px,6vw,96px)]">
-        <dl className="t-small flex flex-wrap gap-x-10 gap-y-4 self-start lg:sticky lg:top-28 lg:col-span-3 lg:flex-col">
+        <dl className="t-small flex flex-wrap gap-x-10 gap-y-4 self-start lg:sticky lg:top-28 lg:col-span-4 lg:flex-col">
           <div><dt className="text-dim">Published</dt><dd><time dateTime={post.published}>{formatDate(post.published)}</time></dd></div>
           <div><dt className="text-dim">Reading time</dt><dd>{readingTime(post)} minutes</dd></div>
           <div><dt className="text-dim">Topic</dt><dd>{post.tag}</dd></div>
           <div><dt className="text-dim">Written by</dt><dd>The Cosmonus team</dd></div>
         </dl>
-        <article className="lg:col-span-8 lg:col-start-5">
+        <article className="lg:col-span-8">
           <Article sections={post.body} />
           {post.sources && (
             <section aria-labelledby="sources" className="mt-16 max-w-[42rem]">
@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
       <section className="shell sec">
         <h2 className="t-h2 mb-10">Read next</h2>
-        <ul className="grid list-none gap-x-6 gap-y-12 p-0 md:grid-cols-3">{more.map((m) => <li key={m.slug}><PostCard post={{ ...m, minutes: readingTime(m) }} /></li>)}</ul>
+        <ul className="thirds list-none gap-y-12 p-0">{more.map((m) => <li key={m.slug}><PostCard post={{ ...m, minutes: readingTime(m) }} /></li>)}</ul>
       </section>
     </>
   );

@@ -17,7 +17,7 @@ export function PostGrid({ posts }: { posts: CardPost[] }) {
         ))}
       </div>
       <p className="sr-only" aria-live="polite">{shown.length} posts</p>
-      <ul className="grid list-none gap-x-6 gap-y-14 p-0 sm:grid-cols-2 lg:grid-cols-3">{shown.map((p) => <li key={p.slug}><PostCard post={p} /></li>)}</ul>
+      <ul className="grid list-none gap-x-(--gut) gap-y-12 p-0 sm:grid-cols-2 lg:grid-cols-3">{shown.map((p) => <li key={p.slug}><PostCard post={p} /></li>)}</ul>
     </section>
   );
 }
