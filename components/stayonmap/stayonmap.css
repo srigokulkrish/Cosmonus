@@ -10,7 +10,7 @@
   --s-50: #202121; --s-100: #262828; --s-200: #353838; --s-300: #565a5a; --s-400: #85898a; --s-500: #a3a7a8;
   --s-600: #bdc0c1; --s-700: #d8dadb; --s-800: #f0f1f1; --s-900: #ffffff;
   /* Pin colour by property type (useMapPins.js TYPE_COLOR). */
-  --t-apartment: #0284c7; --t-house: #16a34a; --t-land: #b45309; --t-pg: #7c3aed; --t-commercial: #ea580c; --t-short: #db2777;
+  --t-apartment: #0369a1; --t-house: #15803d; --t-land: #b45309; --t-pg: #7c3aed; --t-commercial: #c2410c; --t-short: #db2777;
   --amber: #f59e0b;
   --shadow-md: 0 10px 30px -10px rgb(0 0 0 / 0.7);
   --shadow-float: 0 24px 60px -20px rgb(0 0 0 / 0.8);
@@ -138,3 +138,11 @@
 .sx-vis.warm { --c: #171614; }
 .sx-vis.map { padding: 0; }
 .sx-vis.map .sx-map { position: absolute; inset: 0; border-radius: 0; }
+
+/* ---------------------------------------------------------------- the real map (public/media/maps, drawn from OpenStreetMap) */
+.sx .area { position: absolute; translate: -50% -50%; font-size: 13px; font-weight: 500; white-space: nowrap; color: #a9b0b3; text-shadow: 0 0 4px #17191a, 0 0 4px #17191a, 0 0 8px #17191a; pointer-events: none; }
+.sx .area.wood { color: #7fae90; } .sx .area.sea { color: #6d9ab3; }
+.sx .spot { position: absolute; display: flex; align-items: center; justify-content: center; width: 9px; height: 9px; translate: -50% -50%; border: 2px solid #17191a; border-radius: 50%; background: #74e2ba; color: #0b1612; pointer-events: none; }
+.sx .spot:has(.icon) { width: 20px; height: 20px; background: #dfe5e7; }
+.sx .spot .icon { width: 11px; height: 11px; stroke-width: 2.5; }
+.sx-map .from { position: absolute; right: 8px; bottom: 5px; z-index: 1; font-size: 10.5px; color: #8b9294; }

@@ -23,6 +23,16 @@ export const about = {
       "Then we build. Some ideas become products, some become research, some stay experiments. We keep all of it under one roof, so what we learn in one place makes the others better.",
     ],
   },
+  founder: {
+    title: "Behind Cosmonus",
+    name: "Sri Gokul Krishnan",
+    role: "Founder, designer and builder",
+    paragraphs: [
+      "Sri Gokul Krishnan works at the intersection of product design, engineering and technology. Through Cosmonus, he brings design and technology together to build practical products that connect digital experiences with the real world.",
+      "His approach is rooted in curiosity, experimentation and making technology genuinely useful in everyday life.",
+    ],
+    photo: { src: "/media/photography/photographer.jpg", alt: "Sri Gokul Krishnan looking through a camera held up to one eye.", caption: "A self-portrait, from the Studio's own photographs." },
+  },
   principles: {
     title: "How we think",
     items: [
@@ -39,7 +49,7 @@ export const about = {
     { q: "Where is Cosmonus based, and who does it work with?", a: "Cosmonus is based in Chennai, Tamil Nadu, India. It works with companies anywhere, in India and abroad." },
     { q: "What does Cosmonus build?", a: "Two products of its own, both live: StayOnMap, for renting a home without a broker, and Happenous, for finding activities and people nearby. For businesses it builds websites, web and mobile applications, custom software and AI systems." },
     { q: "What is StayOnMap?", a: "StayOnMap is a map-based rental platform in India. Owners list homes free, tenants see the rent on every pin and talk to owners directly, and nobody pays a commission. It is live on the web and Android in 47 cities." },
-    { q: "What is Happenous?", a: "Happenous is a social app built around activities. People find something happening nearby, such as a run or a board-game night, and go with the people doing it. It is free and live on Android in twenty Indian cities, with iPhone coming soon." },
+    { q: "What is Happenous?", a: "Happenous is a social app built around activities. People find something happening nearby, such as a photo walk or a board-game night, and go with the people doing it. It is free and live on Android in twenty Indian cities, with iPhone coming soon." },
     { q: "What does Cosmonus offer businesses?", a: "Design, development and intelligence: product and UI/UX design, websites, apps and custom software, AI integration, workflow automation and AI agents." },
     { q: "What is Cosmonus Studio?", a: "Cosmonus Studio is the creative division of Cosmonus. It makes product photography, AI video, animated film and ongoing content for brands. People direct the work, and we say which parts are generated." },
     { q: "What does “real-world intelligence” mean?", a: "It is our name for software that understands places and people, not only text: a street, a home, or a group deciding what to do this evening." },

@@ -924,3 +924,8 @@
 ## [2027-01-01] design | Solid runners and riders in real places; 4K films and pictures
 - Owner: the running and cycling scenes did not look good. Bodies rebuilt with proper anatomy, light and occlusion; the run is on Chennai's beach, the ride on a mountain road.
 - Photographs exported again at 4K from the originals; films and generated stills enhanced to 4K. See `media-brief.md`.
+
+## [2027-01-01] design | Products, StayOnMap, Happenous and the founder, from the owner's brief
+- Products: two full-width chapters, no comparison table. StayOnMap: a real map of Chennai to drag, five steps on real screens, fraud checks drawn, 47 cities plotted. Happenous: people doing things together, no running; Hosts, Crews and Buddies on real screens; twenty cities plotted.
+- About: a section on the founder with their own portrait. Profiles are the ones linked from srigokulkrishnan.com, also in the Organization data.
+- The Happenous scene is now people walking on the beach (`meet`), and every drawn map is real Chennai. Unused drawings and copy removed.

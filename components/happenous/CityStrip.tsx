@@ -11,7 +11,7 @@ export function CityStrip({ cities }: { cities: string[] }) {
   const row = (copy: boolean) => (
     <ul aria-hidden={copy || undefined} className={`m-0 flex shrink-0 list-none items-center p-0 ${copy ? "strip-copy" : ""}`}>
       {cities.map((city, i) => (
-        <li key={city} className="flex items-center gap-3 pr-10 text-[22px] font-semibold tracking-[-0.02em] whitespace-nowrap lg:gap-4 lg:pr-14 lg:text-[30px]">
+        <li key={city} className="flex items-center gap-3 pr-10 text-[22px] font-bold tracking-[-0.02em] whitespace-nowrap lg:gap-4 lg:pr-14 lg:text-[30px]">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-6 lg:size-8" dangerouslySetInnerHTML={{ __html: ICONS[icons[i % icons.length]] }} />
           {city}
         </li>

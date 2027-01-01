@@ -85,7 +85,17 @@ export const site = {
   contactEmail: "hello@cosmonus.com",
   /** SEO facts carried over from the original cosmonus.com's tags and structured data. */
   twitter: "@cosmonus",
-  founder: { name: "Sri Gokul Krishnan", url: "https://srigokulkrishnan.com" },
+  founder: {
+    name: "Sri Gokul Krishnan",
+    url: "https://srigokulkrishnan.com",
+    /** The profiles linked from srigokulkrishnan.com, and the GitHub account this site is published from. */
+    profiles: [
+      { name: "LinkedIn", href: "https://www.linkedin.com/in/sri-gokul-krishnan-/" },
+      { name: "Instagram", href: "https://www.instagram.com/srigokulkrishnan/" },
+      { name: "X", href: "https://x.com/srigokulkrishn" },
+      { name: "GitHub", href: "https://github.com/srigokulkrish" },
+    ],
+  },
   sameAs: ["https://www.linkedin.com/company/cosmonus"],
   keywords: [
     "Cosmonus",

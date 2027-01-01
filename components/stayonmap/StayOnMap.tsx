@@ -1,4 +1,5 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
+import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { ICONS, type IconName } from "./icons";
 import "./stayonmap.css";
@@ -80,32 +81,13 @@ const HERO_CLUSTERS: Cluster[] = [
   { x: 72, y: 82, count: 3 },
 ];
 
+/** Adyar and Besant Nagar in Chennai, drawn from OpenStreetMap, under every example. */
 function MapBase() {
   return (
-    <svg className="base" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <rect width="800" height="600" fill="#131516" />
-      <path d="M690 -10 C 660 120, 720 240, 680 360 S 700 520, 740 610 L 810 610 L 810 -10 Z" fill="#0e2230" />
-      <path d="M90 120 C 150 90, 230 110, 225 170 S 140 240, 100 215 S 40 150, 90 120 Z" fill="#14251b" />
-      <path d="M430 430 C 490 410, 560 430, 550 480 S 470 520, 440 500 Z" fill="#14251b" />
-      <rect x="300" y="180" width="70" height="46" rx="6" fill="#1c1f20" />
-      <rect x="520" y="120" width="54" height="60" rx="6" fill="#1c1f20" />
-      <rect x="180" y="380" width="80" height="50" rx="6" fill="#1c1f20" />
-      <g fill="none" stroke="#292d2f" strokeLinecap="round">
-        <path d="M-10 250 C 200 230, 420 280, 810 220" strokeWidth="14" />
-        <path d="M250 -10 C 270 200, 230 400, 280 610" strokeWidth="14" />
-        <path d="M-10 470 C 220 450, 480 500, 700 450" strokeWidth="10" />
-        <path d="M520 -10 C 500 160, 560 330, 520 610" strokeWidth="10" />
-        <path d="M-10 90 C 200 110, 420 60, 700 100" strokeWidth="6" />
-        <path d="M120 -10 C 140 200, 90 420, 140 610" strokeWidth="6" />
-        <path d="M380 -10 C 370 200, 400 420, 380 610" strokeWidth="6" />
-        <path d="M-10 360 C 200 350, 420 380, 700 340" strokeWidth="6" />
-        <path d="M620 -10 C 610 150, 640 300, 610 610" strokeWidth="5" />
-      </g>
-      {/* A metro line, as the neighbourhood cards talk about one. */}
-      <path d="M-10 540 C 160 500, 300 330, 460 300 S 640 170, 810 140" fill="none" stroke="#5b9be0" strokeWidth="3" strokeDasharray="1 0" opacity="0.7" />
-      <circle cx="300" cy="352" r="6" fill="#131516" stroke="#5b9be0" strokeWidth="3" />
-      <circle cx="560" cy="226" r="6" fill="#131516" stroke="#5b9be0" strokeWidth="3" />
-    </svg>
+    <>
+      <Image src="/media/maps/adyar.webp" alt="" fill quality={85} sizes="(width >= 64rem) 50vw, 100vw" className="object-cover" />
+      <span className="from">© OpenStreetMap contributors</span>
+    </>
   );
 }
 
@@ -327,7 +309,9 @@ export function ChatPanel({ agreement = true }: { agreement?: boolean }) {
   );
 }
 
-export function FilterChips() {
+/* ================================================================ scenes for the tiles */
+
+function FilterChips() {
   return (
     <div className="chips">
       <span className="chip on">
@@ -341,7 +325,7 @@ export function FilterChips() {
   );
 }
 
-export function SearchBar() {
+function SearchBar() {
   return (
     <div className="searchbar">
       <Icon name="map-pin" /> Search a city, area or landmark
@@ -351,8 +335,6 @@ export function SearchBar() {
     </div>
   );
 }
-
-/* ================================================================ scenes for the tiles */
 
 export type Scene = "pins" | "card" | "chat" | "browse" | "visit" | "agree";
 
@@ -425,15 +407,6 @@ export type HeroContent = {
 };
 
 /* ================================================================ split sections with a drawn panel */
-
-export type PanelSection = {
-  label: string;
-  title: Headline;
-  lead: string;
-  points: { title: string; body: string }[];
-  figure: string;
-  link?: { href: string; action: string };
-};
 
 /* ================================================================ closing band */
 

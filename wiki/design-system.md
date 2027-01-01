@@ -39,20 +39,22 @@ all use them, and one gutter (`--gut`).
 - Never use `video/sport-cycling-offroad.mp4` or `video/product-film.mp4` (other companies' cans), or `animation/banner.mp4` and
   `animation/card-explainer.mp4` (watermarked).
 
-## Happenous header and strip (owner, 2027-01-01)
-- Header: the football-ground photograph (`card-activities.jpg`, brought back by the owner 2027-01-01), darkened, with example activities hung off the phone's edges. Under it, `CityStrip`: orange, white type and icons,
-  moving left to right, with a stop button; under reduced motion it is a still row that scrolls by hand.
+## Happenous header and strip (owner brief, 2027-01-01)
+- It is a social network that starts with an activity, and must not read as a sports app: no running pictures, no generic sport. Header: friends at a beach shack (`people/after-ride.jpg`) with the real app at its edge.
+- Under it, `CityStrip`: orange, white type and icons, moving left to right, with a stop button; under reduced motion it is a still row that scrolls by hand.
 
 ## No white panels (owner, 2027-01-01)
-Nothing on the site sits on a white or pale ground. The StayOnMap and Happenous drawings are dark versions made for this site;
-the real apps are light. Their colours are tokens at the top of `stayonmap.css` and `happenous.css`, with the neutral scale
-reversed: low numbers are surfaces, high numbers are text. Pin colours and activity hues are the apps' own.
-The one exception is the Happenous launch film on `/studio/content`: it is a published film, shown as it is.
+No section, card or panel sits on a white or pale ground. The StayOnMap and Happenous drawings are dark versions made for this site;
+their colours are tokens at the top of `stayonmap.css` and `happenous.css`, with the neutral scale reversed: low numbers are surfaces, high numbers are text. Map pins are the app's own hues, one step deeper, so white type on them is readable.
+Two exceptions: a real app screen inside `Device` keeps the app's own colours, and the Happenous launch film on `/studio/content` is shown as published.
 
-## Show the product, not a scene (owner, 2027-01-01: the product cards "look AI generated")
-Applies to home, `/product`, `/product/happenous` and all of `/solutions`, and the StayOnMap page. Pictures there are the drawn products, our own code, or the live
-orb (`components/solutions/Art.tsx`), on the grounds `bg-stayonmap` and `bg-happenous`. No generated scenes of people or streets; where a
-picture only set a mood, use type instead. The owner's own footage and the Studio's labelled work stay. The real screens in `raw/footage/product-screens` are light, and carry Google's map and a member's name.
+## Show the real product (owner brief, 2027-01-01; replaces "no photographs on product pages")
+- Order of preference: our own photographs, real app screens, our films, Studio work, then licensed photographs. Never generated people or places shown as real. Licences are in `media-brief.md`.
+- `components/ui/Device.tsx` holds one real screen (975 × 2110, `public/media/app`). `ScreenTour` walks through several beside their steps, once, and stops for good when touched.
+- Every map is Chennai from OpenStreetMap (`public/media/maps`), and every one carries "© OpenStreetMap contributors". Homes on it are examples and say so.
+- `LiveMap` (StayOnMap hero): drag, choose a pin, choose what to show. Stations, groceries, hospitals and schools are real (`components/stayonmap/places.ts`); the card's distances are worked out from them.
+- `CityMap`: a product's cities at their real coordinates (`content/cities.ts`). It draws no coastline or border on purpose.
+- The products are never compared with each other. Each has its own ground, colour and picture: StayOnMap a map and green, Happenous people and orange.
 
 ## Avoid
 Uppercase labels above headings, one coloured word in a headline, "→" on links, rows of identical rounded cards, glass, gradients
@@ -71,13 +73,13 @@ Motion answers a person, explains something, or carries the eye. CSS plus one sm
   parts), `People` (five sentences that draw themselves, on Careers), film previews on hover in `Screening`.
 - The orb always sits on pure black (`bg-black`): card, corner button, panel and picture (owner, 2027-01-01).
 - Orb: answers the microphone and the voice band by band, flows between states, and opens a little under the pointer.
-- **Every page ends in its own scene of light** (owner, 2027-01-01), through `<Closing scene="…">`. Home is the city; StayOnMap `homes`, Happenous `run`, Products `both`,
+- **Every page ends in its own scene of light** (owner, 2027-01-01), through `<Closing scene="…">`. Home is the city; StayOnMap `homes`, Happenous `meet`, Products `both`,
   Solutions `tower`, Design `screens`, Development `code`, Intelligence `network`, Studio `lens`, Animation `zoetrope`, Content `ride`, About `terrain`,
   Careers `people`, Research `galaxy`, Blog `ocean`; research areas are mapped in `AreaPage.tsx`. Photography keeps its camera portrait and Contact its form.
   `components/scenes/engine.ts` draws, `city.ts` and `scenes.ts` say what, `figures.ts` has the runner, walker and rider.
   People are solid (`solid: true`): a first pass draws every point as an unlit disc into depth, so bodies hide what is behind them, then the lit points go on top.
   `cover` is that disc's radius and has to stay under half of the limb's `thick`, or the limb hides itself. Points on a body are evenly spread, never random.
-  Places are real: `run` is Chennai's beach with its lighthouse and fishing boats; `ride` is a mountain road drawn in section lines.
+  Places are real: `meet` is people out together on Chennai's beach, with its lighthouse and fishing boats; `ride` is a mountain road drawn in section lines.
 - Home hero: `components/scenes/city.ts`, a WebGL2 point-cloud city. Pauses off screen, has a pause button, drops points
   if frames run long, still under reduced motion, and a photograph where WebGL2 is missing.
 - `.arrive` (large media opens as it enters) and `.read` (a statement brightens as you read) are scroll-driven CSS, no script.

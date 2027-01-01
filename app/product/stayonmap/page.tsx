@@ -4,9 +4,15 @@ import { LiveMap } from "@/components/stayonmap/LiveMap";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ResearchArt } from "@/components/stayonmap/ResearchArt";
-import { DrawnMap, Example, FactPanel, FilterChips, SceneTile, SearchBar, StayScorePanel, Sx } from "@/components/stayonmap/StayOnMap";
+import { Checks } from "@/components/stayonmap/Checks";
+import { StayScorePanel, Sx } from "@/components/stayonmap/StayOnMap";
 import { Closing, Faq, Head, Read, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
+import { CityMap } from "@/components/ui/CityMap";
+import { Device } from "@/components/ui/Device";
+import { Picture } from "@/components/ui/Picture";
+import { ScreenTour } from "@/components/ui/ScreenTour";
+import { stayonmapCities } from "@/content/cities";
 import { stayonmap as c } from "@/content/products";
 import { notes } from "@/content/research";
 import { appJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
@@ -33,13 +39,7 @@ export default function StayOnMapPage() {
         </div>
       </header>
       {/* The map is the product, so it gets the whole width. */}
-      <Sx className="relative h-[clamp(440px,68svh,760px)] overflow-hidden [&_.sx-map]:h-full [&_.sx-map]:rounded-none">
-        <div className="h-full">
-          <LiveMap base={<DrawnMap me={{ x: 46, y: 52 }} pins={[]} clusters={[{ x: 38, y: 48, count: 5 }]} />} />
-          <div className="absolute inset-x-5 top-5 z-[4] flex max-w-[460px] flex-col gap-2.5 lg:top-8 lg:left-[clamp(20px,4vw,60px)]" aria-hidden="true"><SearchBar /><FilterChips /></div>
-          <Example>Example listings</Example>
-        </div>
-      </Sx>
+      <Sx className="relative h-[clamp(600px,74svh,800px)] overflow-hidden"><LiveMap /></Sx>
 
       <section className="shell sec grid12 gap-y-8">
         <Read text={c.story.title} className="t-side lg:col-span-4" />
@@ -51,40 +51,46 @@ export default function StayOnMapPage() {
 
       <section id="how" className="border-t border-line">
         <div className="shell sec">
-          <h2 className="t-h2">Three steps, nobody in between</h2>
-          <ol data-reveal="list" className="mt-12 thirds list-none gap-y-12 p-0">
-            {c.how.steps.map((s, i) => (
-              <li key={s.title} className="flex flex-col gap-5">
-                <Sx><SceneTile scene={s.scene} tone={s.tone} label={s.label} /></Sx>
-                <h3 className="t-h3">{i + 1}. {s.title}</h3>
-                <p className="t-body text-dim">{s.body}</p>
-              </li>
-            ))}
-          </ol>
+          <h2 data-reveal="" className="t-h2 mb-[clamp(32px,4vw,56px)] max-w-[14em]">{c.journey.title}</h2>
+          <ScreenTour steps={c.journey.steps} ground="bg-stayonmap" />
+          <p className="t-small mt-5 text-dim">{c.journey.note}</p>
         </div>
       </section>
 
-      {[{ s: c.neighbourhood, link: undefined, panel: <FactPanel />, map: true }, { s: c.reading, link: c.reading.link, panel: <StayScorePanel />, map: false }].map(({ s, link, panel, map }, i) => (
-        <section key={s.label} className="shell grid12 items-start gap-y-10 pb-[clamp(60px,7.5vw,120px)]">
-          <div className={`relative flex min-h-[560px] items-center justify-center overflow-hidden rounded-[4px] bg-stayonmap p-6 lg:sticky lg:top-24 lg:col-span-8 ${i ? "lg:order-2" : ""}`}>
-            {map && <Sx className="!absolute inset-0 [&_.sx-map]:!h-full [&_.sx-map]:!rounded-none"><DrawnMap pins={[{ x: 14, y: 24, type: "apartment", label: "₹24K · 3BHK", sel: true }]} clusters={[]} /></Sx>}
-            <Sx className="relative w-full max-w-[380px] [&_.panel]:w-full"><div role="img" aria-label={s.figure}>{panel}</div><p className="mt-3 text-center text-sm !text-dim">Example</p></Sx>
-          </div>
-          <div className={`flex flex-col items-start gap-6 lg:col-span-4`}>
-            <h2 className="t-side">{s.title.join(" ")}</h2>
-            <p className="t-body">{s.lead}</p>
-            <dl data-reveal="list" className="w-full border-b border-line">
-              {s.points.map((p) => (
-                <div key={p.title} className="flex flex-col gap-1.5 border-t border-line py-5">
-                  <dt className="text-[19px] tracking-[-0.015em]">{p.title}</dt>
-                  <dd className="t-body text-dim">{p.body}</dd>
-                </div>
-              ))}
+      {/* The neighbourhood, and what the app says about one. */}
+      <section aria-labelledby="neighbourhood">
+        <Picture src="/media/stayonmap/chennai-homes.jpg" alt="Apartment blocks and houses beside the long beach in Chennai, seen from above." sizes="100vw" position="50% 70%" mono drift className="h-[clamp(360px,56vw,820px)]" />
+        <div className="shell grid12 items-start gap-y-10 pt-[clamp(36px,4vw,64px)] pb-[clamp(60px,7.5vw,120px)]">
+          <div className="flex flex-col gap-6 lg:col-span-8 lg:pr-[8%]">
+            <h2 id="neighbourhood" className="t-h2">{c.neighbourhood.title.join(" ")}</h2>
+            <p className="t-lead text-dim">{c.neighbourhood.lead}</p>
+            <dl data-reveal="list" className="pairs border-b border-line">
+              {c.neighbourhood.points.map((p) => <div key={p.title} className="flex flex-col gap-1.5 border-t border-line py-5"><dt className="text-[19px] tracking-[-0.015em]">{p.title}</dt><dd className="t-body text-dim">{p.body}</dd></div>)}
             </dl>
-            {link && <TextLink href={link.href} label={link.action} />}
           </div>
-        </section>
-      ))}
+          <div className="relative flex justify-center lg:col-span-4 lg:-mt-[220px] lg:justify-start"><Device src="/media/app/stayonmap-nearby.jpg" label={c.journey.steps[2].label} className="w-[280px] lg:w-[310px]" /></div>
+        </div>
+      </section>
+
+      <section id="trust" className="shell grid12 items-start gap-y-10 pb-[clamp(60px,7.5vw,120px)]">
+        <div className="flex flex-col items-start gap-6 lg:col-span-4">
+          <h2 className="t-side">{c.reading.title.join(" ")}</h2>
+          <p className="t-body">{c.reading.lead}</p>
+          <dl data-reveal="list" className="w-full border-b border-line">
+            {c.reading.points.filter((p) => !p.title.startsWith("Fraud")).map((p) => <div key={p.title} className="flex flex-col gap-1.5 border-t border-line py-5"><dt className="text-[19px] tracking-[-0.015em]">{p.title}</dt><dd className="t-body text-dim">{p.body}</dd></div>)}
+          </dl>
+          <TextLink href={c.reading.link.href} label={c.reading.link.action} />
+        </div>
+        <div className="flex min-h-[560px] items-center justify-center rounded-[4px] bg-stayonmap p-6 lg:sticky lg:top-24 lg:col-span-8">
+          <Sx className="w-full max-w-[380px] [&_.panel]:w-full"><div role="img" aria-label={c.reading.figure}><StayScorePanel /></div><p className="mt-3 text-center text-sm !text-dim">Example</p></Sx>
+        </div>
+      </section>
+
+      <section className="shell pb-[clamp(60px,7.5vw,120px)]">
+        <div className="mb-[clamp(32px,4vw,56px)]"><Head title={c.checks.title} lead={c.checks.lead} /></div>
+        <Checks items={c.checks.items} />
+        <p className="t-body mt-10 max-w-[46rem] text-dim">{c.checks.also}</p>
+      </section>
 
       <section className="bg-bg-2">
         <div className="shell sec">
@@ -100,8 +106,12 @@ export default function StayOnMapPage() {
           </div></Side>
         </div>
       </section>
+      <section id="cities" className="shell sec">
+        <Head title={c.cities.title} lead={c.cities.lead} link={{ href: c.hero.primary.href, label: "Look in your city" }} />
+        <div className="mt-[clamp(32px,4vw,56px)]"><CityMap tone="#2bc48f" groups={stayonmapCities} named={{ Delhi: "right", Mumbai: "left", Kolkata: "right", Chennai: "right", Mangaluru: "left", Hyderabad: "left", Ahmedabad: "right", Nagpur: "right" }} /></div>
+      </section>
       {/* The questions this product raised, and how far each has got (moved here from the home page, owner 2027-01-01). */}
-      <section id="research" className="shell sec-t">
+      <section id="research" className="shell">
         <Head title="What we are still working out" lead="Open questions behind StayOnMap. Each note says how far the work has got." link={{ href: "/company/research", label: "All research" }} />
         <ul data-reveal="list" className="thirds mt-[clamp(32px,4vw,56px)] list-none gap-y-10 p-0">
           {notes.filter((n) => n.kind !== "Company news").map((n) => (

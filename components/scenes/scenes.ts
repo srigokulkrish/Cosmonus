@@ -91,14 +91,14 @@ const homes: SceneDef = {
 };
 
 /** The two outdoor scenes look along the way the figures are going, from in front of them and to one side. */
-const SLOPE = { run: 0.62, ride: 0.72 };
+const SLOPE = { meet: 0.62, ride: 0.72 };
 
-/** Happenous: the sunrise run by the beach. Chennai's: the lighthouse, and the fishing boats pulled up on the sand. */
-const run: SceneDef = {
-  // 1 sand and boats, going past; 2 sea; 3 the sun; 4 lighthouse and breakwater; 5 its beam; 10 and up, runners
-  glsl: RUNNER + /* glsl */ `
+/** Happenous: people out together on the beach at the end of the day. Chennai's: the lighthouse, and the fishing boats pulled up on the sand. */
+const meet: SceneDef = {
+  // 1 sand and boats, going past; 2 sea; 3 the sun; 4 lighthouse and breakwater; 5 its beam; 10 and up, people walking
+  glsl: WALKER + /* glsl */ `
 void place(){
-  if(KIND<1.5){ p.x=mod(a_pos.x-u_time*3.5+48.0,64.0)-48.0; grown=grow(p.xz); return; }
+  if(KIND<1.5){ p.x=mod(a_pos.x-u_time*1.15+48.0,64.0)-48.0; grown=grow(p.xz); return; }
   if(KIND<2.5){
     float away=-10.0-p.z, roll=p.z*0.85+u_time*1.15+1.3*sin(p.x*0.11+u_time*0.1)+0.5*sin(p.x*0.31);
     float crest=pow(0.5+0.5*sin(roll),5.0)*(0.6+0.4*sin(p.x*0.23+p.z*0.4+u_time*0.3));
@@ -114,9 +114,9 @@ void place(){
   if(KIND<4.5){ grown=smoothstep(0.3,0.7,u_rise); return; }
   if(KIND<5.5){ float a=u_time*0.5+EXT; vec3 l=a_pos; float r=SPEED; p=vec3(l.x+cos(a)*r,l.y+(RND-0.5)*r*0.09,l.z+sin(a)*r); light*=smoothstep(0.5,1.0,u_rise)*(1.0-r/22.0); return; }
   float i=a_pos.x;
-  vec2 at[7]=vec2[7](vec2(0.75,0.5),vec2(-1.15,-0.5),vec2(2.5,-1.5),vec2(-3.1,-1.3),vec2(0.15,-2.9),vec2(-5.3,-2.7),vec2(3.9,-4.3));
+  vec2 at[7]=vec2[7](vec2(1.3,0.5),vec2(0.62,-0.15),vec2(-1.5,-0.5),vec2(-2.15,-1.15),vec2(-1.0,-1.7),vec2(3.1,-2.6),vec2(2.5,-3.2));
   vec2 o=at[int(i+0.5)]; o.x+=0.35*sin(u_time*0.13+i*2.1)-(1.0-smoothstep(0.0,0.9,u_rise))*3.0;
-  vec3 q=figure(u_time*(8.3+fract(i*0.377)*0.7)+i*2.3,i+1.0)*(0.95+0.09*fract(i*0.71));
+  vec3 q=figure(u_time*(4.9+fract(i*0.377)*0.5)+i*2.3,i+1.0)*(0.95+0.09*fract(i*0.71));
   p=q+vec3(o.x,0.0,o.y); cover=min(0.03,thick*0.45);
   light*=1.15*tone*shade(p,nrm,vec3(0.9,0.4,0.25))*smoothstep(0.05,0.4,u_rise);
   size=0.46;
@@ -129,7 +129,7 @@ void place(){
   camera: (t, s, tall) => ({ eye: [5 + drift(t, 0.7), 1.25 + s * 2.4, tall ? 7.6 : 7], look: [drift(t, 0.2) - (tall ? 0.1 : 0.35), tall ? 0.15 : 0.3, -1], fov: tall ? 39 : 32 }),
   wander: (t) => [-4 + Math.sin(t * 0.3) * 7, -7],
   plan(put, rnd) {
-    const across = (z: number) => 5 - SLOPE.run * (7 - z) + (rnd() * 2.1 - 1.15) * (7 - z);
+    const across = (z: number) => 5 - SLOPE.meet * (7 - z) + (rnd() * 2.1 - 1.15) * (7 - z);
     // Sand, with the low light catching its ripples.
     for (let i = 0; i < 17000; i++) { const x = rnd() * 64, z = 4.5 - rnd() * 14, r = Math.sin(z * 9 + Math.sin(x * 0.8) * 1.6 + x * 0.4); put(x, 0, z, 1, 0.08 + 0.3 * Math.max(0, r) * rnd()); }
     // Boats: a long open hull, high at the bow, ribbed along its planks.
@@ -545,13 +545,13 @@ void place(){
 
 /** Products: both at once. Homes marked on their streets, and people out on them. */
 const both: SceneDef = {
-  glsl: RUNNER + TOWN_GLSL + /* glsl */ `
+  glsl: WALKER + TOWN_GLSL + /* glsl */ `
 void place(){
   if(town()) return;
   float i=a_pos.x, h=fract(sin(i*12.9)*437.5), s=0.62;
   float lane=floor(i/4.0);
-  vec3 f=figure(u_time*(8.6+h)+i*2.3,i)*s;
-  float x=mod(mod(i,4.0)*(0.85+h*0.3)+lane*9.0+u_time*1.55+17.0,34.0)-17.0;
+  vec3 f=figure(u_time*(5.0+h*0.5)+i*2.3,i)*s;
+  float x=mod(mod(i,4.0)*(0.85+h*0.3)+lane*9.0+u_time*0.5+17.0,34.0)-17.0;
   p=vec3(x+f.x,f.y,(lane<1.5?0.05:lane<2.5?4.45:-4.5)+(h-0.5)*0.5+f.z);
   cover=min(0.025,thick*0.28);
   light*=1.8*tone*shade(p,nrm,vec3(0.5,0.5,0.3))*smoothstep(0.0,0.25,u_rise-length(vec2(x,p.z+7.0))/46.0); size=0.5;
@@ -561,4 +561,4 @@ void place(){
   plan(put, rnd) { neighbourhood(put, rnd); for (const [x, z, y, s] of PINS) pin(put, rnd, x, z, y, s); for (let i = 0; i < 16; i++) person(put, rnd, i, 2600); },
 };
 
-export const scenes = { homes, run, ride, terrain, network, screens, code, tower, lens, zoetrope, people, galaxy, ocean, both };
+export const scenes = { homes, meet, ride, terrain, network, screens, code, tower, lens, zoetrope, people, galaxy, ocean, both };

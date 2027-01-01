@@ -3,13 +3,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Scene } from "@/components/scenes/Scene";
 import { Divisions } from "@/components/home/Divisions";
-import { Hx, Phone } from "@/components/happenous/Happenous";
 import { SolutionsArt } from "@/components/solutions/Art";
 import { DrawnMap, ListingCard, Sx } from "@/components/stayonmap/StayOnMap";
 import { Gallery } from "@/components/studio/Gallery";
 import { selected } from "@/components/studio/works";
 import { Head, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
+import { Device } from "@/components/ui/Device";
 import { Film } from "@/components/ui/Film";
 import { Picture } from "@/components/ui/Picture";
 import { AgentCard } from "@/components/voice-agent/AgentCard";
@@ -43,7 +43,7 @@ const divisionArt: Record<string, ReactNode> = {
   Products: (
     <div className="grid h-full grid-rows-2">
       <Sx className="h-full overflow-hidden [&_.sx-map]:!h-full"><DrawnMap pins={[{ x: 22, y: 30, type: "apartment", label: "₹18K · 2BHK" }, { x: 52, y: 58, type: "apartment", label: "₹24K · 3BHK", sel: true }, { x: 80, y: 34, type: "house", label: "₹32K" }]} clusters={[]} /></Sx>
-      <div className="relative h-full overflow-hidden bg-happenous"><Hx className="absolute inset-x-0 top-8 flex justify-center"><Phone /></Hx></div>
+      <div className="relative h-full overflow-hidden bg-happenous"><div className="absolute inset-x-0 top-8 flex justify-center"><Device src="/media/app/happenous-an-activity.jpg" label="The Happenous app: a pottery class for beginners, with a Request to join button." className="w-[250px]" /></div></div>
     </div>
   ),
   Solutions: <SolutionsArt />,
@@ -99,8 +99,10 @@ export default function HomePage() {
             facts={c.products.happenous.facts}
             art={
               <div className="h-full bg-happenous">
+                <Picture src="/media/happenous/people/cafe-crew.jpg" alt="" sizes="(width >= 64rem) 33vw, 100vw" position="50% 78%" className="h-full" />
+                <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
                 {/* The phone stands at the bottom edge, its lower half out of frame. */}
-                <Hx className="absolute inset-x-0 top-[9%] flex justify-center"><div role="img" aria-label="The Happenous app, simplified: activities happening nearby, such as a sunrise run and badminton doubles."><Phone /></div></Hx>
+                <div className="absolute inset-x-0 top-[16%] flex justify-center"><Device src="/media/app/happenous-happening.jpg" label="The Happenous app: an evening ride and a Saturday book swap near Chennai." className="w-[250px]" /></div>
               </div>
             }
           >

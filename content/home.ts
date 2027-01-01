@@ -14,7 +14,7 @@ export const home = {
     title: "Two products for life in a city, and an AI that knows them",
     lead: "Both products are live. Not sure where to start? Ask.",
     stayonmap: { title: "StayOnMap", body: "Find a home without a broker. Every home is on the map with its rent on the pin, and you talk to the owner directly.", facts: "Web and Android, 47 cities, no commission" },
-    happenous: { title: "Happenous", body: "Find a run, a board game or a Sunday ride nearby, and go with the people doing it. It starts with an activity, not a profile.", facts: "Android, twenty cities, iPhone coming soon" },
+    happenous: { title: "Happenous", body: "Find a photo walk, a board game or a Sunday ride nearby, and go with the people doing it. It starts with an activity, not a profile.", facts: "Android, twenty cities, iPhone coming soon" },
   },
   solutions: { title: "Solutions we design and build for businesses", lead: "The same team that makes our products, working on yours." },
   studio: {

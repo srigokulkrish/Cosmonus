@@ -1,5 +1,5 @@
 import { Inter, Outfit } from "next/font/google";
-import { Fragment, type CSSProperties, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ICONS, type IconName } from "./icons";
 import "./happenous.css";
 
@@ -37,8 +37,7 @@ export function Icon({ name, className = "icon" }: { name: IconName; className?:
   );
 }
 
-/** The Happenous scope as a class, for script components that should not load this file. */
-export const hxScope = `hx ${outfit.variable} ${inter.variable}`;
+const hxScope = `hx ${outfit.variable} ${inter.variable}`;
 
 /** Wraps a block in the Happenous scope: its tokens, its faces. */
 export function Hx({ children, className = "", id, as: Tag = "div" }: { children: ReactNode; className?: string; id?: string; as?: "div" | "section" }) {
@@ -88,121 +87,6 @@ const P = {
   J: { initial: "J", hue: "lime" },
   G: { initial: "G", hue: "violet" },
 } satisfies Record<string, Person>;
-
-const picks: { c: Colour; icon: IconName; title: string; when: string; crew: Person[]; more?: number; going: string; where: string }[] = [
-  { c: "sun", icon: "footprints", title: "Sunrise run by the beach", when: "Today, meet 6:15 · run 6:30–7:30 AM", crew: [P.M, P.A, P.Pr, P.K], going: "4 going", where: "~2 km" },
-  { c: "grass", icon: "feather", title: "Badminton doubles", when: "Today, meet 6:50 · play 7:00–9:00 PM", crew: [P.R, P.D], going: "2 going", where: "~4 km" },
-  { c: "lav", icon: "book-open", title: "Book swap in the park", when: "Sat, meet 10:20 · 10:30 AM–12:30 PM", crew: [P.S, P.I, P.N], going: "5 going", where: "~3 km" },
-  { c: "sky", icon: "bike", title: "Sunday ride along the coast", when: "Sun, meet 5:15 · ride 5:30–8:00 AM", crew: [P.A, P.V, P.J, P.M], more: 3, going: "7 going", where: "~6 km" },
-];
-
-function HappeningScreen() {
-  return (
-    <>
-        <div className="sbar">
-          <span>7:42</span>
-          <i />
-        </div>
-        <div className="appbar">
-          <b>Happening</b>
-          <Icon name="map" />
-        </div>
-        <div className="hp-top">
-          <span className="on">
-            For You <Icon name="chevron-down" />
-          </span>
-          <span>
-            <Icon name="footprints" /> Running
-          </span>
-          <span>
-            <Icon name="coffee" /> Coffee
-          </span>
-          <span>
-            <Icon name="bike" /> Cycling
-          </span>
-        </div>
-        <div className="hp-around">
-          <b>Around you</b> · Chennai
-        </div>
-        <div className="picks">
-          {picks.map((p) => (
-            <div key={p.title} className={`pick c-${p.c}`}>
-              <span className="cv">
-                <Icon name={p.icon} />
-              </span>
-              <div>
-                <b>{p.title}</b>
-                <small>{p.when}</small>
-                <div className="row">
-                  <span className="crew">
-                    {p.crew.map((c, i) => (
-                      <span key={i} className={`av p-${c.hue}`}>
-                        {c.initial}
-                      </span>
-                    ))}
-                    {p.more ? <span className="more">+{p.more}</span> : null}
-                  </span>
-                  <span className="going">{p.going}</span>
-                  <span className="km">{p.where}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="tabbar">
-          {(
-            [
-              ["house", "Home"],
-              ["compass", "Happening"],
-              ["trophy", "Track"],
-              ["message-square", "Chat"],
-              ["circle-user", "Profile"],
-            ] as [IconName, string][]
-          ).map(([icon, label]) => (
-            <span key={label} className={label === "Happening" ? "on" : undefined}>
-              <Icon name={icon} />
-              {label}
-            </span>
-          ))}
-        </div>
-    </>
-  );
-}
-
-export function Phone() {
-  return <div className="phone" aria-hidden="true"><div className="screen"><HappeningScreen /></div></div>;
-}
-
-const bar = (title: string) => (
-  <>
-    <div className="sbar"><span>7:42</span><i /></div>
-    <div className="appbar"><b>{title}</b></div>
-  </>
-);
-const run = <span className="mini"><span className="cv c-sun"><Icon name="footprints" /></span><span><b>Sunrise run by the beach</b><small>Today, 6:30 AM</small></span></span>;
-
-/** The phone at each of the three steps on the Happenous page: find, show up, keep going. */
-export const stepScreens = [
-  <HappeningScreen key="find" />,
-  <Fragment key="here">
-    {bar("Check in")}
-    <div className="flex flex-1 flex-col gap-4 px-4 pt-3">
-      {run}
-      <p className="text-[12.5px] leading-[18px] text-[var(--n-500)]">Type the six characters under the Host&rsquo;s code.</p>
-      <div className="flex justify-between">{[..."K7PQ4X"].map((ch) => <span key={ch} className="ci-ch !h-[50px] !w-[38px] !text-[20px]">{ch}</span>)}</div>
-      <span className="pillbtn justify-center !py-3"><Icon name="check" /> Checked in</span>
-      <span className="mini"><Crew people={[P.M, P.A, P.Pr, P.K]} /><b>4 of 5 here</b></span>
-    </div>
-  </Fragment>,
-  <Fragment key="after">
-    {bar("How was it?")}
-    <div className="flex flex-1 flex-col gap-4 px-4 pt-3">
-      {run}
-      <div className="checks !gap-3 !py-4">{["Turned up on time", "Was who they said they were", "Good to be around"].map((t) => <span key={t}><Icon name="check" /> {t}</span>)}</div>
-      <span className="mini"><Crew people={[P.M, P.A]} /><span><b>Go again together?</b><small>Add each other as Buddies</small></span></span>
-    </div>
-  </Fragment>,
-];
 
 /* ================================================================ small product pieces */
 
@@ -399,28 +283,6 @@ export function SceneTile({ scene, colour, size = "md", label }: { scene: Scene;
 
 export type TileItem = { title: string; body: string; scene: Scene; colour?: Colour; label: string };
 
-/** Three (or four) tiles on the thirds, each a drawn scene with a title and a line under it. */
-export type HappeningContent = {
-  label: string;
-  title: Headline;
-  lead: string;
-  points: string[];
-  examples: ActivityExample[];
-  categories: { c: Colour; icon: IconName; name: string }[];
-  more: string;
-  note: string;
-};
-
-export type CheckInContent = {
-  label: string;
-  title: Headline;
-  lead: string;
-  facts: { icon: IconName; title: string; body: string }[];
-  limit: { strong: string; body: string };
-  figure: string;
-  under: string;
-};
-
 /** Checking in, drawn: the Host's code, entered, and the Crew who are here. */
 export function CheckInDemo({ label }: { label: string }) {
   return (
@@ -471,78 +333,6 @@ export function CheckInDemo({ label }: { label: string }) {
             </div>
           </div>
           </div>
-    </Hx>
-  );
-}
-
-export type HostContent = { label: string; title: Headline; lead: string; points: string[]; figure: string };
-
-const hostBubbles: { c: Colour; icon: IconName; label: string; style: CSSProperties; hide?: boolean }[] = [
-  { c: "peach", icon: "coffee", label: "Coffee", style: { left: "8%", top: "6%" } },
-  { c: "grass", icon: "feather", label: "Badminton", style: { right: "6%", top: "8%" } },
-  { c: "sky", icon: "bike", label: "Cycling", style: { left: "2%", top: "40%" }, hide: true },
-  { c: "blush", icon: "palette", label: "Pottery", style: { right: "2%", top: "38%" }, hide: true },
-  { c: "mint", icon: "camera", label: "Photo walk", style: { left: "6%", bottom: "6%" } },
-  { c: "lav", icon: "book-open", label: "Books", style: { right: "8%", bottom: "6%" } },
-];
-
-/** The Host's first step, drawn. */
-export function HostDemo({ label }: { label: string }) {
-  return (
-    <Hx>
-      <div className="hs-stage">
-        <ul className="hs-bubs" aria-hidden="true">
-          {hostBubbles.map((b) => (
-            <li key={b.label} style={b.style} className={b.hide ? "hide-sm" : undefined}>
-              <span className={`bub c-${b.c}`}>
-                <span className="ic3">
-                  <Icon name={b.icon} />
-                </span>
-                {b.label}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <div className="composer" role="img" aria-label={label}>
-          <div className="top" aria-hidden="true">
-            <b>Host something</b>
-            <span>1 of 3</span>
-          </div>
-          <div className="bar3" aria-hidden="true">
-            <span className="on" />
-            <span />
-            <span />
-          </div>
-          <p className="ask" aria-hidden="true">What are you doing?</p>
-          <span className="lbl2" aria-hidden="true">
-            Pick one
-          </span>
-          <div className="opts2" aria-hidden="true">
-            <span>
-              <Icon name="footprints" /> Running
-            </span>
-            <span className="on">
-              <Icon name="bike" /> Cycling
-            </span>
-            <span>
-              <Icon name="feather" /> Badminton
-            </span>
-            <span>
-              <Icon name="coffee" /> Coffee
-            </span>
-          </div>
-          <span className="lbl2" aria-hidden="true">
-            Call it
-          </span>
-          <div className="field" aria-hidden="true">
-            Sunday ride along the coast
-            <span className="caret" />
-          </div>
-          <div className="next" aria-hidden="true">
-            Next
-          </div>
-        </div>
-      </div>
     </Hx>
   );
 }

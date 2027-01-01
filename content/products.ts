@@ -3,7 +3,6 @@
 // here may go beyond what those repositories show is built and live.
 
 import type { ActivityExample, TileItem } from "@/components/happenous/Happenous";
-import type { TileItem as SxTile } from "@/components/stayonmap/StayOnMap";
 import { happenousOnPlay, stayOnMap } from "@/lib/site";
 
 export const productsPage = {
@@ -13,21 +12,26 @@ export const productsPage = {
   },
   title: "Where will I live? What will I do there?",
   lead: "Life in a city turns on those two questions. We built a product for each, and we own and run them both.",
-  compare: {
-    title: "Side by side",
-    columns: ["StayOnMap", "Happenous"],
-    rows: [
-      ["For", "Tenants and owners", "Anyone looking for something to do"],
-      ["Status", "Live", "Live"],
-      ["Available on", "Web and Android", "Android, iPhone coming soon"],
-      ["Where", "47 cities across seven Indian states", "Twenty Indian cities"],
-      ["Cost", "Free to list and to browse, no commission", "Free"],
-      ["Intelligence", "StayScore, listing checks and sourced facts about the area", "For You, ordered by rules you can follow, and Recognition from check-ins"],
-      ["How trust works", "Scores from people who lived there, and a separate risk level", "Check-in on the day, and reviews only from people who came"],
+  stayonmap: {
+    line: "Find a home on a real map, and deal with its owner directly.",
+    points: [
+      { title: "No broker, no commission", body: "Owners list free and tenants browse free." },
+      { title: "The rent is on every pin", body: "Filter by budget, BHK and furnishing without opening a listing." },
+      { title: "The area, with its sources", body: "Metro, shops, air and ward, each marked measured, calculated or estimated." },
     ],
+    where: "Live on the web and Android, in 47 cities across seven Indian states.",
+  },
+  happenous: {
+    line: "Find something to do nearby, and people to do it with.",
+    points: [
+      { title: "Starts with a plan, not a profile", body: "Every activity has a place, a time and a Host." },
+      { title: "You are a Crew before you arrive", body: "Once the Host says yes, you get the meeting point and a group chat." },
+      { title: "Trust comes from turning up", body: "Reviews come only from people who checked in." },
+    ],
+    where: "Live on Android in twenty Indian cities. iPhone is coming soon.",
   },
   shared: {
-    title: "What they have in common",
+    title: "Made by one company",
     items: [
       { title: "Place comes first", body: "Homes and activities sit where they really are, so the first thing you learn is where." },
       { title: "People, directly", body: "Tenants reach owners with nobody in between. People meet because they share an activity, not a follower count." },
@@ -68,56 +72,28 @@ export const stayonmap = {
       "It is live across seven states — Delhi, Maharashtra, West Bengal, Tamil Nadu, Karnataka, Telangana and Gujarat — in forty-seven cities, from the big metros to the cities around them. A town that is not on the list yet can join the waitlist.",
     ],
   },
-  different: {
-    label: "What makes it different",
-    title: ["Rent with", "intelligence."],
-    cards: [
-      {
-        scene: "pins",
-        label: "A map of rent pins coloured by property type — apartments, a PG, a house, a short stay — and a cluster of four homes.",
-        title: "Map-first",
-        body: "The map is the product. Pins carry the rent, take the colour of the property type, cluster as you zoom out and filter by budget, BHK, furnishing and area — or switch to a list when you would rather scroll.",
-      },
-      {
-        scene: "card",
-        tone: "jade",
-        label: "An example listing card: ₹24,000 a month, a 3 BHK apartment, semi-furnished, with a Verified Owner badge.",
-        title: "Trust you can check",
-        body: "Every home carries a score from the people who lived there, and reports feed a separate risk score that can take a listing down before anyone visits.",
-      },
-      {
-        scene: "chat",
-        label: "An example chat between a tenant and an owner about a visit on Saturday.",
-        title: "No broker, no commission",
-        body: "Owners list free, with no cap on how many homes. Tenants see every listing free. Chat, visits and the agreement happen between the two of them.",
-      },
-    ],
-  },
-  how: {
-    label: "How it works",
-    title: ["Three steps.", "Nobody in between."],
+  journey: {
+    title: "From the map to the front door",
     steps: [
-      {
-        scene: "browse",
-        label: "The map with a search bar and filters, your location, and three rent pins nearby.",
-        title: "Browse the map",
-        body: "Open the map in your city and see homes where they really are, with the rent on every pin. Filter until only the ones that fit are left.",
-      },
-      {
-        scene: "visit",
-        tone: "jade",
-        label: "The visit picker: Saturday the 10th and 11:30 AM chosen, and a Request visit button.",
-        title: "Request a visit",
-        body: "Open a pin for the full details and the neighbourhood around it, then pick a day and a time to go and see it.",
-      },
-      {
-        scene: "agree",
-        label: "A chat with the owner, then a rental agreement offered in the app, ready to sign.",
-        title: "Talk and agree",
-        body: "Chat with the owner directly. When you both agree, the owner offers the rental agreement in the app and you sign it there.",
-      },
-    ] satisfies SxTile[] as SxTile[],
+      { title: "Discover a location", body: "Start with the streets you want to live in. Turn on metro lines, IT zones or traffic, and the homes move with the map.", src: "/media/app/stayonmap-map.jpg", label: "StayOnMap's map of Anna Nagar and Choolaimedu in Chennai, with metro lines and a 2 BHK at ₹10K on its pin." },
+      { title: "Explore the homes there", body: "Tap a pin for the rent, the deposit and the distance to the nearest metro and groceries.", src: "/media/app/stayonmap-home.jpg", label: "A home opened from its pin: ₹10K a month, 2 BHK in Choolaimedu, metro 1.1 km, groceries 247 m." },
+      { title: "Understand the neighbourhood", body: "Read what is around the address: transport, shops, clinics, banks, air. Each card says how sure it is and what it does not know.", src: "/media/app/stayonmap-nearby.jpg", label: "StayOnMap's neighbourhood cards: nearest metro station Shenoy Nagar 1.1 km, five bus stops, groceries, pharmacy and banks nearby." },
+      { title: "Talk to the owner", body: "Message the person who owns the home. Nobody sits in between, and nobody takes a commission.", src: "/media/app/stayonmap-owner.jpg", label: "A listing with two buttons: Message, and Request a visit." },
+      { title: "Arrange a visit", body: "Pick a day and a time. The owner confirms, and you go and see it.", src: "/media/app/stayonmap-visit.jpg", label: "A visit requested for tomorrow at 10:00 AM; the owner will confirm." },
+    ],
+    note: "Screens from StayOnMap. The home shown is an example.",
   },
+  checks: {
+    title: "What a fake listing leaves behind",
+    lead: "Fake listings repeat themselves. So each one is compared with the others.",
+    items: [
+      { title: "The same address, twice", body: "Two listings for one door are put side by side." },
+      { title: "Another listing within 50 metres", body: "A second pin this close is flagged. The circle is drawn to scale, on a real street in Adyar." },
+      { title: "The same photo on another home", body: "Reused pictures are matched, even under a different title and rent." },
+    ],
+    also: "It also looks for one phone number behind several owners, and for copied descriptions. Serious reports from more than one person suspend a listing automatically.",
+  },
+  cities: { title: "Where you can look for a home", lead: "Forty-seven cities in seven states. If yours is not here, join the waitlist on StayOnMap." },
     audiences: {
     title: "For tenants and for owners",
     lead: "One account does both. Switch to host mode and the owner tools appear.",
@@ -234,7 +210,7 @@ export const happenous = {
   meta: {
     title: "Happenous: find activities and people near you",
     description:
-      "A free app to find activities near you and meet people who like the same things: runs, rides, board games and more. On Android in twenty Indian cities.",
+      "A free app to find activities near you and meet people who like the same things: coffee, photo walks, board games and more. On Android in twenty Indian cities.",
   },
   hero: {
     eyebrow: "Live · India · Android, iPhone soon",
@@ -249,33 +225,7 @@ export const happenous = {
   intro: {
     label: "Happenous",
     title: "Stay close to the things you love doing.",
-    body: "Most plans don't fail because nobody wanted to go. They fail because the friends who said “we should” never found the same Saturday. Meanwhile, a few kilometres away, somebody is already going. Happenous puts those two people in the same place — and keeps them coming back to the run, the board-game night or the Sunday ride they found there. It is live on Android in twenty Indian cities, with iPhone coming soon.",
-  },
-  idea: {
-    label: "The idea",
-    title: ["Meet around", "something real."],
-    cards: [
-      {
-        scene: "activity",
-        colour: "sun",
-        label: "An example Activity card: a sunrise run in Besant Nagar, today at 6:30 AM, 4 going.",
-        title: "Activities, not posts",
-        body: "The unit of Happenous is an Activity: something to do, with a place, a time and a Host. You don't follow people first. You do something together first.",
-      },
-      {
-        scene: "area",
-        label: "A map showing only an approximate area, about 3 km across, for an Activity in Besant Nagar.",
-        title: "Happening around you",
-        body: "See what is on today, this weekend or nearby, by interest or on a map. Activities show an approximate area; the exact meeting point goes only to the people who are in.",
-      },
-      {
-        scene: "code",
-        colour: "mint",
-        label: "A six-character check-in code, K7P Q4X, and 4 of 5 of the Crew checked in.",
-        title: "Showing up is the point",
-        body: "The Host checks people in with a code that changes every five minutes. Happenous is designed to reward what you do in the real world, never time spent in the app.",
-      },
-    ] satisfies TileItem[] as TileItem[],
+    body: "Most plans don't fail because nobody wanted to go. They fail because the friends who said “we should” never found the same Saturday. Meanwhile, a few kilometres away, somebody is already going. Happenous puts those two people in the same place — and keeps them coming back to the board-game night, the photo walk or the Sunday ride they found there. It is live on Android in twenty Indian cities, with iPhone coming soon.",
   },
   happening: {
     label: "Happening",
@@ -288,7 +238,7 @@ export const happenous = {
     ],
     examples: [
       {
-        c: "sun", icon: "footprints", category: "Running", when: "Today · 6:30 AM", title: "Sunrise run", where: "Besant Nagar",
+        c: "mint", icon: "camera", category: "Photography", when: "Saturday · 6:30 AM", title: "Photo walk in Mylapore", where: "Mylapore",
         crew: [{ initial: "M", hue: "violet" }, { initial: "A", hue: "teal" }, { initial: "P", hue: "rose" }, { initial: "K", hue: "azure" }], state: "4 going",
       },
       {
@@ -301,7 +251,6 @@ export const happenous = {
       },
     ] satisfies ActivityExample[] as ActivityExample[],
     categories: [
-      { c: "sun", icon: "footprints", name: "Running" },
       { c: "sky", icon: "bike", name: "Cycling" },
       { c: "grass", icon: "feather", name: "Badminton" },
       { c: "peach", icon: "coffee", name: "Coffee" },
@@ -311,6 +260,7 @@ export const happenous = {
       { c: "lav", icon: "flower-2", name: "Yoga" },
       { c: "sun", icon: "mountain", name: "Trekking" },
       { c: "peach", icon: "dices", name: "Board games" },
+      { c: "sun", icon: "footprints", name: "Running" },
     ],
     more: "and about forty more",
     note: "Examples of what people host, not live listings."
@@ -333,32 +283,38 @@ export const happenous = {
     ],
     people: "Find Buddies works the same way: people you have met at an activity come first, then people who like what you like. Only public profiles are suggested.",
   },
-  how: {
-    label: "How it works",
-    title: ["Three steps.", "The second one happens offline."],
+  doing: {
+    title: "Good company, in every kind of plan",
+    photos: [
+      { src: "cafe-crew", title: "Coffee", alt: "Three friends talking across a small table in a dim café.", position: "50% 56%", span: "col-span-2 lg:col-span-1 lg:row-span-2" },
+      { src: "photo-walk", title: "Photo walks", where: "Jaipur", alt: "Two people photographing a palace courtyard in Jaipur, in silhouette.", position: "50% 60%", span: "col-span-2" },
+      { src: "board-games", title: "Board games", alt: "Four people leaning over a card game at a wooden table.", position: "50% 60%", span: "" },
+      { src: "books", title: "Reading groups", alt: "Two young men sitting on the grass, one reading aloud from a book.", position: "50% 74%", span: "" },
+      { src: "city-walk", title: "City walks", where: "Ahmedabad", alt: "A group of young people on a walk through an old lane in Ahmedabad.", position: "50% 74%", span: "col-span-2" },
+      { src: "pottery", title: "Workshops", alt: "People bent over pottery wheels in a shared studio.", position: "60% 70%", span: "" },
+      { src: "badminton", title: "Badminton", alt: "Two players on an indoor badminton court, one about to smash.", position: "40% 60%", span: "" },
+      { src: "cycling", title: "Cycling", alt: "A group of friends riding down a wet, tree-lined road.", position: "30% 60%", span: "" },
+      { src: "chai", title: "Weekend meetups", alt: "Hands bringing small clay cups of chai together.", position: "50% 40%", span: "" },
+    ],
+    note: "Photographs of the kinds of things people do together, not of Happenous members.",
+  },
+  journey: {
+    title: "From a tap to a table full of people",
     steps: [
-      {
-        scene: "find",
-        colour: "sun",
-        label: "An example Activity in the Happening list: a sunrise run, today at 6:30 AM, about 2 km away.",
-        title: "Find an Activity",
-        body: "See what is happening around you — a run, a film, a workshop, a game of badminton. Ask to join; the Host says yes, and the exact meeting point and Crew chat open.",
-      },
-      {
-        scene: "here",
-        colour: "lav",
-        label: "At the meeting point: 4 of 5 of the Crew are here, with buttons for Running late and Can't find the group.",
-        title: "Show up",
-        body: "Meet the Crew and check in with the Host's code. On the day, the app helps with the rest: who has arrived, who is running late, where the group is.",
-      },
-      {
-        scene: "review",
-        colour: "mint",
-        label: "The three review questions: turned up on time, was who they said they were, good to be around.",
-        title: "Keep going",
-        body: "Afterwards, review the people you actually met, share Moments with the Crew, and add the ones you would go again with as Buddies. Then do it again.",
-      },
-    ] satisfies TileItem[] as TileItem[],
+      { title: "Discover an activity", body: "See what is on today, this weekend or near you, in a list or on a map. Pick what you like and it comes first.", src: "/media/app/happenous-happening.jpg", label: "Happenous's list of activities around Chennai: an evening ride to Elliot's Beach and a Saturday book swap in Adyar." },
+      { title: "Join", body: "Read what it needs, who is hosting and how many are going, then ask to join. The Host says yes, and the exact meeting point opens.", src: "/media/app/happenous-an-activity.jpg", label: "An activity page: Pottery for beginners, in Kotturpuram, two of six going, with a Request to join button." },
+      { title: "Meet people", body: "Turn up. The Host shows a code, each person checks in once, and everyone can see who has arrived.", src: "/media/app/happenous-check-in-code.jpg", label: "The Host's check-in code for a Saturday book swap, and a list of who is here." },
+      { title: "Build real connections", body: "Keep the people you would go again with as Buddies. Only Buddies can message you one to one.", src: "/media/app/happenous-buddies.jpg", label: "A Buddies list with six people, and one request waiting to be accepted." },
+    ],
+    note: "Screens from the Happenous app, with example people and activities.",
+  },
+  people: {
+    title: "Hosts, Crews and Buddies",
+    items: [
+      { title: "Hosts make the plan", body: "Say what you are doing, when and where. Accept, waitlist or decline each request: nobody joins without your yes.", src: "/media/app/happenous-requests.jpg", label: "A Host's requests: two people asking to join a book swap, each with Accept, Waitlist and Decline." },
+      { title: "Crews do it together", body: "Everyone accepted shares a chat, the meeting point and who has arrived, so running late is a message and not a mystery.", src: "/media/app/happenous-the-day-itself.jpg", label: "The day itself: the meeting point on a map, how long until you meet, and who has checked in." },
+      { title: "Buddies go again", body: "Afterwards, answer three yes-or-no questions about the day, then ask the people you liked to be Buddies.", src: "/media/app/happenous-review.jpg", label: "A review with three yes-or-no questions: as planned, well run, worth going." },
+    ],
   },
   checkin: {
     label: "Check-in",
@@ -377,32 +333,17 @@ export const happenous = {
     figure: "An example of checking in: the six characters K7P Q4X are entered, the app says You're checked in, and 5 of 5 of the Crew are here.",
     under: "The code changes every five minutes.",
   },
-  host: {
-    label: "Host",
-    title: ["Have a plan?", "Make it an Activity."],
-    lead: "You don't need to run a club. Say what you're doing, when and where, and who can join. Then decide who comes — nobody joins without your yes.",
-    points: [
-      "Set it up in three steps: what, when and where, and who.",
-      "Open it to everyone, only your Buddies, or only the people you invite.",
-      "Accept, decline or waitlist each request.",
-      "Edit it while it is live, cancel with a reason, or host it again.",
-    ],
-    figure: "An example of the Host's first step, What are you doing?: Cycling is chosen, and the Activity is called Sunday ride along the coast.",
-  },
-  why: {
-    label: "Why activities",
-    title: "Why activities, not feeds",
-    paragraphs: [
-      "A feed is made to be scrolled. It rewards whatever keeps you looking, and it measures people by how many others follow them.",
-      "An activity asks something different: turn up. It has a place and a time, so the people who join it are the people nearby who want to do the same thing. You find them through what you both love doing — and the next time you want to do it, they are already there.",
-      "That is the loop Happenous is designed around: do it, finish it, get a little better, meet someone, do it again.",
-    ],
-  },
   safety: {
     label: "Safety",
     title: ["Built for meeting people", "you don't know yet."],
     lead: "Meeting new people is the point, so safety is designed in from the start: a set of defaults that run through hosting, joining, meeting and afterwards.",
     cards: [
+      {
+        scene: "code",
+        label: "A check-in code.",
+        title: "Check-in on the day",
+        body: "The Host's code changes every five minutes, and each person enters it once at the meeting point. Reviews come only from people who both came.",
+      },
       {
         scene: "area",
         label: "A map showing only an approximate area about 3 km across.",
@@ -442,7 +383,7 @@ export const happenous = {
       },
       {
         q: "What counts as an Activity?",
-        a: "Something to do, with a place and a time — running, cycling, badminton, coffee, photography, board games, trekking and about forty more interests.",
+        a: "Something to do, with a place and a time — coffee, photography, board games, reading, badminton, cycling, trekking and about forty more interests.",
       },
       {
         q: "Is it free?",

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { ActivityCard, Hx, Phone } from "@/components/happenous/Happenous";
+import { ActivityCard, Hx } from "@/components/happenous/Happenous";
 import { ChatPanel, DrawnMap, FactPanel, ListingCard, StayScorePanel, Sx, VisitPicker } from "@/components/stayonmap/StayOnMap";
+import { Device } from "@/components/ui/Device";
 import { happenous } from "@/content/products";
 import { OrbPicture } from "@/components/voice-agent/OrbPicture";
 
@@ -64,7 +65,7 @@ export function ProductIntelligenceArt({ id }: { id: "stayonmap" | "happenous" }
   return id === "stayonmap" ? (
     <div className="h-[460px] overflow-hidden rounded-[4px]"><Panels label="A StayScore, simplified: 4.4 out of 5 with its ratings." one={<StayScorePanel />} two={<FactPanel rows={5} />} /></div>
   ) : (
-    <div role="img" aria-label="The Happenous list of activities, simplified, in the order For You puts them." className="relative h-[460px] overflow-hidden rounded-[4px] bg-happenous"><Hx className="absolute inset-x-0 top-9 flex justify-center"><Phone /></Hx></div>
+    <div role="img" aria-label="The Happenous list of activities, simplified, in the order For You puts them." className="relative h-[460px] overflow-hidden rounded-[4px] bg-happenous"><div className="absolute inset-x-0 top-9 flex justify-center"><Device src="/media/app/happenous-happening.jpg" label="The Happenous app: an evening ride and a Saturday book swap near Chennai." className="w-[270px]" /></div></div>
   );
 }
 
@@ -82,7 +83,7 @@ const PROOF = {
     </Sx>
   ),
   phone: (
-    <div className="h-full bg-happenous"><Hx className="absolute inset-x-0 top-8 flex justify-center"><div role="img" aria-label="The Happenous app, simplified: activities happening nearby."><Phone /></div></Hx></div>
+    <div className="h-full bg-happenous"><div className="absolute inset-x-0 top-9 flex justify-center"><Device src="/media/app/happenous-happening.jpg" label="The Happenous app: an evening ride and a Saturday book swap near Chennai." className="w-[270px]" /></div></div>
   ),
   orb: <OrbPicture />,
 };

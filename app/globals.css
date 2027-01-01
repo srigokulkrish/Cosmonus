@@ -214,7 +214,7 @@
       animation-range: entry 60% cover 42%;
     }
     @keyframes read {
-      from { color: #4a4a50; }
+      from { color: #6c6c74; }
       to { color: var(--color-fg); }
     }
   }

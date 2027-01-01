@@ -118,6 +118,25 @@ Animated diagrams are the most engaging option here: one idea per loop, drawn on
 | Product card — Happenous | Candid outdoor footage of people doing an activity together (a run, a game, a workshop) | Video loop | Human warmth next to the map card |
 | Research cards | Use the research note covers (see Research) | Stills | |
 
+### Product and people pictures (2027-01-01, owner's design brief)
+Licensed photographs (Pexels and Unsplash licences: commercial use, no credit needed). No model releases, so the pages say they are not Happenous members. Originals: `raw/footage/licensed/` (not in git).
+
+| File | What | Photographer, source |
+|---|---|---|
+| `happenous/people/after-ride` | Friends at a beach shack, India | Gowtham AGM, Pexels 34229741 |
+| `…/cafe-crew` | Three friends in a café | Alkady, Pexels 7444793 (taken in Bahrain: never call it India) |
+| `…/chai` | Clay cups of chai | Amit Sharma, Pexels 11413997 |
+| `…/photo-walk` | Photographers in Jaipur | Naveen Kumar, Pexels 12352423 |
+| `…/books` | Reading together | CreativeCrew, Pexels 18496510 |
+| `…/city-walk` | A walk in Ahmedabad | Ranjeet Chauhan, Pexels 17802093 |
+| `…/board-games` | A card game at a table | Pexels 8111370 |
+| `…/cycling` | Riders on a wet road | Zoshua Colah, Unsplash W79PA1qFavM |
+| `…/badminton`, `…/pottery` (800 px) | From the Happenous site | Evan Marvell, Unsplash haX-IpcFPq8; Sander Breneman, Unsplash kJiPUr1KQSE |
+| `stayonmap/chennai-homes` | Homes beside Marina Beach, Chennai | Pexels 8572308 |
+
+`media/app/` holds real screens: StayOnMap from the live site and our launch film, Happenous from the app with its example accounts. StayOnMap's live listing pages show a real owner's address and home: never use them.
+**Still wanted from the owner:** our own photographs of Chennai streets and homes, and of Indian groups at board games, badminton and pottery.
+
 ### 4K films and pictures (2027-01-01, owner: "4k i want a clean video and image") — the current state
 - **Photographs are true 4K**, exported again from the camera originals in `raw/footage/photography/` (3840 px long side, EXIF removed). Exception: `sea-dusk-wide.jpg`, whose original
   is not in the folder, is enlarged.

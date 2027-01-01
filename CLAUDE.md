@@ -26,7 +26,7 @@ public/     Static assets (create when needed)
   (`## [YYYY-MM-DD] <kind> | <title>` + 1–3 bullets). Keep `wiki/index.md` in sync when pages are added.
 - Copy lives in `content/*.ts`. Reuse `components/ui/*` before creating new components.
 - Design rules are in `wiki/design-system.md`; content rules in `wiki/content.md`. The short version:
-  dark monochrome, colour only in the work itself, no white panels, no stock imagery, no invented facts, buttons say where they go.
+  dark monochrome, colour only in the work itself, no white panels, licensed photographs only where we have none of our own, no invented facts, buttons say where they go.
 - Verify with `npm run typecheck`, `npm run lint` and `npm run build`.
 
 <!-- BEGIN:nextjs-agent-rules -->

@@ -1,100 +1,65 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { JsonLd } from "@/components/site/JsonLd";
-import { CheckInDemo, Hx, Phone } from "@/components/happenous/Happenous";
-import { DrawnMap, StayScorePanel, Sx } from "@/components/stayonmap/StayOnMap";
 import { Closing, PageTitle, Rows, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
-import { home } from "@/content/home";
-import { productsPage as c } from "@/content/products";
+import { Device } from "@/components/ui/Device";
+import { Picture } from "@/components/ui/Picture";
+import { happenous, productsPage as c, stayonmap } from "@/content/products";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { happenousOnPlay, stayOnMap } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/product" });
 
-/** The map and the score on it: the two things StayOnMap is for. The panel joins once the card is wide enough. */
-function StayOnMapArt() {
-  return (
-    <Sx className="h-full [&_.sx-map]:!h-full">
-      <div role="img" aria-label="StayOnMap, simplified: homes on a city map with the rent on each pin, beside one home's StayScore of 4.4 out of 5." className="h-full">
-        <div className="h-full @min-[600px]:hidden">
-          <DrawnMap
-            pins={[{ x: 26, y: 26, type: "apartment", label: "₹18K · 2BHK" }, { x: 72, y: 20, type: "pg", label: "₹8.5K" }, { x: 58, y: 50, type: "apartment", label: "₹24K · 3BHK", sel: true }, { x: 24, y: 66, type: "house", label: "₹32K" }, { x: 70, y: 84, type: "commercial", label: "₹45K" }]}
-            clusters={[{ x: 82, y: 36, count: 5 }]}
-          />
-        </div>
-        <div className="hidden h-full @min-[600px]:block">
-          <DrawnMap
-            pins={[{ x: 14, y: 30, type: "apartment", label: "₹18K · 2BHK" }, { x: 36, y: 18, type: "pg", label: "₹8.5K" }, { x: 34, y: 47, type: "apartment", label: "₹24K · 3BHK", sel: true }, { x: 13, y: 62, type: "house", label: "₹32K" }, { x: 35, y: 80, type: "commercial", label: "₹45K" }]}
-            clusters={[{ x: 14, y: 84, count: 3 }]}
-          />
-          <div aria-hidden="true" className="absolute inset-y-0 right-7 z-[4] flex w-[300px] items-center"><StayScorePanel /></div>
-        </div>
-        <span className="example !top-3 !bottom-auto !left-3">Example</span>
-      </div>
-    </Sx>
-  );
-}
-
-/** Finding an activity, then turning up to it. The check-in joins once the card is wide enough. */
-function HappenousArt() {
-  return (
-    <div className="relative h-full bg-happenous">
-      <Hx className="absolute inset-x-0 top-9 flex justify-center @min-[600px]:inset-x-auto @min-[600px]:left-7">
-        <div role="img" aria-label="The Happenous app, simplified: activities happening nearby, such as a sunrise run and badminton doubles."><Phone /></div>
-      </Hx>
-      <div className="absolute inset-y-0 right-6 hidden w-[370px] items-center [zoom:0.78] @min-[600px]:flex"><CheckInDemo label="Checking in to an activity with the Host's six-character code." /></div>
-    </div>
-  );
-}
-
-const pair = [
-  { name: "StayOnMap", href: "/product/stayonmap", ...home.products.stayonmap, art: <StayOnMapArt />, out: stayOnMap("product-index"), action: "Open StayOnMap" },
-  { name: "Happenous", href: "/product/happenous", ...home.products.happenous, art: <HappenousArt />, out: happenousOnPlay("product-index"), action: "Get it on Google Play" },
-];
+type Product = { line: string; where: string; points: { title: string; body: string }[] };
+const Points = ({ items }: { items: Product["points"] }) => (
+  <dl data-reveal="list" className="thirds gap-y-6">
+    {items.map((i) => <div key={i.title} className="border-t border-white/25 pt-4"><dt className="text-[19px] tracking-[-0.015em]">{i.title}</dt><dd className="t-body mt-1 text-silver">{i.body}</dd></div>)}
+  </dl>
+);
+const Words = ({ name, href, product, children, className = "" }: { name: string; href: string; product: Product; children: ReactNode; className?: string }) => (
+  <div className={`flex flex-col items-start gap-6 ${className}`}>
+    <h2 className="t-display"><Link href={href}>{name}</Link></h2>
+    <p className="t-h3 max-w-[22em]">{product.line}</p>
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">{children}<TextLink href={href} label={`About ${name}`} /></div>
+    <p className="t-body max-w-[34em] text-silver">{product.where}</p>
+  </div>
+);
 
 export default function ProductsPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/product" }])} />
       <PageTitle title={c.title} lead={c.lead} />
-      {/* The products themselves, drawn: no scenes, no photographs (owner, 2027-01-01). */}
-      <section aria-label="The two products" className="shell pairs gap-y-5">
-        {pair.map((p) => (
-          <article key={p.name} className="flex flex-col overflow-hidden rounded-[4px] bg-bg-2">
-            <div className="@container relative h-[clamp(400px,36vw,540px)] overflow-hidden">{p.art}</div>
-            <div className="flex flex-1 flex-col items-start gap-4 p-6 lg:p-9">
-              <h2 className="t-h2"><Link href={p.href}>{p.name}</Link></h2>
-              <p className="t-lead max-w-[44ch] text-dim">{p.body}</p>
-              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-3">
-                <ButtonLink href={p.out}>{p.action}</ButtonLink>
-                <TextLink href={p.href} label={`About ${p.name}`} />
-              </div>
-            </div>
-          </article>
-        ))}
+
+      {/* StayOnMap stands on its map. */}
+      <section aria-label="StayOnMap" className="relative isolate overflow-hidden bg-stayonmap">
+        <Image src="/media/maps/chennai.webp" alt="" fill preload quality={85} sizes="(width >= 64rem) 100vw, 250vw" className="-z-10 object-cover object-[70%_50%]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-stayonmap via-stayonmap/80 to-stayonmap/20 max-lg:bg-stayonmap/70" />
+        <div className="shell grid12 items-center gap-y-12 pt-[clamp(56px,6vw,96px)]">
+          <Words name="StayOnMap" href="/product/stayonmap" product={c.stayonmap} className="lg:col-span-8"><ButtonLink href={stayOnMap("product-index")}>Open StayOnMap</ButtonLink></Words>
+          <div className="flex justify-center lg:col-span-4 lg:justify-start"><Device first src="/media/app/stayonmap-home.jpg" label={stayonmap.journey.steps[1].label} className="w-[270px] lg:w-[300px]" /></div>
+          <div className="pb-10 lg:col-span-12"><Points items={c.stayonmap.points} /></div>
+        </div>
+        <p className="shell pb-5 text-right text-[12px] text-dim">South Chennai. © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline">OpenStreetMap contributors</a></p>
       </section>
-      <section className="shell sec">
-        <h2 className="t-h2 mb-10">{c.compare.title}</h2>
-        <table aria-label="StayOnMap and Happenous compared" className="w-full table-fixed border-b border-line text-left text-[15px] lg:text-[17px]">
-            <thead>
-              <tr>
-                <td className="w-[28%] lg:w-[calc((100%+var(--gut))/3)]" />
-                {c.compare.columns.map((n) => <th key={n} scope="col" className="t-h3 pr-3 pb-5 max-sm:!text-[17px] lg:w-[calc((100%+var(--gut))/3)] lg:pr-6">{n}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {c.compare.rows.map(([k, a, b]) => (
-                <tr key={k} className="border-t border-line align-top">
-                  <th scope="row" className="py-5 pr-3 font-normal lg:pr-6 text-dim">{k}</th>
-                  <td className="py-5 pr-3 lg:pr-6">{a}</td>
-                  <td className="py-5">{b}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+
+      {/* Happenous stands on people. */}
+      <section aria-label="Happenous" className="bg-happenous">
+        <div className="relative">
+          <Picture src="/media/happenous/people/after-ride.jpg" alt="Friends sitting round a table outside a thatched snack shop by the beach, talking." sizes="100vw" position="30% 78%" className="h-[clamp(420px,62vw,880px)]" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-happenous to-transparent" />
+        </div>
+        <div className="shell grid12 relative gap-y-12 pb-[clamp(56px,6vw,96px)] max-lg:-mt-16 lg:-mt-28">
+          <Words name="Happenous" href="/product/happenous" product={c.happenous} className="lg:col-span-8"><ButtonLink href={happenousOnPlay("product-index")}>Get it on Google Play</ButtonLink></Words>
+          <div className="flex justify-center lg:col-span-4 lg:-mt-[300px] lg:justify-start"><Device src="/media/app/happenous-happening.jpg" label={happenous.journey.steps[0].label} className="w-[270px] lg:w-[300px]" /></div>
+          <div className="lg:col-span-12"><Points items={c.happenous.points} /></div>
+        </div>
       </section>
-      <section className="shell pb-[clamp(60px,7.5vw,120px)]"><Side title={c.shared.title}><Rows items={c.shared.items} /></Side></section>
+
+      <section className="shell sec"><Side title={c.shared.title}><Rows items={c.shared.items} /></Side></section>
       <Closing scene="both" title="Questions about our products?" href="/contact?topic=support" action="Ask the team" second={{ href: "/company/research", label: "Read the research behind them" }} />
     </>
   );

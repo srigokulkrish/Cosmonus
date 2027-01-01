@@ -75,7 +75,7 @@ export function siteJsonLd() {
         contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: site.contactEmail, url: `${site.url}/contact` },
         knowsAbout: ["Product design", "UI/UX design", "Web application development", "Mobile application development", "Custom software development", "AI integration", "AI agents", "Workflow automation", "Spatial intelligence", "Product photography", "AI video production"],
         department: { "@type": "Organization", "@id": `${site.url}/#studio`, name: "Cosmonus Studio", url: `${site.url}/studio`, parentOrganization: { "@id": org } },
-        founder: { "@type": "Person", name: site.founder.name, url: site.founder.url },
+        founder: { "@type": "Person", name: site.founder.name, url: site.founder.url, jobTitle: "Founder", image: `${site.url}/media/photography/photographer.jpg`, sameAs: site.founder.profiles.map((p) => p.href) },
         sameAs: site.sameAs,
         // The two products, so search engines can connect the three sites as one company.
         subOrganization: [

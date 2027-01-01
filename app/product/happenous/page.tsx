@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { ActivityCard, CheckInDemo, Phone, HostDemo, Hx, hxScope, SceneTile, stepScreens } from "@/components/happenous/Happenous";
+import { ActivityCard, Hx } from "@/components/happenous/Happenous";
 import { CityStrip } from "@/components/happenous/CityStrip";
-import { Around } from "@/components/happenous/Around";
-import { PhoneDemo } from "@/components/happenous/PhoneDemo";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { JsonLd } from "@/components/site/JsonLd";
-import { Closing, Faq, Head, Read, Rows, Side, TextLink } from "@/components/ui/Blocks";
+import { Closing, Faq, Head, Read, Rows, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
+import { CityMap } from "@/components/ui/CityMap";
+import { Device } from "@/components/ui/Device";
 import { Picture } from "@/components/ui/Picture";
+import { ScreenTour } from "@/components/ui/ScreenTour";
+import { happenousCities } from "@/content/cities";
 import { happenous as c } from "@/content/products";
 import { appJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import { HAPPENOUS_PLAY } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/product/happenous" });
-
-const cities = "Chennai, Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pondicherry, Pune, Kolkata, Ahmedabad, Jaipur, Kochi, Coimbatore, Chandigarh, Lucknow, Indore, Goa, Surat, Nagpur, Bhubaneswar, Guwahati".split(", ");
 
 export default function HappenousPage() {
   const faq = faqJsonLd(c.faq.items);
@@ -23,39 +23,65 @@ export default function HappenousPage() {
       <JsonLd data={appJsonLd({ type: "MobileApplication", name: "Happenous", description: c.meta.description, path: "/product/happenous", category: "SocialNetworkingApplication", os: "Android", url: "https://happenous.com", store: HAPPENOUS_PLAY })} />
       {faq && <JsonLd data={faq} />}
 
-      <header className="relative isolate overflow-hidden bg-happenous">
-        <Picture first src="/media/happenous/card-activities.jpg" alt="" sizes="100vw" position="62% 70%" className="!absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/70 lg:bg-transparent lg:bg-linear-to-r lg:from-black/85 lg:via-black/55 lg:to-black/15" />
-        <div className="shell grid12 min-h-[calc(100svh-72px-84px)] items-center gap-y-12 py-14">
-          <div className="flex flex-col items-start gap-7 lg:col-span-8">
-            <Breadcrumbs trail={[{ name: "Products", path: "/product" }, { name: "Happenous", path: "/product/happenous" }]} />
-            <h1 className="t-display"><span className="sr-only">Happenous: </span>{c.hero.title.join(" ")}</h1>
-            <p className="t-lead max-w-[32ch]">Find what&apos;s happening near you, join the people doing it, and go.</p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <ButtonLink href={c.hero.primary.href}>{c.hero.primary.label}</ButtonLink>
-              <TextLink {...c.hero.secondary} />
-            </div>
-            <p className="t-small text-silver">{c.hero.fine}</p>
+      {/* People first: the photograph takes two thirds and runs off the page, the app stands at its edge. */}
+      <header className="grid overflow-hidden bg-happenous lg:min-h-[calc(100svh-72px-84px)] lg:grid-cols-[5fr_7fr]">
+        <div className="flex flex-col items-start justify-center gap-7 px-[clamp(20px,4vw,60px)] py-10 lg:py-14 min-[1560px]:pl-[calc((100vw-1560px)/2+60px)]">
+          <Breadcrumbs trail={[{ name: "Products", path: "/product" }, { name: "Happenous", path: "/product/happenous" }]} />
+          <h1 className="t-h1"><span className="sr-only">Happenous: </span>{c.hero.title.join(" ")}</h1>
+          <p className="t-lead max-w-[30ch] text-silver">Find what&apos;s happening near you, join the people doing it, and go.</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <ButtonLink href={c.hero.primary.href}>{c.hero.primary.label}</ButtonLink>
+            <TextLink {...c.hero.secondary} />
           </div>
-          <Hx className="flex justify-center lg:col-span-4 xl:justify-start"><div role="img" aria-label={c.hero.figure} className="relative"><Phone /><Around /></div></Hx>
+          <p className="t-small text-silver">{c.hero.fine}</p>
+        </div>
+        <div className="relative min-h-[520px]">
+          <Picture first src="/media/happenous/people/after-ride.jpg" alt="Friends sitting round a table outside a thatched snack shop by the beach, talking." sizes="(width >= 64rem) 60vw, 100vw" position="24% 100%" className="!absolute inset-0" />
+          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/45 to-transparent to-50%" />
+          <div className="absolute right-[clamp(20px,4vw,60px)] bottom-[-60px] xl:bottom-[-120px] max-lg:hidden"><Device first src="/media/app/happenous-happening.jpg" label={c.journey.steps[0].label} className="w-[190px] xl:w-[270px]" /></div>
         </div>
       </header>
-      <CityStrip cities={cities} />
+      <div className="relative z-10"><CityStrip cities={happenousCities.map(([name]) => name)} /></div>
 
       <section className="shell sec grid12 gap-y-8">
         <Read text="Most plans don't fail because nobody wanted to go." className="t-side lg:col-span-4" />
         <div className="flex max-w-[46rem] flex-col gap-5 lg:col-span-8">
           <p className="t-lead">They fail because the friends who said “we should” never found the same Saturday. Meanwhile, a few kilometres away, somebody is already going.</p>
-          <p className="t-body text-dim">Happenous puts those two people in the same place, and keeps them coming back to the run, the board-game night or the Sunday ride they found there.</p>
+          <p className="t-body text-dim">Happenous puts those two people in the same place, and keeps them coming back to the board-game night, the photo walk or the Sunday ride they found there.</p>
         </div>
+      </section>
+
+      <section className="shell">
+        <Head title={c.doing.title} lead="Pick a few interests when you start. There are about fifty, and any of them can be a plan." />
+        <ul data-reveal="list" className="mt-[clamp(32px,4vw,56px)] grid list-none auto-rows-[clamp(200px,27vw,400px)] grid-cols-2 gap-3 p-0 lg:grid-cols-3">
+          {c.doing.photos.map((f) => (
+            <li key={f.src} className={`zoom group relative ${f.span}`}>
+              <Picture src={`/media/happenous/people/${f.src}.jpg`} alt={f.alt} sizes={f.span.includes("col") ? "(width >= 64rem) 66vw, 100vw" : "(width >= 64rem) 33vw, (width >= 40rem) 50vw, 100vw"} position={f.position} className="h-full" />
+              <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-5 pt-20 pb-4 text-[18px] sm:text-[21px] tracking-[-0.02em]">{f.title}{f.where && <span className="text-silver">, {f.where}</span>}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="t-small mt-5 text-dim">{c.doing.note}</p>
+      </section>
+
+      <section id="how" className="shell sec">
+        <h2 data-reveal="" className="t-h2 mb-[clamp(32px,4vw,56px)] max-w-[14em]">{c.journey.title}</h2>
+        <ScreenTour steps={c.journey.steps} ground="bg-happenous" />
+        <p className="t-small mt-5 text-dim">{c.journey.note}</p>
       </section>
 
       <section className="border-t border-line">
         <div className="shell sec">
-          <Head title="What people are doing" lead={c.happening.lead} />
-          <Hx className="thirds mt-12 gap-y-5">{c.happening.examples.map((a) => <ActivityCard key={a.title} a={a} />)}</Hx>
-          <p className="t-small mt-5 text-dim">{c.happening.note}</p>
-          <p className="t-h3 mt-12 max-w-[34em] text-dim">{c.happening.categories.map((k) => k.name).join(", ")} <span className="text-fg">{c.happening.more}.</span></p>
+          <h2 data-reveal="" className="t-h2">{c.people.title}</h2>
+          <ul data-reveal="list" className="thirds mt-[clamp(32px,4vw,56px)] list-none gap-y-12 p-0">
+            {c.people.items.map((i) => (
+              <li key={i.title}>
+                <div className="flex h-[460px] justify-center overflow-hidden rounded-[4px] bg-happenous pt-10"><Device src={i.src} label={i.label} className="w-[260px] self-start" /></div>
+                <h3 className="t-h3 mt-5">{i.title}</h3>
+                <p className="t-body mt-2 text-dim">{i.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -75,52 +101,26 @@ export default function HappenousPage() {
         </div>
       </section>
 
-      <section id="how" className="shell pb-[clamp(60px,7.5vw,120px)]">
-        <h2 className="t-h2">{c.how.title.join(" ")}</h2>
-        <PhoneDemo scope={hxScope} className="mt-12" steps={c.how.steps} screens={c.how.steps.map((s, i) => ({ label: s.label, art: stepScreens[i] }))} />
-      </section>
-
-      <section className="bg-bg-2">
+      <section id="safety" className="bg-bg-2">
         <div className="shell sec grid12 items-start gap-y-12">
-          <div className="flex flex-col gap-7 lg:col-span-8 lg:pr-[8%]">
-            <h2 className="t-h2">{c.checkin.title.join(" ")}</h2>
-            <p className="t-lead text-dim">{c.checkin.lead}</p>
-            <dl className="border-b border-line">
-              {c.checkin.facts.map((f) => (
-                <div key={f.title} className="grid gap-x-6 gap-y-1 border-t border-line py-4 sm:grid-cols-[130px_1fr]"><dt>{f.title}</dt><dd className="t-body text-dim">{f.body}</dd></div>
-              ))}
+          <div className="flex flex-col gap-6 lg:col-span-8 lg:pr-[8%]">
+            <h2 className="t-h2">{c.safety.title.join(" ")}</h2>
+            <p className="t-lead text-dim">{c.safety.lead}</p>
+            <dl data-reveal="list" className="pairs border-b border-line">
+              {c.safety.cards.map((i) => <div key={i.title} className="flex flex-col gap-1.5 border-t border-line py-5"><dt className="text-[19px] tracking-[-0.015em]">{i.title}</dt><dd className="t-body text-dim">{i.body}</dd></div>)}
+              <div className="flex flex-col gap-1.5 border-t border-line py-5"><dt className="text-[19px] tracking-[-0.015em]">What a check-in does not prove</dt><dd className="t-body text-dim">{c.checkin.limit.body}</dd></div>
             </dl>
-            <p className="t-body"><strong className="font-medium">{c.checkin.limit.strong}</strong> <span className="text-dim">{c.checkin.limit.body}</span></p>
           </div>
-          <div className="lg:sticky lg:top-24 lg:col-span-4"><CheckInDemo label={c.checkin.figure} /><p className="t-small mt-4 text-dim">{c.checkin.under}</p></div>
+          <div className="flex justify-center lg:sticky lg:top-24 lg:col-span-4 lg:justify-start"><Device src="/media/app/happenous-safety.jpg" label="Happenous's Safety screen: in danger, call 112 first. Block or report someone from their profile, a message or a Moment." className="w-[280px] lg:w-[310px]" /></div>
         </div>
       </section>
 
-      <section className="shell sec grid12 items-center gap-y-12">
-        <div className="lg:col-span-8"><HostDemo label={c.host.figure} /></div>
-        <div className="flex flex-col gap-5 lg:col-span-4">
-          <h2 className="t-side">{c.host.title.join(" ")}</h2>
-          <p className="t-lead text-dim">{c.host.lead}</p>
-          <ul className="list-none border-b border-line p-0">{c.host.points.map((p) => <li key={p} className="t-body border-t border-line py-4 text-dim">{p}</li>)}</ul>
-        </div>
+      <section id="cities" className="shell sec">
+        <Head title="Where it is happening" lead="Happenous is open in twenty cities. iPhone is coming soon." link={{ href: c.hero.primary.href, label: "Get it on Google Play" }} />
+        <div className="mt-[clamp(32px,4vw,56px)]"><CityMap tone="#ff5a1f" groups={[{ cities: happenousCities }]} named={{ "Delhi NCR": "right", Mumbai: "left", Kolkata: "right", Chennai: "right", Bengaluru: "left", Hyderabad: "right", Guwahati: "left", Ahmedabad: "right", Kochi: "left" }} /></div>
       </section>
-
-      <section className="border-t border-line">
-        <div className="shell sec">
-          <Side title={c.safety.title.join(" ")} lead={c.safety.lead}><ul data-reveal="list" className="pairs list-none gap-y-10 p-0">
-            {c.safety.cards.map((s) => (
-              <li key={s.title} className="flex flex-col gap-4">
-                <Hx><SceneTile scene={s.scene} colour={s.colour} size="sm" label={s.label} /></Hx>
-                <h3 className="t-h3">{s.title}</h3>
-                <p className="t-body text-dim">{s.body}</p>
-              </li>
-            ))}
-          </ul></Side>
-        </div>
-      </section>
-
       <Faq items={c.faq.items} />
-      <Closing scene="run" title={c.close.loud.join(" ")} body={c.close.body} href={c.close.href} action={c.close.action} second={{ href: "/product/stayonmap", label: "See StayOnMap" }} />
+      <Closing scene="meet" title={c.close.loud.join(" ")} body={c.close.body} href={c.close.href} action={c.close.action} second={{ href: "/product/stayonmap", label: "See StayOnMap" }} />
     </>
   );
 }
