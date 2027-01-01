@@ -865,3 +865,7 @@
 - Buttons: Cosmonus violet, StayOnMap green, Happenous orange.
 - New: "For You, and why" on Happenous, "At work in both our products" and "A rule, a model or a person?" on Intelligence, a Happenous example on Design and Development.
 - StayOnMap page has no photographs left.
+
+## [2027-01-01] design | Studio pages rebuilt around the work; Happenous map header and city strip
+- Studio: showreel, edge-to-edge photographs and films, shot-by-shot breakdown, a calendar of pictures. "Interior, practical light" was really an animated haircut: renamed.
+- Happenous: dark map behind the header, and the twenty cities on a moving orange strip in place of the old list.

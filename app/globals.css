@@ -261,3 +261,19 @@
 .slider::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--color-violet) var(--v), var(--color-edge) var(--v)); }
 .slider::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--color-fg); }
 .slider::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--color-fg); }
+
+/* Happenous's strip of cities: two copies of one list, moved by exactly one copy, left to right. */
+.strip-window { overflow: hidden; }
+.strip-track { display: flex; width: max-content; animation: strip 80s linear infinite; }
+.strip[data-still="true"] .strip-track, .strip-window:hover .strip-track { animation-play-state: paused; }
+@keyframes strip { from { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .strip-window { overflow-x: auto; }
+  .strip-track { animation: none; }
+  .strip-copy, .strip-button { display: none; }
+}
+/* The route on the Happenous header map draws itself once. */
+@media (prefers-reduced-motion: no-preference) {
+  .route { stroke-dasharray: 1; animation: route 2.4s var(--ease-out) both; }
+  @keyframes route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}

@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { Screening } from "@/components/studio/Screening";
 import { Closing, Head, PageTitle, Rows, Side } from "@/components/ui/Blocks";
 import { Film } from "@/components/ui/Film";
+import { Picture } from "@/components/ui/Picture";
 import { filmPage as c } from "@/content/studio";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -14,21 +15,32 @@ export default function FilmPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Studio", path: "/studio" }, { name: "Animation and video", path: "/studio/animation" }])} />
       <section aria-label={c.reel.title} className="bg-black"><Screening clips={c.reel.clips} /></section>
       <PageTitle title={c.title} lead={c.lead} />
-      <section className="shell"><Side title={c.kinds.title}><Rows items={c.kinds.items} /></Side></section>
+      <section className="sec-t border-t border-line">
+        <div className="shell"><Head title={c.shots.title} lead={c.shots.lead} /></div>
+        {/* The film strip: frames touch, edge to edge. */}
+        <ol className="mt-12 grid list-none grid-cols-1 gap-x-1.5 gap-y-8 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {c.shots.frames.map((f) => (
+            <li key={f.at} className="flex flex-col gap-3">
+              <Picture src={f.src} alt={f.alt} ratio="16 / 9" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw" />
+              <div className="flex gap-4 px-[clamp(20px,2vw,28px)]"><span className="t-body text-dim tabular-nums">{f.at}</span><div><h3 className="t-h3">{f.title}</h3><p className="t-body text-dim">{f.body}</p></div></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="shell sec-t"><Side title={c.kinds.title}><Rows items={c.kinds.items} /></Side></section>
       <section className="shell sec">
         <Head title={c.formats.title} lead={c.formats.lead} />
-        <div className="thirds mt-12 gap-y-10">
-          {c.formats.frames.map((f) => (
-            <figure key={f.name} className="flex flex-col gap-4">
-              {/* Equal stages, so the three shapes can be compared. */}
-              <div className="flex h-[clamp(360px,36vw,540px)] items-center justify-center rounded-[4px] bg-bg-2 p-5">
-                <div style={{ aspectRatio: f.ratio }} className={f.ratio === "9 / 16" ? "h-full" : "w-full"}>
-                  <Film src={f.src} poster={f.poster} label={f.label} className="h-full w-full" />
-                </div>
-              </div>
-              <figcaption className="t-body">{f.name}<span className="block text-dim">{f.where}</span></figcaption>
-            </figure>
-          ))}
+        {/* One height, three shapes: widths follow the ratios. */}
+        <div className="mt-12 flex flex-col gap-10 md:flex-row md:gap-(--gut)">
+          {c.formats.frames.map((f) => {
+            const [w, h] = f.ratio.split(" / ").map(Number);
+            return (
+              <figure key={f.name} style={{ flex: `${w / h} 1 0%` }} className="flex min-w-0 flex-col gap-4">
+                <div style={{ aspectRatio: f.ratio }}><Film src={f.src} poster={f.poster} label={f.label} className="h-full w-full" /></div>
+                <figcaption className="t-body">{f.name}<span className="block text-dim">{f.where}</span></figcaption>
+              </figure>
+            );
+          })}
         </div>
       </section>
       <Closing {...c.closing} second={{ href: "/studio/content", label: "See content creation" }} />

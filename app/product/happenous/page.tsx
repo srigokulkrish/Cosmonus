@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ActivityCard, CheckInDemo, Phone, HostDemo, Hx, SceneTile } from "@/components/happenous/Happenous";
+import { CityStrip } from "@/components/happenous/CityStrip";
+import { Around, HeaderMap } from "@/components/happenous/HeaderMap";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Closing, Faq, Head, Read, Rows, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
@@ -17,8 +19,9 @@ export default function HappenousPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/product" }, { name: "Happenous", path: "/product/happenous" }])} />
       {faq && <JsonLd data={faq} />}
 
-      <header className="bg-happenous">
-        <div className="shell grid12 min-h-[calc(100svh-72px)] items-center gap-y-12 py-14">
+      <header className="relative isolate overflow-hidden bg-happenous">
+        <HeaderMap />
+        <div className="shell grid12 min-h-[calc(100svh-72px-84px)] items-center gap-y-12 py-14">
           <div className="flex flex-col items-start gap-7 lg:col-span-8">
             <h1 className="t-display"><span className="sr-only">Happenous: </span>{c.hero.title.join(" ")}</h1>
             <p className="t-lead max-w-[32ch]">Find what&apos;s happening near you, join the people doing it, and go.</p>
@@ -28,9 +31,10 @@ export default function HappenousPage() {
             </div>
             <p className="t-small text-silver">{c.hero.fine}</p>
           </div>
-          <Hx className="flex justify-center lg:col-span-4"><div role="img" aria-label={c.hero.figure}><Phone /></div></Hx>
+          <Hx className="flex justify-center lg:col-span-4 xl:justify-start"><div role="img" aria-label={c.hero.figure} className="relative"><Phone /><Around /></div></Hx>
         </div>
       </header>
+      <CityStrip cities={cities} />
 
       <section className="shell sec grid12 gap-y-8">
         <Read text="Most plans don't fail because nobody wanted to go." className="t-side lg:col-span-4" />
@@ -117,9 +121,6 @@ export default function HappenousPage() {
         </div>
       </section>
 
-      <section aria-labelledby="cities" className="shell pb-[clamp(40px,6vw,80px)]">
-        <div className="grid12 gap-y-6"><h2 id="cities" className="t-side lg:col-span-4">Live in twenty cities</h2><p className="t-side text-dim [text-wrap:pretty] lg:col-span-8">{cities.join(", ")}.</p></div>
-      </section>
       <Faq items={c.faq.items} />
       <Closing title={c.close.loud.join(" ")} body={c.close.body} href={c.close.href} action={c.close.action} second={{ href: "/product/stayonmap", label: "See StayOnMap" }} />
     </>

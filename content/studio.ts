@@ -81,11 +81,10 @@ export const studioPage = {
   },
   hero: { title: "AI for range. People for taste.", lead: "Cosmonus Studio makes photography, film and content for brands that want to be looked at twice." },
   disciplines: [
-    { name: "Photography", href: "/studio/photography", body: "Products and places shot for real in full manual, plus generated scenes when a brief needs somewhere that does not exist." },
-    { name: "Animation and video", href: "/studio/animation", body: "Animated films and launch films, generated shot by shot, then cut and graded by hand." },
-    { name: "Content creation", href: "/studio/content", body: "Films, reels and posts planned together, so a brand looks like itself everywhere." },
+    { name: "Photography", href: "/studio/photography", body: "Products and places shot for real in full manual, plus generated scenes when a brief needs somewhere that does not exist.", action: "See photography" },
+    { name: "Animation and video", href: "/studio/animation", body: "Animated films and launch films, generated shot by shot, then cut and graded by hand.", action: "See the films" },
+    { name: "Content creation", href: "/studio/content", body: "Films, reels and posts planned together, so a brand looks like itself everywhere.", action: "See content creation" },
   ],
-  gallery: { title: "Selected work", lead: "Photographed or generated in the Studio. Each one says which." },
   lens: {
     title: "A person still frames the shot.",
     body: "Generative tools give a small studio more ideas, more formats and more versions, sooner. They do not decide what is good. Someone here sets the exposure, picks the take and makes the final cut.",
@@ -158,8 +157,20 @@ export const filmPage = {
       { src: "/media/home/banner.mp4", poster: "/media/home/poster.avif", label: "A city street rushing past at speed", title: "City fly-through", note: "A low, fast path between buildings, blurred along its direction so the speed is felt.", specs: "1920 × 1080, 30 fps, 10 s" },
       { src: "/media/company/banner.mp4", poster: "/media/company/poster.avif", label: "A city crossing in black and white, seen from directly above", title: "Crossing", note: "A locked overhead view in black and white. Only the traffic moves.", specs: "1920 × 1080, 20 s" },
       { src: "/media/studio/banner.mp4", poster: "/media/studio/poster.avif", label: "A rally car sliding around the bowl of a concrete skate park", title: "Skate park", note: "Hard afternoon sun, long shadows and a car where a car should not be.", specs: "1920 × 1080, 10 s" },
-      { src: "/media/animation/card-motion-identity.mp4", poster: "/media/studio/reel-interior.jpg", label: "A warm, wood-panelled room with a guitar and framed pictures", title: "Interior, practical light", note: "Lit only by the lamps in the scene, with a slow drift of the camera.", specs: "1280 × 720, 24 fps, 15 s" },
+      { src: "/media/animation/card-motion-identity.mp4", poster: "/media/animation/haircut-chair.jpg", label: "An animated barber circling a nervous customer with a pair of scissors", title: "The haircut", note: "An animated short. The joke is in the cutting: every shot is closer, or faster, than the last.", specs: "1280 × 720, 24 fps, 15 s" },
     ] satisfies Clip[],
+  },
+  shots: {
+    title: "One film, taken apart",
+    lead: "Twenty seconds of fashion film. Six of its shots, and what each one is there to do.",
+    frames: [
+      { src: "/media/video/shot-1.jpg", at: "0:00", title: "Stop them", body: "Straight down. One colour on another.", alt: "A figure in a magenta suit lying on a blue floor, seen from above" },
+      { src: "/media/video/shot-2.jpg", at: "0:02", title: "Meet her", body: "Eye level, same two colours, now standing.", alt: "A woman in a magenta suit standing against a blue wall" },
+      { src: "/media/video/shot-3.jpg", at: "0:08", title: "Get close", body: "Cloth, then an eye. Nothing else.", alt: "A close-up of an eye above magenta cloth" },
+      { src: "/media/video/shot-4.jpg", at: "0:11", title: "Change the world", body: "Black, silver and a single light.", alt: "A figure in a silver suit walking away through lit water in the dark" },
+      { src: "/media/video/shot-5.jpg", at: "0:14", title: "Hold still", body: "Nothing moves. She looks straight at you.", alt: "A woman in a silver collar looking into the camera, lit in magenta" },
+      { src: "/media/video/shot-6.jpg", at: "0:17", title: "Leave a shape", body: "A silhouette is what people remember.", alt: "The silhouette of a dancer in front of an orange disc on green" },
+    ],
   },
   kinds: {
     title: "What we make",
@@ -174,7 +185,7 @@ export const filmPage = {
     title: "One idea, framed for every screen",
     lead: "A wide film cropped to vertical looks cropped. We frame each version for where it will be watched.",
     frames: [
-      { ratio: "16 / 9", name: "Wide", where: "Websites and YouTube", src: "/media/research/banner.mp4", poster: "/media/research/poster.avif", label: "A strand of DNA turning slowly in the dark" },
+      { ratio: "16 / 9", name: "Wide", where: "Websites and YouTube", src: "/media/studio/banner.mp4", poster: "/media/studio/poster.avif", label: "A rally car sliding around the bowl of a concrete skate park" },
       { ratio: "9 / 16", name: "Tall", where: "Reels, Shorts and stories", src: "/media/video/sport-skiing.mp4", poster: "/media/video/sport-skiing.jpg", label: "A snowboarder jumping from a snowy ridge" },
       { ratio: "1 / 1", name: "Square", where: "Feeds and marketplaces", src: "/media/video/sport-cycling.mp4", poster: "/media/video/sport-cycling.jpg", label: "A child in a helmet riding a bike in a skate park" },
     ],
@@ -197,11 +208,12 @@ export const contentPage = {
   plan: {
     title: "How one idea becomes a month",
     lead: "An example plan for a product launch. Yours will follow your brief.",
+    // `days`: which day of the week (0 is Monday) each piece goes out, and a picture from the Studio's own work.
     weeks: [
-      { title: "Week one", body: "The launch film, wide and vertical, and a still from it for everywhere else." },
-      { title: "Week two", body: "Three short reels, each answering one question people ask." },
-      { title: "Week three", body: "Product photographs in use, with captions in your voice." },
-      { title: "Week four", body: "What people responded to, made again in a new way." },
+      { title: "Week one", body: "The launch film, wide and vertical, and a still from it for everywhere else.", days: [{ on: 0, what: "Film", src: "/media/studio/showreel.jpg" }, { on: 2, what: "Vertical cut", src: "/media/video/sport-skiing.jpg" }, { on: 4, what: "Still", src: "/media/video/shot-4.jpg" }] },
+      { title: "Week two", body: "Three short reels, each answering one question people ask.", days: [{ on: 1, what: "Reel", src: "/media/animation/haircut-chair.jpg" }, { on: 3, what: "Reel", src: "/media/video/shot-3.jpg" }, { on: 5, what: "Reel", src: "/media/video/sport-cycling.jpg" }] },
+      { title: "Week three", body: "Product photographs in use, with captions in your voice.", days: [{ on: 0, what: "Photo", src: "/media/photography/burger.jpg" }, { on: 3, what: "Photo", src: "/media/photography/glass-table.jpg" }, { on: 6, what: "Photo", src: "/media/photography/corn-fire.jpg" }] },
+      { title: "Week four", body: "What people responded to, made again in a new way.", days: [{ on: 2, what: "New cut", src: "/media/video/shot-6.jpg" }, { on: 5, what: "New frame", src: "/media/photography/sign-night.jpg" }] },
     ],
   },
   receive: {

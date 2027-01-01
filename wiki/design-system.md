@@ -31,6 +31,16 @@ all use them, and one gutter (`--gut`).
   this from the address, so nothing to remember. White on them is under 4.5:1, so they are set at 19px bold (large text, 3:1).
 - `secondary`: outline. Links stay white and underlined.
 
+## Studio pages (owner, 2027-01-01: "more visually appealing")
+- The work opens every page and runs edge to edge; words sit on it or beside it. `/studio` opens on `studio/showreel.mp4`, cut from our own
+  pieces only. Photography opens on the fire photograph, Animation takes one film apart shot by shot, Content shows its month as a calendar.
+- Never use `video/sport-cycling-offroad.mp4` or `video/product-film.mp4` (other companies' cans), or `animation/banner.mp4` and
+  `animation/card-explainer.mp4` (watermarked).
+
+## Happenous header and strip (owner, 2027-01-01)
+- Header: a dark drawn map (`HeaderMap`) with example activities hung off the phone's edges. Under it, `CityStrip`: orange, white type and icons,
+  moving left to right, with a stop button; under reduced motion it is a still row that scrolls by hand.
+
 ## No white panels (owner, 2027-01-01)
 Nothing on the site sits on a white or pale ground. The StayOnMap and Happenous drawings are dark versions made for this site;
 the real apps are light. Their colours are tokens at the top of `stayonmap.css` and `happenous.css`, with the neutral scale
