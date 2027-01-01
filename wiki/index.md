@@ -2,8 +2,8 @@
 
 | Page | What it covers |
 | --- | --- |
-| [site-map.md](site-map.md) | Every route, its source board (if any) and the files that build it |
-| [design-system.md](design-system.md) | Tokens, fonts, logo, glass nav, components, where the build departs from the handoff |
+| [site-map.md](site-map.md) | Every route and the files that build it |
+| [design-system.md](design-system.md) | The monochrome design: tokens, type, motion, components, what to avoid |
 | [content.md](content.md) | Where copy lives, content rules, what was written vs. taken from boards |
 | [media-brief.md](media-brief.md) | Every image/video slot, page by page: what to shoot, format and specs, reuse plan, priority |
 | [deploy.md](deploy.md) | Vercel + GitHub setup, preview → production flow, what is not published |

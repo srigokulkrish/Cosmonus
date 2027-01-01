@@ -56,6 +56,13 @@ The microphone needs HTTPS or `localhost`. Your quota for each model: https://ai
 - Replies are signed, and the voice endpoint speaks only signed text, so nobody can spend the quota on their own words.
 - How it talks (contractions, everyday words, short turns) is set at the top of `lib/agent/prompt.ts`, with sample exchanges at the end.
 
+## Hearing (2027-01-01)
+- Computers: the browser's recognition and our own recording run together; whichever has words answers.
+- Phones let one thing use the microphone, so recognition goes first, alone. If it returns nothing, `takeOver()` opens our own
+  recording and Gemini does the hearing. Before this, phones closed without a word.
+- No sound at all from the microphone for 2.5 s, or two quiet stretches, now ends with a message instead of silence.
+- Tested in Edge with recorded speech on phone and desktop profiles. Not yet tried on a real iPhone or Android phone.
+
 ## Limits worth knowing
 - **With the backup voice, the orb follows word timing, not sound.** Browsers do not expose the audio of their built-in voices, so each word the
   browser reports becomes one pulse per syllable (paced from the text when a voice reports none).

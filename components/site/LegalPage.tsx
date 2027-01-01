@@ -5,8 +5,8 @@ export type LegalSection = { title: string; body: ReactNode };
 /** Privacy and Terms: plain reading pages. `updated` is the day the text last changed; change it with any edit. */
 export function LegalPage({ title, lead, updated, sections }: { title: string; lead: ReactNode; updated: string; sections: LegalSection[] }) {
   return (
-    <article className="shell pt-[clamp(48px,7vw,112px)] pb-[clamp(72px,10vw,168px)]">
-      <header className="flex max-w-[46rem] flex-col gap-6 pb-[clamp(48px,6vw,96px)]">
+    <article className="shell pt-[clamp(48px,7vw,112px)] pb-[clamp(60px,7.5vw,120px)]">
+      <header className="flex max-w-[46rem] flex-col gap-6 pb-[clamp(40px,5vw,80px)]">
         <h1 className="t-h1 metal">{title}</h1>
         <p className="t-lead text-dim">{lead}</p>
         <p className="t-small text-dim">Last updated {updated}</p>

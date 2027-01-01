@@ -1,7 +1,7 @@
 # Cosmonus website
 
 Marketing site for Cosmonus — "Building Real-World Intelligence." Next.js 16 (App Router) · TypeScript ·
-Tailwind v4 · Framer Motion.
+Tailwind v4.
 
 ## Layout (Karpathy-style: raw → wiki → code)
 
@@ -26,7 +26,7 @@ public/     Static assets (create when needed)
   (`## [YYYY-MM-DD] <kind> | <title>` + 1–3 bullets). Keep `wiki/index.md` in sync when pages are added.
 - Copy lives in `content/*.ts`. Reuse `components/ui/*` before creating new components.
 - Design rules are in `wiki/design-system.md`; content rules in `wiki/content.md`. The short version:
-  neutral palette, accent only on 8px dots, no stock imagery, no invented facts, buttons say where they go.
+  dark monochrome, colour only in the work itself, no white panels, no stock imagery, no invented facts, buttons say where they go.
 - Verify with `npm run typecheck`, `npm run lint` and `npm run build`.
 
 <!-- BEGIN:nextjs-agent-rules -->

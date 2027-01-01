@@ -28,12 +28,12 @@ export default function PhotographyPage() {
       <PageTitle title={c.title} lead={c.lead} />
       {/* Hung like prints: each keeps its own shape and its own space. */}
       <section aria-label={c.roll.title} className="shell">
-        <div className="grid12 items-end gap-y-14 lg:gap-y-28">
-          <Shot p={photos.burger} sizes={half} className="lg:col-span-7" />
-          <Shot p={photos.glass} sizes={third} className="lg:col-span-4 lg:col-start-9" />
+        <div className="grid12 items-end gap-y-14 lg:gap-y-20">
+          <Shot p={photos.burger} sizes={half} className="lg:col-span-5" />
+          <Shot p={photos.glass} sizes={third} className="lg:col-span-4 lg:col-start-8" />
           <Shot p={photos.sign} sizes="100vw" className="lg:col-span-12" />
           <Shot p={photos.sun} sizes={third} className="lg:col-span-4" />
-          <Shot p={photos.corn} sizes={half} className="lg:col-span-6 lg:col-start-7" />
+          <Shot p={photos.corn} sizes={half} className="lg:col-span-5 lg:col-start-7" />
         </div>
         <p className="t-body mt-14 max-w-[56ch] text-dim">{c.roll.title}. {c.roll.lead}</p>
       </section>

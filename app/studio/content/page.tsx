@@ -19,8 +19,8 @@ export default function ContentPage() {
           <div className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7"><h2 className="t-h1">{c.launch.title}</h2><p className="t-lead max-w-[40ch]">{c.launch.body}</p></div>
         </div>
       </section>
-      <section className="shell sec"><div className="mb-14"><Head title={c.plan.title} lead={c.plan.lead} /></div><Steps items={c.plan.weeks} /></section>
-      <section className="shell grid12 gap-y-10 pb-[clamp(72px,10vw,168px)]"><h2 className="t-h2 lg:col-span-4">{c.receive.title}</h2><div className="lg:col-span-8"><Rows items={c.receive.items} /></div></section>
+      <section className="shell sec"><div className="mb-14"><Head title={c.plan.title} lead={c.plan.lead} /></div><Steps items={c.plan.weeks} numbered={false} /></section>
+      <section className="shell grid12 gap-y-10 pb-[clamp(60px,7.5vw,120px)]"><h2 className="t-h2 lg:col-span-4">{c.receive.title}</h2><div className="lg:col-span-8"><Rows items={c.receive.items} /></div></section>
       <Closing {...c.closing} second={{ href: "/studio/photography", label: "See photography" }} />
     </>
   );

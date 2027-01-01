@@ -45,7 +45,7 @@ export default function StudioPage() {
           </Link>
         </div>
         <div className="grid12 items-end gap-y-5 lg:col-span-12">
-          <Film src="/media/happenous/launch-vertical.mp4" poster="/media/happenous/launch-poster.jpg" label="The Happenous Android launch film: app screens and city activities" className="mx-auto aspect-[9/16] w-full max-w-[340px] lg:col-span-4 lg:col-start-3" />
+          <Film src="/media/video/sport-skiing.mp4" poster="/media/video/sport-skiing.jpg" label="A snowboarder jumping from a snowy ridge" className="mx-auto aspect-[9/16] w-full max-w-[340px] lg:col-span-4 lg:col-start-3" />
           <Link href={content.href} className="group flex flex-col gap-4 lg:col-span-5">
             <h2 className="t-h2 link decoration-1">{content.name}</h2>
             <p className="t-body max-w-[44ch] text-dim">{content.body}</p>
@@ -53,9 +53,9 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section className="pb-[clamp(72px,10vw,168px)]">
+      <section className="pb-[clamp(60px,7.5vw,120px)]">
         <div className="shell mb-12"><Head title={c.gallery.title} lead={c.gallery.lead} /></div>
-        <Gallery items={selected} label="Selected Studio work" />
+        <Gallery items={selected.filter((w) => w.src !== photos.corn.src)} label="Selected Studio work" />
       </section>
 
       <section className="bg-bg-2">

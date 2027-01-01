@@ -177,44 +177,10 @@ const bubbles: { c: Colour; icon: IconName; label: string; small: string; crew?:
 ];
 
 /** The drawn phone in its world: a map, and the things happening around it. */
-export function HappenousWorld({ label, bare = false }: { label: string; bare?: boolean }) {
+export function HappenousWorld({ label }: { label: string }) {
   return (
     <Hx>
-        <figure className={`world m-0${bare ? " bare" : ""}`} role="img" aria-label={label}>
-          {!bare && <svg className="world-map" viewBox="0 0 600 620" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <rect width="600" height="620" rx="32" fill="#f6efe6" />
-            <path d="M560 0 C 540 140, 590 260, 556 380 S 580 560, 600 620 L 600 0 Z" fill="var(--sky)" opacity="0.7" />
-            <path d="M40 390 C 90 360, 150 380, 150 430 S 90 500, 50 480 S 0 420, 40 390 Z" fill="var(--mint)" opacity="0.8" />
-            <path d="M420 470 C 460 450, 520 470, 510 510 S 440 545, 420 520 Z" fill="var(--mint)" opacity="0.6" />
-            <g fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round">
-              <path d="M-10 160 C 150 150, 300 190, 610 130" />
-              <path d="M-10 540 C 180 520, 380 560, 610 500" />
-              <path d="M120 -10 C 140 200, 90 400, 150 630" />
-              <path d="M470 -10 C 450 160, 500 360, 450 630" />
-            </g>
-            <g fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity="0.9">
-              <path d="M-10 300 C 120 290, 200 330, 610 290" />
-              <path d="M300 -10 C 290 200, 320 420, 300 630" />
-              <path d="M30 40 C 200 70, 380 20, 580 70" />
-            </g>
-            <path
-              className="draw"
-              pathLength={1}
-              d="M28 596 C 110 560, 60 440, 170 400 S 400 330, 470 250 S 540 120, 590 70"
-              fill="none"
-              stroke="var(--brand)"
-              strokeWidth="2"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>}
-          {!bare && (<>
-          <span className="adot c-sun" style={{ left: "6%", top: "31%" }} aria-hidden="true" />
-          <span className="adot c-grass" style={{ left: "12%", top: "88%" }} aria-hidden="true" />
-          <span className="adot c-lav" style={{ left: "88%", top: "8%" }} aria-hidden="true" />
-          <span className="adot c-sky" style={{ left: "93%", top: "78%" }} aria-hidden="true" />
-          <span className="mpin" style={{ left: "91%", top: "47%" }} aria-hidden="true" />
-          </>)}
+        <figure className="world m-0" role="img" aria-label={label}>
           <Phone />
           {bubbles.map((b, i) => (
             <div key={b.label} className={`wb${b.right ? " r" : ""}`} style={{ ...b.style, ["--i" as string]: i }} aria-hidden="true">

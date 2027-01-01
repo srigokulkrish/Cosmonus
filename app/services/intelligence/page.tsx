@@ -35,7 +35,7 @@ export default function IntelligencePage() {
           ))}
         </ul>
       </section>
-      <section className="shell grid12 items-start gap-y-10 pb-[clamp(72px,10vw,168px)]">
+      <section className="shell grid12 items-start gap-y-10 pb-[clamp(60px,7.5vw,120px)]">
         <Picture src="/media/agents/banner.jpg" alt="A robot arm at rest in a dark room." ratio="4 / 5" mono sizes="(min-width: 1024px) 40vw, 100vw" position="78% 50%" className="arrive max-lg:!aspect-[3/2] lg:col-span-5" />
         <div className="flex flex-col gap-10 lg:col-span-7 lg:pl-8"><h2 className="t-h2">{c.rules.title}</h2><Rows items={c.rules.items} /></div>
       </section>

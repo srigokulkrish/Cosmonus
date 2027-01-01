@@ -841,3 +841,8 @@
 - Owner's brief: three divisions (Products, Services, Studio), dark monochrome design, every page rebuilt. Home comes first for review; the other pages are in place but not yet reviewed in detail.
 - New: `/services` and its three pages, `/studio/photography`, `/studio/content`, a WebGL2 point-cloud city as the home hero. Old section addresses redirect in `next.config.ts`.
 - This supersedes the 2026-11-19 "never sell services" rule. The other wiki pages still describe the old design until the rebuild is finished.
+
+## [2027-01-01] design | No white panels; every page reviewed
+- Owner: StayOnMap and other elements looked white on the dark site. Both products' drawings are now dark; a light research cover and the white film on `/studio` were replaced.
+- Less empty space between sections, one duplicate drawing and one duplicate photo removed. `framer-motion` and `animejs` uninstalled.
+- Voice: phones now fall back to our own recording and answer; a silent microphone says so. Wiki pages rewritten for the new site.

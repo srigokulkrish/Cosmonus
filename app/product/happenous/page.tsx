@@ -20,7 +20,7 @@ export default function HappenousPage() {
 
       <header className="relative isolate overflow-hidden">
         <Picture first src="/media/happenous/card-activities.jpg" alt="" sizes="100vw" position="50% 60%" className="!absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-black/85 via-black/50 to-black/20" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/50 lg:bg-transparent lg:bg-linear-to-r lg:from-black/85 lg:via-black/50 lg:to-black/20" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-bg to-transparent" />
         <div className="shell grid12 min-h-[calc(100svh-72px)] items-center gap-y-12 py-14">
           <div className="flex flex-col items-start gap-7 lg:col-span-6">
@@ -32,7 +32,7 @@ export default function HappenousPage() {
             </div>
             <p className="t-small text-silver">{c.hero.fine}</p>
           </div>
-          <div className="mx-auto w-full max-w-[560px] lg:col-span-6"><HappenousWorld label={c.hero.figure} bare /></div>
+          <div className="mx-auto w-full max-w-[560px] lg:col-span-6"><HappenousWorld label={c.hero.figure} /></div>
         </div>
       </header>
 
@@ -53,7 +53,7 @@ export default function HappenousPage() {
         </div>
       </section>
 
-      <section id="how" className="shell pb-[clamp(72px,10vw,168px)]">
+      <section id="how" className="shell pb-[clamp(60px,7.5vw,120px)]">
         <h2 className="t-h2">{c.how.title.join(" ")}</h2>
         <ol className="mt-12 grid list-none gap-x-6 gap-y-12 p-0 lg:grid-cols-3">
           {c.how.steps.map((s, i) => (

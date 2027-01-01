@@ -59,7 +59,7 @@ export function ContactForm({ initialTopic = "general" }: { initialTopic?: Topic
     const next = validate(values);
     setErrors(next);
     const refs = { name: nameRef, email: emailRef, message: messageRef };
-    const first = (["name", "email", "message"] as const).find((k) => next[k]);
+    const first = (["message", "name", "email"] as const).find((k) => next[k]);
     if (first) {
       setOpened(false);
       refs[first].current?.focus();

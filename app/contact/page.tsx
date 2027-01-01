@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="shell grid12 gap-y-14 pt-[clamp(48px,7vw,112px)] pb-[clamp(72px,10vw,168px)]">
+    <div className="shell grid12 gap-y-14 pt-[clamp(48px,7vw,112px)] pb-[clamp(60px,7.5vw,120px)]">
       <header className="flex flex-col items-start gap-8 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
         <h1 className="t-h1 metal lg:!text-[clamp(56px,5.6vw,88px)]">{home.contact.title}</h1>
         <p className="t-lead max-w-[34ch] text-dim">Tell us what you have in mind. A person reads every message.</p>

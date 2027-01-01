@@ -51,7 +51,7 @@ export default function ResearchPage() {
           ))}
         </ul>
       </section>
-      <section className="shell grid12 gap-y-10 pb-[clamp(72px,10vw,168px)]"><h2 className="t-h2 lg:col-span-4">How to read a note</h2><div className="lg:col-span-8"><Rows items={c.status} /></div></section>
+      <section className="shell grid12 gap-y-10 pb-[clamp(60px,7.5vw,120px)]"><h2 className="t-h2 lg:col-span-4">How to read a note</h2><div className="lg:col-span-8"><Rows items={c.status} /></div></section>
       <Closing title="Working on something similar?" body="We would like to compare notes." href="/contact?topic=partnership" action="Talk to us" second={{ href: "/company/blog", label: "Read the blog" }} />
     </>
   );

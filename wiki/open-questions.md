@@ -1,5 +1,10 @@
 # Open questions for the owner
 
+## Rebuild (2027-01-01)
+- Is the Services copy right: what each service includes and what clients receive (`content/services.ts`)?
+- Gemini's free natural voice allows about ten replies a day per model; after that visitors hear their device's voice. Accept, or pay?
+- About 80 pictures and films in `public/media` are no longer used. Keep or remove?
+
 ## Facts still needed (visible placeholders)
 - All media: hero films (heroes are now plain panels — footage goes behind the title), product recordings, covers — every `[ … ]` MediaPanel label.
 - Site URL is assumed `https://cosmonus.com` (`site.url`, used by sitemap/robots).

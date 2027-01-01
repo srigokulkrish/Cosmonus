@@ -120,7 +120,7 @@ export const notes: Note[] = [
     status: "Published",
     title: "A new Cosmonus site, made in our own studio",
     summary: "We rebuilt this site around what Cosmonus does: the products we own, the services we offer, and the Studio.",
-    cover: { image: "/media/research/cover-new-site.jpg", alt: "Three pages of the Cosmonus site side by side: home, blog and Spatial Intelligence." },
+    cover: { image: "/media/research/cover-rebuilt-site.jpg", alt: "The Cosmonus home page: a city drawn in points of light behind the words Building Real-World Intelligence." },
     body: [
       {
         paragraphs: [

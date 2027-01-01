@@ -74,7 +74,10 @@ it only when set. After launch: submit https://www.cosmonus.com/sitemap.xml in S
 `next.config.ts` sends the previous cosmonus.com URLs to their new pages with permanent (308) redirects:
 /work → /product, /work/stayonmap → /product/stayonmap, other /work/* → /product, /products(/*) → /product,
 /approach and /about → /company/about, /careers → /company/careers, /research(/*) → /company/research,
-/support → /contact, /technology → /intelligence. /contact, /privacy and /terms kept their paths.
+/support → /contact, /technology → /company/research. /contact, /privacy and /terms kept their paths.
+
+2027 rebuild: /studio/web → /services/design, /studio/image-generation → /studio/photography, /studio/video → /studio/animation,
+/intelligence, /agents → /company/research, /company → /company/about.
 
 ## Differences from the old site
 - Titles/descriptions describe the new site ("Building Real-World Intelligence."), not "Intelligence Engineering".

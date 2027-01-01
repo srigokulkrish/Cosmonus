@@ -60,7 +60,7 @@ export default function ProductsPage() {
           </table>
         </div>
       </section>
-      <section className="shell grid12 gap-y-10 pb-[clamp(72px,10vw,168px)]">
+      <section className="shell grid12 gap-y-10 pb-[clamp(60px,7.5vw,120px)]">
         <h2 className="t-h2 lg:col-span-4">{c.shared.title}</h2>
         <div className="lg:col-span-8"><Rows items={c.shared.items} /></div>
       </section>

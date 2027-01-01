@@ -96,7 +96,7 @@ export default function HomePage() {
           <div className="relative flex justify-center overflow-hidden py-10 lg:order-2 lg:col-span-8">
             <Picture src="/media/home/product-happenous.jpg" alt="Friends playing football in a park at sunset." sizes="(min-width: 1024px) 66vw, 100vw" className="arrive !absolute inset-0" />
             <div aria-hidden="true" className="absolute inset-0 bg-black/25" />
-            <div className="relative w-full max-w-[540px] scale-[0.88]"><HappenousWorld label={happenous.hero.figure} bare /></div>
+            <div className="relative w-full max-w-[540px] scale-[0.88]"><HappenousWorld label={happenous.hero.figure} /></div>
           </div>
           <div className="flex flex-col items-start gap-5 lg:order-1 lg:col-span-4 lg:pr-4">
             <p className="text-dim">Happenous</p>
@@ -169,7 +169,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="shell grid12 items-center gap-y-10 pb-[clamp(72px,10vw,168px)]">
+      <section className="shell grid12 items-center gap-y-10 pb-[clamp(60px,7.5vw,120px)]">
         <Picture src="/media/home/band-careers.jpg" alt="People working around a table covered in maps, by a window over the city." ratio="4 / 3" mono sizes="(min-width: 1024px) 58vw, 100vw" className="arrive lg:col-span-7" />
         <div className="flex flex-col items-start gap-6 lg:col-span-4 lg:col-start-9">
           <h2 className="t-h2">{c.careers.title}</h2>

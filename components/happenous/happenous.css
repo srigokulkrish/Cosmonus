@@ -1,23 +1,22 @@
-/* The Happenous product page draws the product the way happenous's own website does
-   (~/Desktop/happenous/apps/web/src/styles: alive.css, product.css, scenes.css) instead of showing
-   photographs. Everything here is scoped under .hx, so none of it reaches the rest of the site.
-   Tokens are copied from ~/Desktop/happenous/design/tokens — keep them in step with that repo. */
+/* Happenous's interface, drawn the way the app lays it out (~/Desktop/happenous: alive.css, product.css, scenes.css), in a
+   dark palette made for this site: the app itself is light. Hues are the app's own. Scoped under .hx. */
 
 .hx {
   --brand: #fc4c02;
   --brand-pressed: #d13e00;
-  --brand-text: #b93800;
-  --brand-subtle: #fff6f1;
+  --brand-text: #ff8a57;
+  --brand-subtle: #2b160c;
   --on-brand: #ffffff;
-  --n-0: #ffffff; --n-50: #f7f7f7; --n-100: #ebebeb; --n-200: #dddddd; --n-300: #c2c2c2;
-  --n-400: #b0b0b0; --n-500: #717171; --n-700: #484848; --n-800: #333333; --n-900: #222222;
-  --success: #1f7a4d; --success-tint: #eef7f2; --danger: #c0203f;
+  /* Neutrals run the other way from the app's: 0 is the surface, 900 the brightest text. */
+  --n-0: #1a1a1b; --n-50: #121213; --n-100: #2b2b2d; --n-200: #3c3c3f; --n-300: #5a5a5e;
+  --n-400: #77777c; --n-500: #a6a6ac; --n-700: #cfcfd3; --n-800: #e3e3e6; --n-900: #f5f5f5;
+  --success: #1f7a4d; --success-tint: #12301f; --success-text: #7fe0ab; --danger: #ff6b85;
   --hue-rose: #d9455f; --hue-marigold: #c06a10; --hue-lime: #4a8b1f; --hue-teal: #0f8a86;
   --hue-azure: #2f74c0; --hue-violet: #6d54c8; --hue-magenta: #bf4593; --hue-clay: #a4603f;
   --border-subtle: var(--n-100); --border-default: var(--n-200);
   --text-secondary: var(--n-500);
   --radius-pill: 999px;
-  --paper: #ffffff; --paper-deep: #fbf5ef;
+  --paper-deep: #141415;
   --night: #16130f; --night-2: #221e19; --night-line: rgb(255 255 255 / 0.12); --night-soft: rgb(255 255 255 / 0.72);
   --sun: #ffd866; --sun-ink: #6a4800;
   --sky: #bfe0ff; --sky-ink: #0b4c86;
@@ -27,8 +26,8 @@
   --blush: #ffd3e3; --blush-ink: #8c2356;
   --grass: #c3eaa4; --grass-ink: #2c5f10;
   --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --shadow-float: 0 1px 2px rgb(40 24 10 / 0.06), 0 14px 32px -16px rgb(40 24 10 / 0.28);
-  --shadow-card: 0 1px 2px rgb(40 24 10 / 0.05), 0 22px 44px -26px rgb(40 24 10 / 0.34);
+  --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.09), 0 14px 32px -12px rgb(0 0 0 / 0.7);
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.07), 0 22px 44px -26px rgb(0 0 0 / 0.8);
   --hx-display: var(--font-hx-display), "Outfit", system-ui, sans-serif;
   --hx-sans: var(--font-hx-sans), "Inter", system-ui, sans-serif;
   font-family: var(--hx-sans);
@@ -96,12 +95,12 @@
 
 /* ---------------------------------------------------------------- Activity card */
 .hx .act { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: var(--n-0); box-shadow: var(--shadow-card); transition: transform 190ms var(--ease-enter), box-shadow 190ms var(--ease-enter); }
-.hx .act-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--c, var(--n-100)); color: var(--ci); }
+.hx .act-img { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: color-mix(in srgb, var(--c, #888) 20%, #121213); color: var(--c); }
 .hx .act-img > .icon { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px; stroke-width: 1.6; }
 .hx .act-img .tag { position: absolute; left: 12px; top: 12px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.08); }
 .hx .act-when {
   position: absolute; right: 12px; top: 12px; padding: 4px 10px; border-radius: var(--radius-pill);
-  background: rgb(22 19 15 / 0.78); color: var(--n-0); font-size: 12px; line-height: 16px; font-weight: 600;
+  background: rgb(8 8 8 / 0.78); color: #fff; font-size: 12px; line-height: 16px; font-weight: 600;
 }
 .hx .act-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
 .hx .act h3 { margin: 0; font-size: 19px; line-height: 1.2; }
@@ -109,7 +108,7 @@
 .hx .act-meta .icon { width: 13px; height: 13px; color: var(--ci, var(--n-500)); }
 .hx .act-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
 @media (hover: hover) and (pointer: fine) {
-  .hx .act:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgb(40 24 10 / 0.06), 0 30px 56px -28px rgb(40 24 10 / 0.42); }
+  .hx .act:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 30px 56px -28px rgb(0 0 0 / 0.9); }
 }
 
 /* ---------------------------------------------------------------- map pieces */
@@ -120,7 +119,7 @@
 .hx .phone {
   --w: 300px; position: relative; width: var(--w); aspect-ratio: 300 / 620; flex-shrink: 0; padding: 10px;
   border-radius: 46px; background: #16181c;
-  box-shadow: 0 1px 0 1px #2c2f35 inset, 0 40px 80px -30px rgba(40, 24, 10, 0.35), 0 12px 24px -12px rgba(40, 24, 10, 0.25);
+  box-shadow: 0 0 0 1px #4a4d54 inset, 0 40px 80px -30px rgb(0 0 0 / 0.8);
 }
 .hx .phone::before { content: ''; position: absolute; top: 20px; left: 50%; width: 88px; height: 24px; margin-left: -44px; border-radius: 14px; background: #16181c; z-index: 2; }
 .hx .screen { position: relative; height: 100%; overflow: hidden; border-radius: 36px; background: var(--n-50); display: flex; flex-direction: column; font-size: 12px; line-height: 16px; }
@@ -155,26 +154,9 @@
 .hx .tabbar .icon { width: 17px; height: 17px; }
 
 /* ---------------------------------------------------------------- hero */
-/* The banner is a full-width light-orange band; the content sits on the page's content column (wrap). */
-.hx-band { width: 100%; background: #fff7f2; }
-.hx-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 48px; padding-bottom: 56px; }
-@media (min-width: 1024px) { .hx-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; padding-top: 72px; padding-bottom: 80px; } }
-.hx-hero h1 { margin: 22px 0 0; font-size: clamp(44px, 6.2vw, 84px); line-height: 0.98; letter-spacing: -0.04em; max-width: 11ch; text-wrap: balance; }
-.hx-hero h1 em { font-style: normal; color: var(--brand); }
-.hx-hero .sub { margin-top: 20px; max-width: 34ch; font-size: 19px; line-height: 1.5; color: var(--n-700); text-wrap: pretty; }
-.hx-hero .fine2 { margin-top: 20px; font-size: 14px; color: var(--text-secondary); }
-.hx .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--border-default); border-radius: var(--radius-pill); background: var(--n-0); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-secondary); }
-.hx .eyebrow .icon { width: 14px; height: 14px; color: var(--brand); }
-.hx .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.hx .btn { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: var(--radius-pill); font-weight: 600; font-size: 16px; transition: background-color 190ms var(--ease-enter); }
-.hx .btn .icon { width: 18px; height: 18px; }
-.hx .btn.primary { background: var(--brand-pressed); color: var(--on-brand); }
-.hx .btn.primary:hover { background: #b93800; }
-.hx .btn.ghost { background: var(--n-0); color: var(--n-900); box-shadow: inset 0 0 0 1px var(--border-default); }
-.hx .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--n-900); }
 
 .hx .world { position: relative; width: 100%; max-width: 620px; aspect-ratio: 600 / 660; margin-inline: auto; }
-.hx .world-map { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 32px; }
+
 .hx .world .phone { position: absolute; left: 52%; top: 50%; --w: min(292px, 46%); translate: -50% -50%; z-index: 2; }
 .hx .world .wb { position: absolute; z-index: 3; }
 .hx .world .wb.r { translate: -100% 0; }
@@ -197,7 +179,7 @@
 
 /* ---------------------------------------------------------------- tiles (the idea, steps, safety) */
 /* A coloured stage for one small piece of the product, in place of a photograph. */
-.hx-vis { position: relative; display: flex; align-items: center; justify-content: center; height: 280px; padding: 20px; overflow: hidden; border-radius: 16px; background: var(--c, var(--paper-deep)); }
+.hx-vis { position: relative; display: flex; align-items: center; justify-content: center; height: 280px; padding: 20px; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--c, #888) 13%, #0e0e0f); }
 .hx-vis.sm { height: 220px; }
 .hx-vis.plain { background: var(--n-0); box-shadow: 0 0 0 1px var(--border-subtle); }
 .hx-vis .act { width: min(250px, 100%); }
@@ -217,17 +199,17 @@
 .hx .stack-v { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .hx .checks { display: grid; gap: 7px; padding: 12px 14px; border-radius: 16px; background: var(--n-0); box-shadow: var(--shadow-float); font-size: 12px; }
 .hx .checks span { display: flex; align-items: center; gap: 8px; }
-.hx .checks .icon { width: 14px; height: 14px; padding: 2px; border-radius: 50%; background: var(--success-tint); color: var(--success); }
+.hx .checks .icon { width: 14px; height: 14px; padding: 2px; border-radius: 50%; background: var(--success-tint); color: var(--success-text); }
 .hx .mapbg {
   position: absolute; inset: 0;
   background:
-    linear-gradient(100deg, transparent 47%, var(--n-0) 47% 50%, transparent 50%),
-    linear-gradient(8deg, transparent 58%, var(--n-0) 58% 61%, transparent 61%),
-    radial-gradient(circle at 22% 30%, var(--mint) 0 16%, transparent 17%),
-    #f1ebe3;
+    linear-gradient(100deg, transparent 47%, #2c2e30 47% 50%, transparent 50%),
+    linear-gradient(8deg, transparent 58%, #2c2e30 58% 61%, transparent 61%),
+    radial-gradient(circle at 22% 30%, #16291f 0 16%, transparent 17%),
+    #141617;
 }
-.hx .area2 { position: relative; width: 120px; height: 120px; border: 2px dashed rgb(34 34 34 / 0.45); border-radius: 50%; background: rgb(252 76 2 / 0.07); }
-.hx .cap { position: absolute; left: 12px; bottom: 10px; z-index: 1; padding: 3px 8px; border-radius: 6px; background: rgb(255 255 255 / 0.9); font-size: 11px; font-weight: 600; color: var(--n-700); }
+.hx .area2 { position: relative; width: 120px; height: 120px; border: 2px dashed rgb(255 255 255 / 0.5); border-radius: 50%; background: rgb(252 76 2 / 0.14); }
+.hx .cap { position: absolute; left: 12px; bottom: 10px; z-index: 1; padding: 3px 8px; border-radius: 6px; background: rgb(8 8 8 / 0.82); font-size: 12px; font-weight: 600; color: var(--n-700); }
 .hx-vis .mpin { left: 50%; top: 48%; }
 .hx .avs { position: relative; z-index: 1; display: flex; align-items: center; gap: 28px; }
 .hx .cut { position: absolute; left: 50%; top: 50%; width: 76px; height: 0; margin-left: -38px; border-top: 2px dashed var(--n-300); }
@@ -240,28 +222,9 @@
 .hx .flow3 em { width: 18px; height: 2px; background: var(--brand); }
 .hx .step-n { font-family: var(--hx-display); font-size: 14px; font-weight: 600; color: var(--brand-text); }
 
-/* ---------------------------------------------------------------- Happening canvas */
-.hx-canvas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-@media (min-width: 640px) { .hx-canvas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .hx-canvas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .hx-canvas > :nth-child(2) { margin-top: 48px; } }
-.hx .cats2 { display: flex; flex-wrap: wrap; gap: 8px; }
-.hx .cats2 li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: var(--radius-pill); background: var(--n-0); box-shadow: 0 0 0 1px var(--border-subtle); font-size: 14px; font-weight: 500; }
-.hx .cats2 li > i { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 50%; background: var(--c); color: var(--ci); }
-.hx .cats2 .icon { width: 13px; height: 13px; }
-.hx .cats2 li.more { padding-left: 14px; background: transparent; box-shadow: none; color: var(--text-secondary); }
-.hx .note { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-secondary); }
-.hx .note .icon { width: 16px; height: 16px; color: var(--brand); }
 
 /* ---------------------------------------------------------------- check-in (night) */
-.hx-night { border-radius: 20px; background: var(--night); color: var(--n-0); }
-.hx-night .soft { color: var(--night-soft); }
-.hx .ci-facts { display: grid; gap: 18px; }
-.hx .ci-facts li { display: flex; gap: 12px; }
-.hx .ci-facts .icon { width: 18px; height: 18px; margin-top: 3px; color: var(--brand); }
-.hx .ci-facts b { display: block; font-family: var(--hx-display); font-weight: 600; font-size: 17px; }
-.hx .ci-facts small { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.45; color: var(--night-soft); }
-.hx .limit { padding: 14px 16px; border-left: 3px solid var(--brand); border-radius: 0 12px 12px 0; background: var(--night-2); color: var(--night-soft); font-size: 14.5px; line-height: 1.5; }
-.hx .limit strong { color: var(--n-0); }
+
 .hx .ci-demo { width: min(440px, 100%); margin-inline: auto; }
 .hx .ci-card { padding: 28px 26px 24px; border-radius: 30px; background: var(--n-0); color: var(--n-900); box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6); }
 .hx .ci-card h3 { margin: 0; font-size: 24px; line-height: 1.1; }
@@ -283,10 +246,10 @@
 .hx .ci-crew .tick { position: absolute; right: -3px; bottom: -3px; display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; border: 2px solid var(--night-2); border-radius: 50%; background: var(--success); color: #fff; }
 .hx .ci-crew .tick .icon { width: 9px; height: 9px; stroke-width: 4; }
 .hx .ci-crew .count { font-size: 13px; color: var(--night-soft); text-align: right; }
-.hx .ci-crew .count b { display: block; color: var(--n-0); font-family: var(--hx-display); font-size: 18px; }
+.hx .ci-crew .count b { display: block; color: #fff; font-family: var(--hx-display); font-size: 18px; }
 
 /* ---------------------------------------------------------------- host composer */
-.hx .hs-stage { position: relative; display: flex; justify-content: center; padding: 64px 0 72px; border-radius: 20px; background: var(--paper-deep); }
+.hx .hs-stage { position: relative; display: flex; justify-content: center; padding: 64px 0 72px; border-radius: 4px; background: var(--paper-deep); }
 .hx .composer { position: relative; z-index: 2; width: min(360px, calc(100% - 32px)); padding: 20px; border-radius: 28px; background: var(--n-0); box-shadow: var(--shadow-card); }
 .hx .composer .top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-secondary); }
 .hx .composer .top b { font-family: var(--hx-display); font-size: 15px; color: var(--n-900); }
@@ -304,11 +267,3 @@
 .hx .composer .next { display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 20px; border-radius: var(--radius-pill); background: var(--brand-pressed); color: var(--on-brand); font-weight: 700; }
 .hx .hs-bubs li { position: absolute; z-index: 3; }
 @media (max-width: 640px) { .hx .hs-bubs .hide-sm { display: none; } }
-
-/* ---------------------------------------------------------------- closing statement */
-.hx .statement { font-family: var(--hx-display); font-weight: 700; font-size: clamp(40px, 8.4vw, 128px); line-height: 0.92; letter-spacing: -0.045em; text-transform: uppercase; text-wrap: balance; }
-.hx .statement > span { display: block; }
-.hx .statement .word { display: inline-block; }
-.hx .statement .pop { display: inline-block; transform-origin: 20% 80%; }
-.hx .statement .quiet { color: #8a8a8a; }
-.hx .statement em { font-style: normal; color: var(--brand); }

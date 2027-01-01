@@ -1,5 +1,7 @@
 # Media brief — what each page needs
 
+> Written for the design before 2027-01-01. Formats and specs still hold; the page-by-page slots do not.
+
 Every grey or black panel on the site is a placeholder for a real image or video. This brief says what goes in
 each one, in what format, and how to make it engaging. Page order follows the site map.
 

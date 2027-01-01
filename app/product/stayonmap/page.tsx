@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/JsonLd";
-import { ChatPanel, DrawnMap, Example, FactPanel, FilterChips, SceneTile, SearchBar, StayScorePanel, Sx } from "@/components/stayonmap/StayOnMap";
+import { DrawnMap, Example, FactPanel, FilterChips, SceneTile, SearchBar, StayScorePanel, Sx } from "@/components/stayonmap/StayOnMap";
 import { Closing, Faq, Read, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
@@ -59,13 +59,13 @@ export default function StayOnMapPage() {
       </section>
 
       {[{ s: c.neighbourhood, link: undefined, panel: <FactPanel />, photo: "/media/spatial/card-surroundings.jpg", alt: "An apartment block from above with a park, shops and a road around it." }, { s: c.reading, link: c.reading.link, panel: <StayScorePanel />, photo: "/media/trust-score/step-1.jpg", alt: "A person at a building's gate at dusk, checking a phone." }].map(({ s, link, panel, photo, alt }, i) => (
-        <section key={s.label} className="shell grid12 items-start gap-y-10 pb-[clamp(72px,10vw,168px)]">
-          <div className={`relative flex min-h-[560px] items-center justify-center p-6 lg:sticky lg:top-24 lg:col-span-6 ${i ? "lg:order-2" : ""}`}>
+        <section key={s.label} className="shell grid12 items-start gap-y-10 pb-[clamp(60px,7.5vw,120px)]">
+          <div className={`relative flex min-h-[560px] items-center justify-center p-6 lg:sticky lg:top-24 lg:col-span-6 ${i ? "lg:order-2 lg:col-start-7" : ""}`}>
             <Picture src={photo} alt={alt} sizes="(min-width: 1024px) 50vw, 100vw" className="!absolute inset-0" />
             <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
             <Sx className="relative w-full max-w-[380px] [&_.panel]:w-full"><div role="img" aria-label={s.figure}>{panel}</div><p className="mt-3 text-center text-sm !text-white">Example</p></Sx>
           </div>
-          <div className={`flex flex-col items-start gap-6 lg:col-span-5 ${i ? "" : "lg:col-start-8"}`}>
+          <div className={`flex flex-col items-start gap-6 lg:col-span-5 ${i ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-8"}`}>
             <h2 className="t-h2">{s.title.join(" ")}</h2>
             <p className="t-lead text-dim">{s.lead}</p>
             <dl className="w-full border-b border-line">
@@ -94,7 +94,6 @@ export default function StayOnMapPage() {
               </div>
             ))}
           </div>
-          <Sx className="mx-auto mt-16 max-w-[420px] [&_.panel]:w-full"><div role="img" aria-label="An example chat between a tenant and an owner, ending with a rental agreement ready to sign."><ChatPanel /></div></Sx>
         </div>
       </section>
       <Faq items={c.faq.items} />

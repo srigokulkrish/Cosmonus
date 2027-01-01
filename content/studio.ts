@@ -175,8 +175,8 @@ export const filmPage = {
     lead: "A wide film cropped to vertical looks cropped. We frame each version for where it will be watched.",
     frames: [
       { ratio: "16 / 9", name: "Wide", where: "Websites and YouTube", src: "/media/research/banner.mp4", poster: "/media/research/poster.avif", label: "A strand of DNA turning slowly in the dark" },
-      { ratio: "9 / 16", name: "Tall", where: "Reels, Shorts and stories", src: "/media/video/sport-skiing.mp4", poster: undefined, label: "A snowboarder jumping from a snowy ridge" },
-      { ratio: "1 / 1", name: "Square", where: "Feeds and marketplaces", src: "/media/video/sport-cycling.mp4", poster: undefined, label: "A child in a helmet riding a bike in a skate park" },
+      { ratio: "9 / 16", name: "Tall", where: "Reels, Shorts and stories", src: "/media/video/sport-skiing.mp4", poster: "/media/video/sport-skiing.jpg", label: "A snowboarder jumping from a snowy ridge" },
+      { ratio: "1 / 1", name: "Square", where: "Feeds and marketplaces", src: "/media/video/sport-cycling.mp4", poster: "/media/video/sport-cycling.jpg", label: "A child in a helmet riding a bike in a skate park" },
     ],
   },
   closing: { title: "What should people see first?", body: "Tell us the one thing your film has to show.", href: "/contact?topic=studio", action: "Brief a film" },

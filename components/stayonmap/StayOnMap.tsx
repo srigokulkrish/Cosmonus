@@ -82,14 +82,14 @@ const HERO_CLUSTERS: Cluster[] = [
 function MapBase() {
   return (
     <svg className="base" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <rect width="800" height="600" fill="#efece4" />
-      <path d="M690 -10 C 660 120, 720 240, 680 360 S 700 520, 740 610 L 810 610 L 810 -10 Z" fill="#cfe3ee" />
-      <path d="M90 120 C 150 90, 230 110, 225 170 S 140 240, 100 215 S 40 150, 90 120 Z" fill="#d9ecd3" />
-      <path d="M430 430 C 490 410, 560 430, 550 480 S 470 520, 440 500 Z" fill="#d9ecd3" />
-      <rect x="300" y="180" width="70" height="46" rx="6" fill="#e6e2d8" />
-      <rect x="520" y="120" width="54" height="60" rx="6" fill="#e6e2d8" />
-      <rect x="180" y="380" width="80" height="50" rx="6" fill="#e6e2d8" />
-      <g fill="none" stroke="#fff" strokeLinecap="round">
+      <rect width="800" height="600" fill="#131516" />
+      <path d="M690 -10 C 660 120, 720 240, 680 360 S 700 520, 740 610 L 810 610 L 810 -10 Z" fill="#0e2230" />
+      <path d="M90 120 C 150 90, 230 110, 225 170 S 140 240, 100 215 S 40 150, 90 120 Z" fill="#14251b" />
+      <path d="M430 430 C 490 410, 560 430, 550 480 S 470 520, 440 500 Z" fill="#14251b" />
+      <rect x="300" y="180" width="70" height="46" rx="6" fill="#1c1f20" />
+      <rect x="520" y="120" width="54" height="60" rx="6" fill="#1c1f20" />
+      <rect x="180" y="380" width="80" height="50" rx="6" fill="#1c1f20" />
+      <g fill="none" stroke="#292d2f" strokeLinecap="round">
         <path d="M-10 250 C 200 230, 420 280, 810 220" strokeWidth="14" />
         <path d="M250 -10 C 270 200, 230 400, 280 610" strokeWidth="14" />
         <path d="M-10 470 C 220 450, 480 500, 700 450" strokeWidth="10" />
@@ -101,9 +101,9 @@ function MapBase() {
         <path d="M620 -10 C 610 150, 640 300, 610 610" strokeWidth="5" />
       </g>
       {/* A metro line, as the neighbourhood cards talk about one. */}
-      <path d="M-10 540 C 160 500, 300 330, 460 300 S 640 170, 810 140" fill="none" stroke="#2f74c0" strokeWidth="3" strokeDasharray="1 0" opacity="0.55" />
-      <circle cx="300" cy="352" r="6" fill="#fff" stroke="#2f74c0" strokeWidth="3" />
-      <circle cx="560" cy="226" r="6" fill="#fff" stroke="#2f74c0" strokeWidth="3" />
+      <path d="M-10 540 C 160 500, 300 330, 460 300 S 640 170, 810 140" fill="none" stroke="#5b9be0" strokeWidth="3" strokeDasharray="1 0" opacity="0.7" />
+      <circle cx="300" cy="352" r="6" fill="#131516" stroke="#5b9be0" strokeWidth="3" />
+      <circle cx="560" cy="226" r="6" fill="#131516" stroke="#5b9be0" strokeWidth="3" />
     </svg>
   );
 }

@@ -27,7 +27,7 @@ export function TextLink({ href, label }: { href: string; label: string }) {
 /** A page's opening when type alone carries it. */
 export function PageTitle({ title, lead, children }: { title: ReactNode; lead: string; children?: ReactNode }) {
   return (
-    <header className="shell grid12 gap-y-8 pt-[clamp(56px,9vw,150px)] pb-[clamp(48px,6vw,96px)]">
+    <header className="shell grid12 gap-y-8 pt-[clamp(48px,7vw,112px)] pb-[clamp(40px,5vw,80px)]">
       <h1 className="t-h1 metal lg:col-span-10">{title}</h1>
       <div className="flex flex-col items-start gap-8 lg:col-span-5">
         <p className="t-lead text-dim">{lead}</p>
@@ -51,13 +51,13 @@ export function Rows({ items }: { items: { title: string; body: string }[] }) {
   );
 }
 
-/** Steps that really are in order. */
-export function Steps({ items }: { items: { title: string; body: string }[] }) {
+/** Steps that really are in order. `numbered` off when the titles already say so. */
+export function Steps({ items, numbered = true }: { items: { title: string; body: string }[]; numbered?: boolean }) {
   return (
     <ol className="grid list-none gap-x-8 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((s, i) => (
         <li key={s.title} className="flex flex-col gap-3 border-t border-edge pt-5">
-          <span className="t-small text-dim">{i + 1}</span>
+          {numbered && <span className="t-small text-dim">{i + 1}</span>}
           <h3 className="t-h3">{s.title}</h3>
           <p className="t-body max-w-[36ch] text-dim">{s.body}</p>
         </li>

@@ -36,10 +36,10 @@
   }
 }
 @utility sec {
-  padding-block: clamp(72px, 10vw, 168px);
+  padding-block: clamp(60px, 7.5vw, 120px);
 }
 @utility sec-t {
-  padding-top: clamp(72px, 10vw, 168px);
+  padding-top: clamp(60px, 7.5vw, 120px);
 }
 
 /* Type: one family. Size does the work; weight stays at 400–500. */
