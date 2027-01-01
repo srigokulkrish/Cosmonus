@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { JsonLd } from "@/components/site/JsonLd";
 import { FocusPull } from "@/components/studio/FocusPull";
-import { Head, Steps, TextLink } from "@/components/ui/Blocks";
+import { Faq, Head, Steps, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
 import { photographyPage as c, photos, type Photo } from "@/content/studio";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, photosJsonLd, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/studio/photography" });
 
@@ -27,7 +28,9 @@ export default function PhotographyPage() {
   const wide = "(min-width: 1024px) 66vw, 100vw", third = "(min-width: 1024px) 34vw, 100vw";
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Studio", path: "/studio" }, { name: "Photography", path: "/studio/photography" }])} />
+      <JsonLd data={serviceJsonLd({ name: "Product photography", description: c.meta.description, path: "/studio/photography", items: c.receive.items.map((i) => ({ name: i.title, body: i.body })), studio: true })} />
+      <JsonLd data={photosJsonLd([...c.roll.items, photos.sea])} />
+      <JsonLd data={faqJsonLd(c.faq)!} />
       {/* The night behind the fire is the page's own black, so the photograph needs no frame. */}
       <header className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden bg-black">
         <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[62%]">
@@ -36,6 +39,7 @@ export default function PhotographyPage() {
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/90 to-transparent to-70%" />
         <div className="shell grid12 items-end gap-y-6 pt-[42svh] pb-16">
+          <Breadcrumbs trail={[{ name: "Studio", path: "/studio" }, { name: "Photography", path: "/studio/photography" }]} className="lg:col-span-12" />
           <h1 className="t-display lg:col-span-8">{c.title}</h1>
           <p className="t-lead lg:col-span-4">{c.lead}</p>
         </div>
@@ -76,6 +80,7 @@ export default function PhotographyPage() {
           </div>
         </div>
       </section>
+      <Faq items={c.faq} />
       {/* The camera turns on the visitor: out of focus as they arrive, then sharp. */}
       <section className="relative isolate overflow-hidden bg-black lg:flex lg:min-h-[96svh] lg:items-end">
         <div className="relative h-[min(110vw,62svh)] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[64%]">

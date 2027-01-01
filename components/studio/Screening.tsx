@@ -21,7 +21,7 @@ export function Screening({ clips }: { clips: Clip[] }) {
       <Film key={clip.src} first src={clip.src} poster={clip.poster} label={clip.label} className="fade-in h-[clamp(260px,76svh,900px)] w-full" />
       <div className="shell grid12 gap-y-8 pt-8">
         <div key={at} aria-live="polite" className="swap flex flex-col gap-2 lg:col-span-4">
-          <h2 className="t-h3">{clip.title}</h2>
+          <p className="t-h3">{clip.title}</p>
           <p className="t-body text-dim">{clip.note}</p>
           <p className="t-small text-dim tabular-nums">{clip.specs}</p>
         </div>

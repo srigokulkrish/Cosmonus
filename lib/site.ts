@@ -79,7 +79,7 @@ export const site = {
   tagline: "Building Real-World Intelligence.",
   legal: "Cosmonus Pvt Ltd",
   description:
-    "Cosmonus is an independent technology company. We build our own products, StayOnMap and Happenous, design and develop digital products and intelligent systems for businesses, and make photography, film and content in our Studio.",
+    "Cosmonus is an independent Indian technology company. We build our own products, StayOnMap and Happenous, design and develop digital products and intelligent systems for businesses, and make photography, film and content in our Studio.",
   contactEmail: "hello@cosmonus.com",
   /** SEO facts carried over from the original cosmonus.com's tags and structured data. */
   twitter: "@cosmonus",
@@ -112,6 +112,12 @@ export const site = {
     "Model Context Protocol",
   ],
 };
+
+/** StayOnMap, tagged the same way, for whatever analytics StayOnMap itself keeps. Nothing is recorded on this site. */
+export const STAYONMAP = "https://www.stayonmap.com";
+export function stayOnMap(placement: string): string {
+  return `${STAYONMAP}/?utm_source=cosmonus.com&utm_medium=website&utm_campaign=${placement}`;
+}
 
 /**
  * The Happenous Play listing, tagged with where on this site the visitor tapped. Play Console reads

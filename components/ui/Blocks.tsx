@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Breadcrumbs, type Trail } from "@/components/site/Breadcrumbs";
 import { ButtonLink, SmartLink } from "./Button";
 
 /** A title whose words can arrive one after another (components/site/Motion.tsx). */
@@ -41,9 +42,10 @@ export function TextLink({ href, label }: { href: string; label: string }) {
 }
 
 /** A page's opening when type alone carries it. Same two edges as Head. */
-export function PageTitle({ title, lead, children }: { title: ReactNode; lead: string; children?: ReactNode }) {
+export function PageTitle({ title, lead, trail, children }: { title: ReactNode; lead: string; trail?: Trail; children?: ReactNode }) {
   return (
-    <header className="shell grid12 items-end gap-y-7 pt-[clamp(44px,6vw,96px)] pb-[clamp(36px,4.5vw,72px)]">
+    <header className={`shell grid12 items-end gap-y-7 pb-[clamp(36px,4.5vw,72px)] ${trail ? "pt-[clamp(20px,2.5vw,40px)]" : "pt-[clamp(44px,6vw,96px)]"}`}>
+      {trail && <Breadcrumbs trail={trail} className="lg:col-span-12" />}
       <h1 className="t-h1 metal lg:col-span-8">{title}</h1>
       <div className="flex flex-col items-start gap-6 lg:col-span-4">
         <p className="t-lead text-dim">{lead}</p>
@@ -118,7 +120,7 @@ export function Faq({ title = "Questions", items }: { title?: string; items: Faq
         {items.map((i) => (
           <details key={i.q} className="group border-t border-line">
             <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
-              <span className="text-[19px] leading-snug tracking-[-0.015em]">{i.q}</span>
+              <h3 className="text-[19px] leading-snug font-normal tracking-[-0.015em]">{i.q}</h3>
               <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="shrink-0 text-dim transition-transform duration-300 group-open:rotate-45">
                 <path d="M8 1v14M1 8h14" />
               </svg>

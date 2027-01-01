@@ -146,6 +146,7 @@ export const areas: Area[] = [
     },
     related: [
       noteLink("listing-from-a-message", "A workflow agent that turns a loosely written message into a draft listing the owner confirms."),
+      { name: "Experiments", href: "/agents/experiments", desc: "The prototypes and open questions this work comes from." },
       { name: "StayOnMap", href: "/product/stayonmap", desc: "Owners list directly today, and automatic checks already catch duplicate addresses, reused photos and shared phone numbers. The experiment explores what an agent could add." },
     ],
     principles: {

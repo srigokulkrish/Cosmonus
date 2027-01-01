@@ -15,6 +15,7 @@ export type Solution = {
   /** Something real that shows it. */
   example: { name: string; href: string; body: string };
   meta: { title: string; description: string };
+  faq: { q: string; a: string }[];
   title: string;
   lead: string;
 };
@@ -32,9 +33,15 @@ export const solutions: Solution[] = [
     ],
     example: { name: "StayOnMap", href: "/product/stayonmap", body: "Rent and property type sit on every map pin, so a city of homes can be read at a glance." },
     meta: {
-      title: "Design: product, UI/UX and digital experience",
-      description: "Product design, UI/UX design and digital experience design from the team that designs StayOnMap and Happenous. Real content, every state, ready to build.",
+      title: "Product design and UI/UX design company",
+      description: "Product design, UI/UX design and digital experience design from the team behind StayOnMap and Happenous. Real content, every state, ready to build.",
     },
+    faq: [
+      { q: "What does product design include?", a: "Working out what the product should do and for whom, then the user flows and a clickable prototype. UI/UX design takes it further, into finished screens for phone and desktop, with the empty, loading and error states, and a component library." },
+      { q: "Do you build what you design?", a: "We can. Design and engineering work as one team here. If you have your own developers, they can work from the finished screens and the component library." },
+      { q: "Can you improve a product that already exists?", a: "Yes. Often people can use a product, but not without help. We look at where they get stuck, and redesign those flows before anything else." },
+      { q: "Do you design for accessibility?", a: "Yes. Contrast, text size and keyboard use are part of the work, and anything that moves has a still version for people who turn motion off." },
+    ],
     title: "Design that survives contact with the real world.",
     lead: "People use software while walking, waiting and arguing about where to eat. We design for that, not for the presentation.",
   },
@@ -51,9 +58,15 @@ export const solutions: Solution[] = [
     ],
     example: { name: "Happenous", href: "/product/happenous", body: "An Android app live in twenty Indian cities, with check-in codes that change every five minutes." },
     meta: {
-      title: "Development: websites, apps and custom software",
-      description: "Website development, web and mobile applications, and custom software, from the team that built and runs StayOnMap and Happenous.",
+      title: "Web, mobile app and custom software development",
+      description: "Website development, web applications, mobile apps and custom software for businesses, from the team that built and runs StayOnMap and Happenous.",
     },
+    faq: [
+      { q: "What kinds of software do you develop?", a: "Four kinds: websites, web applications, mobile applications, and custom software built around the way a business works. Many projects join two of them, such as an app and the system behind it." },
+      { q: "Have you built a mobile app that people use?", a: "Yes, our own. Happenous is live on Google Play for Android in twenty Indian cities, and StayOnMap runs on the web and Android. We have no client apps to show yet." },
+      { q: "When does custom software make sense?", a: "When nothing on the shelf fits the way you work, and a spreadsheet has become the system. If an existing tool would do the job, that is the cheaper answer and we will say so." },
+      { q: "What happens to our search results if you rebuild our website?", a: "Nobody can promise a ranking. What we do is keep old links working with redirects, make every page readable by search engines, and set up titles, sharing previews and speed." },
+    ],
     title: "We build software we would have to live with.",
     lead: "We run our own products, so we know what happens after launch. That is how we build for you too.",
   },
@@ -71,9 +84,15 @@ export const solutions: Solution[] = [
     ],
     example: { name: "both our products", href: "/solutions/intelligence#products", body: "StayOnMap turns twelve ratings of a home into one score. Happenous orders what is on near you by rules anyone can follow." },
     meta: {
-      title: "Intelligence: AI integration, automation and agents",
-      description: "AI integration, intelligent systems, automation and agents, built so a person can see why. At work today in StayOnMap and Happenous.",
+      title: "AI development company: agents and integration",
+      description: "AI integration, AI agents, workflow automation and explainable scoring for businesses. Built with limits, a record of each step and a person who checks.",
     },
+    faq: [
+      { q: "Does Cosmonus develop AI agents?", a: "Yes, for businesses. We build narrow agents: one task, a clear finish, a set list of tools, and a person who checks the result. Our own work on agents is still research, and neither of our products runs on one today." },
+      { q: "What is the difference between workflow automation and an AI agent?", a: "Automation follows steps that can be written down, and runs them the same way each time. An agent is for a task that takes judgement but follows a pattern someone can describe. Automation is cheaper and more predictable, so we look there first." },
+      { q: "Can you add AI to a product we already have?", a: "Yes. We choose one task that needs language, speech or vision, pick a model for it, and add limits and a fallback, so the product keeps working when the model does not." },
+      { q: "Do your own products use AI?", a: "StayOnMap and Happenous make their scores and rankings with written rules, not an AI model, because rules did the job. The voice assistant on this site does use a language model." },
+    ],
     title: "Intelligence you can check.",
     lead: "Most of the work in AI is deciding where it belongs. We put it where it helps, and plain software everywhere else.",
   },
@@ -83,8 +102,8 @@ export const getSolution = (id: SolutionId) => solutions.find((s) => s.id === id
 
 export const solutionsPage = {
   meta: {
-    title: "Solutions: design, development and intelligence",
-    description: "Cosmonus designs and develops digital products and intelligent systems for businesses: product and UI/UX design, websites, apps, custom software, AI and automation.",
+    title: "Solutions: design, software and AI for business",
+    description: "Cosmonus designs and builds digital products for businesses: product and UI/UX design, websites, apps, custom software, AI and automation. One team throughout.",
   },
   title: "We design and build it with you.",
   lead: "Bring a product idea, a process that wastes everyone's time, or a system that needs to think a little. One team takes it from the first conversation to something running.",
@@ -229,6 +248,16 @@ export const intelligencePage = {
       { title: "Spatial intelligence", status: "Research", body: "What surrounds a place, and how it should change the answer.", href: "/intelligence/spatial" },
       { title: "Workflow agents", status: "Research", body: "One task carried from start to finish, then checked by a person.", href: "/agents/workflow" },
       { title: "Listing by conversation", status: "Experiment", body: "Can a home be listed through a chat, without a form?", href: "/company/research/listing-from-a-message" },
+    ],
+  },
+  reading: {
+    title: "The ideas behind it, in plain words",
+    lead: "From our blog. Each starts from the beginning.",
+    items: [
+      { href: "/company/blog/rag", title: "RAG", body: "How a model looks things up in your documents before it answers." },
+      { href: "/company/blog/mcp", title: "MCP", body: "One agreed way to connect a model to the tools and data it needs." },
+      { href: "/company/blog/context-engineering", title: "Context engineering", body: "Deciding what a model should see when it answers, and what it should not." },
+      { href: "/company/blog/harness-engineering", title: "Harness engineering", body: "The tools, permissions and failure paths around a model." },
     ],
   },
   rules: {

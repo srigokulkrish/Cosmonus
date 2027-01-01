@@ -1,5 +1,6 @@
 // The home page. Order and headlines: the owner's brief, 2027-01-01.
 export const home = {
+  meta: { description: "Cosmonus is an independent Indian technology company. We own StayOnMap and Happenous, build software and AI for businesses, and run a creative studio." },
   hero: {
     title: "Building Real-World Intelligence.",
     lead: "We build products, engineer digital solutions, and create experiences for the world beyond the screen.",

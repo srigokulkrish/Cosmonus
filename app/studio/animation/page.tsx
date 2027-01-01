@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Screening } from "@/components/studio/Screening";
-import { Closing, Head, PageTitle, Rows, Side } from "@/components/ui/Blocks";
+import { Closing, Faq, Head, PageTitle, Rows, Side } from "@/components/ui/Blocks";
 import { Film } from "@/components/ui/Film";
 import { Picture } from "@/components/ui/Picture";
 import { filmPage as c } from "@/content/studio";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/studio/animation" });
 
 export default function FilmPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Studio", path: "/studio" }, { name: "Animation and video", path: "/studio/animation" }])} />
+      <JsonLd data={serviceJsonLd({ name: "AI video production", description: c.meta.description, path: "/studio/animation", items: c.kinds.items.map((i) => ({ name: i.title, body: i.body })), studio: true })} />
+      <JsonLd data={faqJsonLd(c.faq)!} />
       <section aria-label={c.reel.title} className="bg-black"><Screening clips={c.reel.clips} /></section>
-      <PageTitle title={c.title} lead={c.lead} />
+      <PageTitle title={c.title} lead={c.lead} trail={[{ name: "Studio", path: "/studio" }, { name: "Animation and video", path: "/studio/animation" }]} />
       <section className="sec-t border-t border-line">
         <div className="shell"><Head title={c.shots.title} lead={c.shots.lead} /></div>
         {/* The film strip: frames touch, edge to edge. */}
@@ -43,6 +44,7 @@ export default function FilmPage() {
           })}
         </div>
       </section>
+      <Faq items={c.faq} />
       <Closing {...c.closing} second={{ href: "/studio/content", label: "See content creation" }} />
     </>
   );

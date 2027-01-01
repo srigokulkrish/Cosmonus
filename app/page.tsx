@@ -17,9 +17,9 @@ import { home as c } from "@/content/home";
 import { solutions } from "@/content/solutions";
 import { photos } from "@/content/studio";
 import { pageMetadata } from "@/lib/seo";
-import { happenousOnPlay, site } from "@/lib/site";
+import { happenousOnPlay, site, stayOnMap } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({ description: site.description, path: "/" });
+export const metadata: Metadata = pageMetadata({ description: c.meta.description, path: "/" });
 
 /** One product: its picture, what it is, and where to go. Three rows, shared with the cards beside it. */
 function ProductCard({ name, body, facts, art, children }: { name: string; body: string; facts: string; art: ReactNode; children: ReactNode }) {
@@ -89,7 +89,7 @@ export default function HomePage() {
               </Sx>
             }
           >
-            <ButtonLink href="https://www.stayonmap.com">Open StayOnMap</ButtonLink>
+            <ButtonLink href={stayOnMap("home-card")}>Open StayOnMap</ButtonLink>
             <TextLink href="/product/stayonmap" label="How it works" />
           </ProductCard>
           <ProductCard

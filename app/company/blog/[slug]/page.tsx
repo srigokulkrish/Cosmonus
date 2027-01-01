@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? pageMetadata({
         // No " — Blog" here: the layout template already appends " — Cosmonus", and a title that
         // runs past ~60 characters is simply truncated in results.
-        title: post.title,
+        title: post.metaTitle ?? post.title,
         description: post.summary,
         path: `/company/blog/${post.slug}`,
         type: "article",
@@ -36,7 +36,9 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
 
-  const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  // The three that follow it, going round, so every post is linked from others.
+  const at = posts.indexOf(post);
+  const more = [1, 2, 3].map((n) => posts[(at + n) % posts.length]);
 
   return (
     <>
@@ -96,6 +98,7 @@ export default async function BlogPostPage({ params }: Props) {
         </article>
       </div>
       <section className="shell sec">
+        <p className="t-lead mb-14 max-w-[44ch] border-t border-line pt-8 text-dim">We also build this for businesses. See <Link href="/solutions/intelligence" className="link text-fg">AI integration, automation and agents</Link>.</p>
         <h2 className="t-h2 mb-10">Read next</h2>
         <ul data-reveal="list" className="thirds list-none gap-y-12 p-0">{more.map((m) => <li key={m.slug}><PostCard post={{ ...m, minutes: readingTime(m) }} /></li>)}</ul>
       </section>

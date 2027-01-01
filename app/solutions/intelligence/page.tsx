@@ -4,9 +4,9 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { Decide } from "@/components/solutions/Decide";
 import { Offerings } from "@/components/solutions/Offerings";
 import { ScoreDemo } from "@/components/solutions/ScoreDemo";
-import { Closing, Head, LinkRows, PageTitle, Rows, Side, TextLink } from "@/components/ui/Blocks";
+import { Closing, Faq, Head, LinkRows, PageTitle, Rows, Side, TextLink } from "@/components/ui/Blocks";
 import { getSolution, intelligencePage as c, solutionsPage } from "@/content/solutions";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const s = getSolution("intelligence");
 export const metadata: Metadata = pageMetadata({ ...s.meta, path: s.href });
@@ -14,8 +14,9 @@ export const metadata: Metadata = pageMetadata({ ...s.meta, path: s.href });
 export default function IntelligencePage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Solutions", path: "/solutions" }, { name: s.name, path: s.href }])} />
-      <PageTitle title={s.title} lead={s.lead} />
+      <JsonLd data={serviceJsonLd({ name: "AI development", description: s.meta.description, path: s.href, items: s.offerings })} />
+      <JsonLd data={faqJsonLd(s.faq)!} />
+      <PageTitle title={s.title} lead={s.lead} trail={[{ name: "Solutions", path: "/solutions" }, { name: s.name, path: s.href }]} />
       <section className="shell pb-[clamp(64px,8vw,128px)]">
         <Head title={c.demo.title} lead={c.demo.lead} />
         <div className="mt-[clamp(28px,3vw,44px)]"><ScoreDemo note={c.demo.note} /></div>
@@ -43,6 +44,8 @@ export default function IntelligencePage() {
         <div className="mt-10"><LinkRows items={c.where.rows.map((r) => ({ ...r, note: r.status }))} /></div>
       </section>
       <section className="shell pb-[clamp(60px,7.5vw,120px)]"><Side title={c.rules.title}><Rows items={c.rules.items} /></Side></section>
+      <section className="shell"><Head title={c.reading.title} lead={c.reading.lead} /><div className="mt-10"><LinkRows items={c.reading.items} /></div></section>
+      <Faq items={s.faq} />
       <Closing {...solutionsPage.closing} second={{ href: "/company/research", label: "Read our research" }} />
     </>
   );

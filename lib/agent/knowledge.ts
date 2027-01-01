@@ -56,7 +56,7 @@ function build(): string {
     section("Happenous", "/product/happenous", happenous),
     section("Products together", "/product", productsPage),
     section("Solutions", "/solutions", solutionsPage),
-    ...solutions.map((s) => `${section(`${s.name} solutions`, s.href, [s.title, s.lead, s.line])}\n${s.offerings.map((o) => `${o.name}: ${o.body} It covers: ${o.covers.join(", ")}. Right when: ${o.when} You receive: ${o.receive}.`).join("\n")}`),
+    ...solutions.map((s) => `${section(`${s.name} solutions`, s.href, [s.title, s.lead, s.line, s.faq])}\n${s.offerings.map((o) => `${o.name}: ${o.body} It covers: ${o.covers.join(", ")}. Right when: ${o.when} You receive: ${o.receive}.`).join("\n")}`),
     ...areas.map((a) => section(`${a.title} (${a.status})`, areaPath(a), a)),
     section("Studio, for brands", "/studio", studioPage),
     section("Studio photography", "/studio/photography", photographyPage),

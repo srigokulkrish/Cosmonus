@@ -1,5 +1,8 @@
 # Open questions for the owner
 
+## Search (2027-01-01)
+- Where Cosmonus is based, AI training, visitor numbers, author names and profiles: [seo/owner-actions.md](seo/owner-actions.md).
+
 ## Rebuild (2027-01-01)
 - Is the Solutions copy right: what each covers, when it suits and what clients receive (`content/solutions.ts`)?
 - Gemini's free natural voice allows about ten replies a day per model; after that visitors hear their device's voice. Accept, or pay?

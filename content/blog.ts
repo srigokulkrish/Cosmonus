@@ -21,6 +21,8 @@ export type Post = {
   slug: string;
   tag: PostTag;
   title: string;
+  /** A shorter title for search results, when the real one would be cut off. */
+  metaTitle?: string;
   /** One sentence. Used as the lead, the row description and the meta description. */
   summary: string;
   /** ISO date the post went live. Shown on every blog surface and sent to Google as datePublished. */
@@ -202,6 +204,7 @@ export const posts: Post[] = [
     published: "2026-09-21",
     tag: "Fundamentals",
     title: "Vector databases: a filing cabinet organised by meaning",
+    metaTitle: "Vector databases, explained plainly",
     summary:
       "Where embeddings live once there are millions of them, why an ordinary database struggles, and the honest answer to whether you need one yet.",
     cover: {
@@ -441,6 +444,7 @@ export const posts: Post[] = [
     published: "2026-09-21",
     tag: "Fundamentals",
     title: "System One models: when the answer is a decision, not a paragraph",
+    metaTitle: "System One models and Jev, explained plainly",
     summary:
       "TypeSafe AI's Jev answers with a typed choice and a confidence number instead of prose — what that changes, and what “cannot hallucinate” really means.",
     cover: {
@@ -677,6 +681,7 @@ export const posts: Post[] = [
     published: "2026-09-21",
     tag: "Engineering",
     title: "Context engineering: packing the right things in the bag",
+    metaTitle: "Context engineering, explained plainly",
     summary:
       "What a model can actually see when it answers, why more information is not automatically better, and how to decide what goes in.",
     cover: {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { HAPPENOUS_PLAY, site, STAYONMAP } from "@/lib/site";
 
 /**
  * SEO helpers. Next.js merges `metadata` from layout and page *shallowly*: a page that sets `openGraph` replaces the
@@ -38,7 +38,7 @@ export function pageMetadata({
     openGraph: {
       type,
       siteName: site.name,
-      locale: "en_US",
+      locale: "en_IN",
       url: path,
       title: shareTitle,
       description,
@@ -69,7 +69,12 @@ export function siteJsonLd() {
         url: site.url,
         logo: `${site.url}/icon.png`,
         description: site.description,
+        slogan: site.tagline,
         email: site.contactEmail,
+        address: { "@type": "PostalAddress", addressCountry: "IN" },
+        contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: site.contactEmail, url: `${site.url}/contact` },
+        knowsAbout: ["Product design", "UI/UX design", "Web application development", "Mobile application development", "Custom software development", "AI integration", "AI agents", "Workflow automation", "Spatial intelligence", "Product photography", "AI video production"],
+        department: { "@type": "Organization", "@id": `${site.url}/#studio`, name: "Cosmonus Studio", url: `${site.url}/studio`, parentOrganization: { "@id": org } },
         founder: { "@type": "Person", name: site.founder.name, url: site.founder.url },
         sameAs: site.sameAs,
         // The two products, so search engines can connect the three sites as one company.
@@ -77,14 +82,14 @@ export function siteJsonLd() {
           {
             "@type": "Organization",
             name: "StayOnMap",
-            url: "https://www.stayonmap.com",
+            url: STAYONMAP,
             sameAs: ["https://play.google.com/store/apps/details?id=com.stayonmap.app"],
           },
           {
             "@type": "Organization",
             name: "Happenous",
             url: "https://happenous.com",
-            sameAs: ["https://play.google.com/store/apps/details?id=com.happenous.app"],
+            sameAs: [HAPPENOUS_PLAY],
           },
         ],
       },
@@ -141,3 +146,74 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
   };
 }
 
+
+const ORG = { "@id": `${site.url}/#organization` };
+
+/** What a page offers businesses. No price, area or rating: none has been given, so none is claimed. */
+export function serviceJsonLd({ name, description, path, items, studio = false }: { name: string; description: string; path: string; items: { name: string; body: string }[]; studio?: boolean }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${site.url}${path}#service`,
+    name,
+    serviceType: name,
+    description,
+    url: `${site.url}${path}`,
+    provider: studio ? { "@id": `${site.url}/#studio` } : ORG,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name,
+      itemListElement: items.map((i) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: i.name, description: i.body } })),
+    },
+  };
+}
+
+/** One of our products as an app. Both are free to use. There are no ratings here, so Google shows no star result: never add invented ones. */
+export function appJsonLd({ type, name, description, path, category, os, url, store }: { type: "MobileApplication" | "WebApplication"; name: string; description: string; path: string; category: string; os: string; url: string; store: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${site.url}${path}#app`,
+    name,
+    description,
+    url,
+    mainEntityOfPage: `${site.url}${path}`,
+    applicationCategory: category,
+    operatingSystem: os,
+    installUrl: store,
+    sameAs: [url, store],
+    offers: { "@type": "Offer", price: 0, priceCurrency: "INR" },
+    publisher: ORG,
+  };
+}
+
+/** A film that is the subject of a page, not a background loop. `uploaded` is the day it was first published here. */
+export function videoJsonLd({ name, description, src, poster, uploaded, seconds }: { name: string; description: string; src: string; poster: string; uploaded: string; seconds: number }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name,
+    description,
+    contentUrl: `${site.url}${src}`,
+    thumbnailUrl: `${site.url}${poster}`,
+    uploadDate: `${uploaded}T00:00:00+05:30`,
+    duration: `PT${seconds}S`,
+    publisher: ORG,
+  };
+}
+
+/** The Studio's own photographs, with their credit. */
+export function photosJsonLd(items: { src: string; title: string; alt: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": items.map((p) => ({
+      "@type": "ImageObject",
+      contentUrl: `${site.url}${p.src}`,
+      name: p.title,
+      caption: p.alt,
+      creditText: "Cosmonus Studio",
+      creator: { "@type": "Organization", name: "Cosmonus Studio", url: `${site.url}/studio` },
+      copyrightNotice: site.legal,
+    })),
+  };
+}

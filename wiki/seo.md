@@ -1,5 +1,16 @@
 # SEO
 
+**Start here (2027-01-01):** [audit and plan](seo/audit.md) · [keywords](seo/keywords.md) · [page map](seo/page-map.md) · [AI search](seo/ai-search.md) ·
+[90-day content](seo/content-calendar.md) · [measurement](seo/measurement.md) · [owner actions](seo/owner-actions.md).
+Where the notes below disagree with those pages, those pages are right.
+
+## How it is built now
+- `components/site/Breadcrumbs.tsx` shows a trail and sends it as data. `PageTitle` takes `trail`. Do not add `breadcrumbJsonLd` beside it.
+- `lib/seo.ts`: `serviceJsonLd`, `appJsonLd`, `videoJsonLd`, `photosJsonLd`, `faqJsonLd`. `faq` lists sit in `content/*.ts`.
+- `app/sitemap.ts`: change `PAGES_UPDATED` when the main pages change in substance. Priority and changefreq are gone: Google ignores them.
+- `app/llms.txt/route.ts` is built from the copy. `Post.metaTitle` is a shorter search title.
+- Links to our products: `stayOnMap("<placement>")` and `happenousOnPlay("<placement>")`, never a bare URL.
+
 Set up 2026-09-19 to match (and extend) the tags on the original cosmonus.com. There is no git history in this
 project, so the old tags were read from the live site's `<head>`.
 

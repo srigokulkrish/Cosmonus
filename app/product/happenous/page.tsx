@@ -3,12 +3,14 @@ import { ActivityCard, CheckInDemo, Phone, HostDemo, Hx, hxScope, SceneTile, ste
 import { CityStrip } from "@/components/happenous/CityStrip";
 import { Around } from "@/components/happenous/Around";
 import { PhoneDemo } from "@/components/happenous/PhoneDemo";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Closing, Faq, Head, Read, Rows, Side, TextLink } from "@/components/ui/Blocks";
 import { ButtonLink } from "@/components/ui/Button";
 import { Picture } from "@/components/ui/Picture";
 import { happenous as c } from "@/content/products";
-import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { appJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { HAPPENOUS_PLAY } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/product/happenous" });
 
@@ -18,7 +20,7 @@ export default function HappenousPage() {
   const faq = faqJsonLd(c.faq.items);
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/product" }, { name: "Happenous", path: "/product/happenous" }])} />
+      <JsonLd data={appJsonLd({ type: "MobileApplication", name: "Happenous", description: c.meta.description, path: "/product/happenous", category: "SocialNetworkingApplication", os: "Android", url: "https://happenous.com", store: HAPPENOUS_PLAY })} />
       {faq && <JsonLd data={faq} />}
 
       <header className="relative isolate overflow-hidden bg-happenous">
@@ -26,6 +28,7 @@ export default function HappenousPage() {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/70 lg:bg-transparent lg:bg-linear-to-r lg:from-black/85 lg:via-black/55 lg:to-black/15" />
         <div className="shell grid12 min-h-[calc(100svh-72px-84px)] items-center gap-y-12 py-14">
           <div className="flex flex-col items-start gap-7 lg:col-span-8">
+            <Breadcrumbs trail={[{ name: "Products", path: "/product" }, { name: "Happenous", path: "/product/happenous" }]} />
             <h1 className="t-display"><span className="sr-only">Happenous: </span>{c.hero.title.join(" ")}</h1>
             <p className="t-lead max-w-[32ch]">Find what&apos;s happening near you, join the people doing it, and go.</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">

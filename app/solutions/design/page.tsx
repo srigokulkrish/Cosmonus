@@ -4,10 +4,10 @@ import { ActivityCard, Hx } from "@/components/happenous/Happenous";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Offerings } from "@/components/solutions/Offerings";
 import { DrawnMap, ListingCard, Sx } from "@/components/stayonmap/StayOnMap";
-import { Closing, Head, PageTitle, Rows, Side } from "@/components/ui/Blocks";
+import { Closing, Faq, Head, PageTitle, Rows, Side } from "@/components/ui/Blocks";
 import { designPage as c, getSolution, solutionsPage } from "@/content/solutions";
 import { happenous } from "@/content/products";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const s = getSolution("design");
 export const metadata: Metadata = pageMetadata({ ...s.meta, path: s.href });
@@ -15,8 +15,9 @@ export const metadata: Metadata = pageMetadata({ ...s.meta, path: s.href });
 export default function DesignPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Solutions", path: "/solutions" }, { name: s.name, path: s.href }])} />
-      <PageTitle title={s.title} lead={s.lead} />
+      <JsonLd data={serviceJsonLd({ name: "Product and UI/UX design", description: s.meta.description, path: s.href, items: s.offerings })} />
+      <JsonLd data={faqJsonLd(s.faq)!} />
+      <PageTitle title={s.title} lead={s.lead} trail={[{ name: "Solutions", path: "/solutions" }, { name: s.name, path: s.href }]} />
       <Offerings items={s.offerings} />
       {/* A real interface taken apart: the design argument is the page's centrepiece. */}
       <section className="sec">
@@ -64,6 +65,7 @@ export default function DesignPage() {
         </ol>
       </section>
       <section className="shell sec"><Side title={c.avoid.title}><Rows items={c.avoid.items} /></Side></section>
+      <Faq items={s.faq} />
       <Closing {...solutionsPage.closing} second={{ href: "/solutions/development", label: "See Development" }} />
     </>
   );

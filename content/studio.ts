@@ -80,8 +80,8 @@ export const photos = {
 
 export const studioPage = {
   meta: {
-    title: "Studio: photography, animated film and content",
-    description: "Cosmonus Studio makes product photography, AI animated film and ongoing content for brands. AI gives us range; people direct, choose and finish.",
+    title: "Creative production studio: photo, film, content",
+    description: "Cosmonus Studio is a creative production studio for brands: product photography, AI video and animated film, and ongoing content. People direct and finish it.",
   },
   hero: { title: "AI for range. People for taste.", lead: "Cosmonus Studio makes photography, film and content for brands that want to be looked at twice." },
   disciplines: [
@@ -113,8 +113,8 @@ export const studioPage = {
 
 export const photographyPage = {
   meta: {
-    title: "Photography: products shot for real, worlds imagined",
-    description: "Product photography in full manual and natural light, retouched for stores and ads, on location or at a table. From Cosmonus Studio.",
+    title: "Product and commercial photography",
+    description: "Product photography for online stores, marketplaces and ads: packshots, lifestyle scenes and close-ups, shot in real light and retouched by Cosmonus Studio.",
   },
   title: "Real light, real products.",
   lead: "We photograph the product itself, so what a customer sees is what arrives. No flash, full manual, retouched for stores, marketplaces and ads.",
@@ -143,6 +143,12 @@ export const photographyPage = {
     title: "The place is real too.",
     body: "The sea after sunset, photographed as it was. If a brief needs somewhere that does not exist, we can generate it, and we always tell you which pictures are generated.",
   },
+  faq: [
+    { q: "Do you photograph the actual product?", a: "Yes. We need the product itself, so what a customer sees is what arrives. We shoot in full manual without flash, then retouch." },
+    { q: "What kinds of product photography do you do?", a: "Packshots that are consistent across a range, lifestyle scenes where the product belongs, and close-ups of texture, material and finish." },
+    { q: "Are any of your pictures made with AI?", a: "Only when a brief needs somewhere that does not exist, and we always tell you which pictures are generated. The product itself is photographed." },
+    { q: "What sizes will we receive?", a: "High-resolution pictures for web and print, and versions cut for each marketplace and social platform you use, such as a banner, a square listing, a post and a story." },
+  ] satisfies FaqItem[],
   closing: { title: "Show people the real thing.", body: "Tell us what you sell and where the pictures will live.", href: "/contact?topic=studio", action: "Plan a shoot" },
 };
 
@@ -150,8 +156,8 @@ export type Clip = { src: string; poster: string; label: string; title: string; 
 
 export const filmPage = {
   meta: {
-    title: "Animation and video: animated films for brands",
-    description: "Animated films, launch films, explainers and short loops, generated shot by shot and then edited, graded and finished by people. From Cosmonus Studio.",
+    title: "AI video production and animated films",
+    description: "AI video production for brands: launch films, animated explainers, reels and loops, generated shot by shot, then cut and graded by people at Cosmonus Studio.",
   },
   title: "Films made one shot at a time.",
   lead: "Each shot gets its own lens, camera move and light. Then we cut, grade and add sound until it holds together as one film.",
@@ -196,13 +202,19 @@ export const filmPage = {
       { ratio: "1 / 1", name: "Square", where: "Feeds and marketplaces", src: "/media/video/sport-cycling.mp4", poster: "/media/video/sport-cycling.jpg", label: "A child in a helmet riding a bike in a skate park" },
     ],
   },
+  faq: [
+    { q: "What is AI video production?", a: "Making film footage with generative tools in place of a shoot. Here a person writes the brief, directs each shot, chooses the takes, then cuts, grades and adds sound." },
+    { q: "What kinds of film do you make?", a: "Launch films, animated explainers, reels and short loops, and motion identity: the way a brand moves, from a button to a title card." },
+    { q: "Will we know which parts are generated?", a: "Yes. We tell you which parts of a project are generated." },
+    { q: "Which formats do you deliver?", a: "Wide at 16:9, tall at 9:16 and square at 1:1, each framed for where it will be watched." },
+  ] satisfies FaqItem[],
   closing: { title: "What should people see first?", body: "Tell us the one thing your film has to show.", href: "/contact?topic=studio", action: "Brief a film" },
 };
 
 export const contentPage = {
   meta: {
-    title: "Content creation: films, reels and posts for brands",
-    description: "Ongoing content for brands: launch films, reels, posts and captions planned on one calendar and made to look like they belong together. From Cosmonus Studio.",
+    title: "Content creation for brands: films, reels, posts",
+    description: "Brand content creation from Cosmonus Studio: launch films, reels, posts and captions, planned on one calendar and made to look like they belong together.",
   },
   title: "Something worth posting, every week.",
   lead: "Most brands do not run out of things to say. They run out of time to make them well. We plan, shoot, generate, write and cut, on a calendar you can see.",
@@ -246,5 +258,11 @@ export const contentPage = {
       { title: "One look", body: "A shared grade, type and pace, so everything belongs together." },
     ],
   },
+  faq: [
+    { q: "What does content creation include?", a: "A calendar agreed before anything is made, the films, reels and posts on it, and the captions that go with them, all with one look." },
+    { q: "Do you write the captions too?", a: "Yes. Captions and short copy are part of the work, written to sound like your brand." },
+    { q: "How is content creation priced?", a: "Each project is quoted after the brief, from how many films and posts you need and in how many formats. You see the quote before any work starts." },
+    { q: "What do you need from us to start?", a: "What you sell, who it is for and where your people spend time. Brand guidelines help, and so does work you liked or did not like." },
+  ] satisfies FaqItem[],
   closing: { title: "Give your brand a rhythm.", body: "Tell us what you sell and where your people spend time.", href: "/contact?topic=studio", action: "Plan your content" },
 };

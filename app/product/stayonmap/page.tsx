@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LiveMap } from "@/components/stayonmap/LiveMap";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ResearchArt } from "@/components/stayonmap/ResearchArt";
 import { DrawnMap, Example, FactPanel, FilterChips, SceneTile, SearchBar, StayScorePanel, Sx } from "@/components/stayonmap/StayOnMap";
@@ -8,7 +9,8 @@ import { Closing, Faq, Head, Read, Side, TextLink } from "@/components/ui/Blocks
 import { ButtonLink } from "@/components/ui/Button";
 import { stayonmap as c } from "@/content/products";
 import { notes } from "@/content/research";
-import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { appJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { STAYONMAP } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/product/stayonmap" });
 
@@ -16,10 +18,11 @@ export default function StayOnMapPage() {
   const faq = faqJsonLd(c.faq.items);
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/product" }, { name: "StayOnMap", path: "/product/stayonmap" }])} />
+      <JsonLd data={appJsonLd({ type: "WebApplication", name: "StayOnMap", description: c.meta.description, path: "/product/stayonmap", category: "LifestyleApplication", os: "Web, Android", url: STAYONMAP, store: "https://play.google.com/store/apps/details?id=com.stayonmap.app" })} />
       {faq && <JsonLd data={faq} />}
 
-      <header className="shell grid12 items-end gap-y-8 pt-[clamp(40px,6vw,96px)] pb-[clamp(36px,4vw,64px)]">
+      <header className="shell grid12 items-end gap-y-8 pt-[clamp(20px,2.5vw,40px)] pb-[clamp(36px,4vw,64px)]">
+        <Breadcrumbs trail={[{ name: "Products", path: "/product" }, { name: "StayOnMap", path: "/product/stayonmap" }]} className="lg:col-span-12" />
         <h1 className="t-display metal lg:col-span-8"><span className="sr-only">StayOnMap: </span>{c.hero.title[0]} {c.hero.title[1]}</h1>
         <div className="flex flex-col items-start gap-6 lg:col-span-4">
           <p className="t-lead text-dim">Every home on a map, with the rent on every pin. Talk to the owner directly and pay no commission. Live in 47 cities across India.</p>

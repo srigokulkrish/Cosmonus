@@ -11,7 +11,8 @@ import "./stayonmap.css";
  * listing, and each drawing says so. Styles: ./stayonmap.css, scoped under `.sx`. Face: Plus Jakarta Sans.
  */
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sx-sans", display: "swap" });
+// Not preloaded: these letter the drawings only, and must not compete with the page's own headline.
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sx-sans", display: "swap", preload: false });
 
 export type Headline = [string, string];
 type PropType = "apartment" | "house" | "land" | "pg" | "commercial" | "short";
@@ -165,7 +166,7 @@ export function ListingCard() {
           </b>
           <span>₹1L dep.</span>
         </div>
-        <h4>3 BHK flat near the metro</h4>
+        <p className="name">3 BHK flat near the metro</p>
         <p className="spec">Apartment · 3 BHK · Semi-furnished</p>
         <p className="loc">
           <span>

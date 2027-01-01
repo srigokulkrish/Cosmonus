@@ -905,3 +905,8 @@
   row of large pictures under its 28 days (`MonthReel`). The old calendar loaded 130px thumbnails into taller boxes, and its empty days read
   as broken images. `sport-cycling-offroad.mp4` shows a real drink can: never use it.
 - /contact: label and an example inside each box, a star on what is needed.
+
+## [2027-01-01] feature | Search and AI search
+- Titles and descriptions on the commercial pages use the words people search; questions and answers on About, Solutions and Studio pages; visible breadcrumbs.
+- Structured data for services, both apps, photographs and the launch film. `/llms.txt`, an honest sitemap, a useful 404, and tagged StayOnMap links.
+- Research and plans in `wiki/seo/`. No analytics were added. "Solutions" keeps its name; the brief called it Services.

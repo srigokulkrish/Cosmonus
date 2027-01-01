@@ -33,7 +33,7 @@
   font-family: var(--hx-sans);
   color: var(--n-900);
 }
-.hx h1, .hx h2, .hx h3, .hx h4, .hx .display { font-family: var(--hx-display); font-weight: 600; letter-spacing: -0.015em; }
+.hx h1, .hx h2, .hx h3, .hx .composer .ask, .hx .display { font-family: var(--hx-display); font-weight: 600; letter-spacing: -0.015em; }
 .hx .icon { width: 1em; height: 1em; flex-shrink: 0; }
 .hx ul, .hx ol { margin: 0; padding: 0; list-style: none; }
 .hx p { margin: 0; }
@@ -232,7 +232,7 @@
 .hx .composer .bar3 { display: flex; gap: 5px; margin: 12px 0 18px; }
 .hx .composer .bar3 span { flex: 1; height: 4px; border-radius: 2px; background: var(--n-100); }
 .hx .composer .bar3 span.on { background: var(--brand); }
-.hx .composer h4 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+.hx .composer .ask { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
 .hx .composer .lbl2 { display: block; margin: 16px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
 .hx .composer .opts2 { display: flex; flex-wrap: wrap; gap: 6px; }
 .hx .composer .opts2 span { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1px var(--border-default); font-size: 13px; font-weight: 500; }

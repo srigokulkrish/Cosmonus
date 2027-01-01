@@ -4,7 +4,7 @@
 
 import type { ActivityExample, TileItem } from "@/components/happenous/Happenous";
 import type { TileItem as SxTile } from "@/components/stayonmap/StayOnMap";
-import { happenousOnPlay } from "@/lib/site";
+import { happenousOnPlay, stayOnMap } from "@/lib/site";
 
 export const productsPage = {
   meta: {
@@ -40,15 +40,15 @@ export const productsPage = {
 // and every drawing says so.
 export const stayonmap = {
     meta: {
-    title: "StayOnMap: broker-free rentals on a map",
+    title: "StayOnMap: rent a home without a broker",
     description:
-      "Broker-free rentals on a map, live across seven states in India. Owners list free, tenants talk to them directly, and nobody pays to see a house.",
+      "Find a house or flat for rent without a broker. Every home is on the map with its rent, and you talk to the owner directly. Free, in 47 Indian cities.",
   },
   hero: {
     eyebrow: "Live in 47 cities across India",
     title: ["Find your home.", "Skip the broker."],
     lead: "Every home on a map, rent on every pin. Talk to the owner directly — zero commission.",
-    primary: { href: "https://www.stayonmap.com", label: "Open the map" },
+    primary: { href: stayOnMap("product-hero"), label: "Open the map" },
     secondary: { href: "#how", label: "How it works" },
     facts: ["No broker fees", "Owners list free", "47 cities"],
     figure:
@@ -223,7 +223,7 @@ export const stayonmap = {
   close: {
     title: "See it on the map.",
     body: "Browse homes across seven states, request a visit and talk to the owner directly — no broker in between.",
-    href: "https://www.stayonmap.com",
+    href: stayOnMap("product-close"),
     action: "Visit StayOnMap",
   },
 };
@@ -232,9 +232,9 @@ export const stayonmap = {
 // Activities and people drawn are examples — the page says so — never live listings or real accounts.
 export const happenous = {
   meta: {
-    title: "Happenous: meet people around real Activities",
+    title: "Happenous: find activities and people near you",
     description:
-      "An activity-first social network for meeting people in real life, live in India on Android. Find something happening near you and join the people doing it.",
+      "A free app to find activities near you and meet people who like the same things: runs, rides, board games and more. On Android in twenty Indian cities.",
   },
   hero: {
     eyebrow: "Live · India · Android, iPhone soon",

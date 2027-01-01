@@ -11,8 +11,9 @@ import "./happenous.css";
  * Styles: ./happenous.css, scoped under `.hx`. Fonts: Outfit and Inter, the Happenous faces.
  */
 
-const outfit = Outfit({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-hx-display", display: "swap" });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-hx-sans", display: "swap" });
+// Not preloaded: these letter the drawings only, and must not compete with the page's own headline.
+const outfit = Outfit({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-hx-display", display: "swap", preload: false });
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-hx-sans", display: "swap", preload: false });
 
 export type Colour = "sun" | "sky" | "mint" | "lav" | "peach" | "blush" | "grass";
 export type Person = { initial: string; hue: "rose" | "marigold" | "lime" | "teal" | "azure" | "violet" | "magenta" | "clay" };
@@ -512,7 +513,7 @@ export function HostDemo({ label }: { label: string }) {
             <span />
             <span />
           </div>
-          <h4 aria-hidden="true">What are you doing?</h4>
+          <p className="ask" aria-hidden="true">What are you doing?</p>
           <span className="lbl2" aria-hidden="true">
             Pick one
           </span>

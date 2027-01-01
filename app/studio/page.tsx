@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Film } from "@/components/ui/Film";
 import { Picture } from "@/components/ui/Picture";
 import { photos, studioPage as c } from "@/content/studio";
-import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/studio" });
 
@@ -30,6 +30,7 @@ export default function StudioPage() {
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Studio", path: "/studio" }])} />
       <JsonLd data={faqJsonLd(c.faq)!} />
+      <JsonLd data={serviceJsonLd({ name: "Creative production", description: c.meta.description, path: "/studio", items: c.disciplines, studio: true })} />
       <header className="relative isolate flex min-h-[calc(100svh-72px)] items-end overflow-hidden">
         <Film first src="/media/studio/showreel.mp4" poster="/media/studio/showreel.jpg" label="A showreel of Studio work: a rally car in a skate park, a fashion film, a city street, an animated haircut and corn roasting over a fire" className="!absolute inset-0 -z-10 [&>button]:top-4 [&>button]:bottom-auto" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/20 to-transparent" />

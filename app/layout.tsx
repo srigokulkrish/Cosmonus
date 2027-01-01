@@ -33,9 +33,12 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
   },
-  // Google Search Console "HTML tag" verification: set GOOGLE_SITE_VERIFICATION to the tag's content value.
+  // Google Search Console "HTML tag" verification: set GOOGLE_SITE_VERIFICATION to the tag's content value. Bing: BING_SITE_VERIFICATION.
   // (If the domain is verified by DNS record instead, nothing is needed here.)
-  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { home } from "@/content/home";
 import { productsPage as c } from "@/content/products";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import { happenousOnPlay } from "@/lib/site";
+import { happenousOnPlay, stayOnMap } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({ ...c.meta, path: "/product" });
 
@@ -49,7 +49,7 @@ function HappenousArt() {
 }
 
 const pair = [
-  { name: "StayOnMap", href: "/product/stayonmap", ...home.products.stayonmap, art: <StayOnMapArt />, out: "https://www.stayonmap.com", action: "Open StayOnMap" },
+  { name: "StayOnMap", href: "/product/stayonmap", ...home.products.stayonmap, art: <StayOnMapArt />, out: stayOnMap("product-index"), action: "Open StayOnMap" },
   { name: "Happenous", href: "/product/happenous", ...home.products.happenous, art: <HappenousArt />, out: happenousOnPlay("product-index"), action: "Get it on Google Play" },
 ];
 
