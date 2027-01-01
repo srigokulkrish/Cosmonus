@@ -4,13 +4,13 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { SceneEngine } from "./engine";
 
-export type SceneName = "city" | "homes" | keyof typeof import("./scenes").scenes;
+export type SceneName = "globe" | "homes" | keyof typeof import("./scenes").scenes;
 
 /**
  * A scene made of light. Loads after the words, stops off screen, and holds still under reduced motion. At the top of the page
  * scrolling lifts away from it. With `arrive`, at the end, scrolling comes down to it and it is built as it is reached.
  */
-export function Scene({ name = "city", arrive = false }: { name?: SceneName; arrive?: boolean }) {
+export function Scene({ name = "globe", arrive = false }: { name?: SceneName; arrive?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const engine = useRef<SceneEngine | undefined>(undefined);
   const [failed, setFailed] = useState(false);
@@ -35,7 +35,7 @@ export function Scene({ name = "city", arrive = false }: { name?: SceneName; arr
     const load = () => {
       if (loading) return;
       loading = true;
-      const plan = name === "city" ? import("./city").then((m) => m.city) : name === "homes" ? import("./streets").then((m) => m.load()) : import("./scenes").then((m) => m.scenes[name]);
+      const plan = name === "globe" ? import("./globe").then((m) => m.load()) : name === "homes" ? import("./streets").then((m) => m.load()) : import("./scenes").then((m) => m.scenes[name]);
       void Promise.all([import("./engine"), plan]).then(([{ SceneEngine: Engine }, scene]) => {
         if (gone) return;
         setStill(calm);
@@ -105,7 +105,7 @@ export function Scene({ name = "city", arrive = false }: { name?: SceneName; arr
 
   return (
     <>
-      {failed ? name === "city" && (
+      {failed ? name === "globe" && (
         <Image src="/media/home/poster.avif" alt="" fill unoptimized className="mono object-cover opacity-60" />
       ) : (
         <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000" />

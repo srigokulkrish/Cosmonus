@@ -946,3 +946,6 @@
 
 ## [2027-01-01] design | A simpler home skyline
 - Owner: "homepage particle can you simplify". The city lost its street grid, floors, trees, river and traffic. What is left is a skyline, at the top and the end of the page.
+
+## [2027-01-01] design | Two scenes on the home page
+- Owner: "top give me a different particle, bottom give me a different one". The skyline is gone: the page opens on Earth at night and ends on a ring of threads.

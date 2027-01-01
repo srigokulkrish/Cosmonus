@@ -1,6 +1,6 @@
 /**
  * Scenes made of light: point clouds, the way a sensor sees the world. Nothing is solid, colour stays out of it, and a probe
- * (the visitor's pointer, or its own slow wander) lights up whatever it passes. This file draws; `scenes.ts` and `city.ts`
+ * (the visitor's pointer, or its own slow wander) lights up whatever it passes. This file draws; `scenes.ts`, `flow.ts`, `globe.ts` and `streets.ts`
  * say what to draw. Raw WebGL2, additive points.
  */
 

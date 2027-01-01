@@ -166,10 +166,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* The page ends where it began: the same city, built as you arrive. */}
+      {/* Many threads, one thing: built as you arrive. */}
       <section className="relative isolate flex min-h-[96svh] items-end overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <Scene arrive />
+          <Scene name="ring" arrive />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-bg to-transparent" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-linear-to-t from-bg from-15% via-bg/80 via-60% to-transparent" />
         </div>

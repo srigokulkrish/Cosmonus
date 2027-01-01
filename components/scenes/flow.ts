@@ -207,4 +207,31 @@ void place(){
   },
 };
 
-export const flow = { both, meet, form, network, rhythm, people, signal };
+/** The end of the home page: many threads that together make one thing, each passing through the same middle. */
+const ring: SceneDef = {
+  // a_pos.x along the thread, a_pos.y which thread
+  glsl: /* glsl */ `
+void place(){
+  float a=a_pos.x*6.28318, b=a_pos.y*6.28318+a+u_time*0.06;
+  float r=1.18+0.16*sin(b*2.0+u_time*0.3);
+  float R=3.45;
+  vec3 o=vec3(cos(b)*(R+r*cos(a)),r*sin(a)*0.92,sin(b)*(R+r*cos(a)));
+  vec3 m=vec3(cos(b)*cos(a),sin(a),sin(b)*cos(a));
+  float x=0.98+0.1*sin(u_time*0.13), z=-0.3+0.06*sin(u_time*0.1);
+  mat3 X=mat3(1.0,0.0,0.0,0.0,cos(x),sin(x),0.0,-sin(x),cos(x)), Z=mat3(cos(z),sin(z),0.0,-sin(z),cos(z),0.0,0.0,0.0,1.0);
+  p=Z*(X*o)+vec3(u_mid,-10.0); m=Z*(X*m);
+  float face=dot(m,normalize(u_eye-p)), g=fract(a_pos.x-u_time*0.06+EXT);
+  light*=(face<0.0?0.3:0.55+0.5*max(0.0,m.y))+0.9*pow(1.0-abs(face),4.0)+1.5*smoothstep(0.92,1.0,g);
+  grown=smoothstep(0.0,0.25,u_rise*1.25-abs(a_pos.y*2.0-1.0));
+}`,
+  fine: true,
+  middle: (tall) => (tall ? [0.5, 3.4] : [3.7, 2.9]),
+  wall: -8,
+  wander: (t) => [3 + Math.sin(t * 0.25) * 4, 2.4 + Math.cos(t * 0.2) * 2],
+  fog: [24, 60],
+  focus: [17, 2.4],
+  camera: (t, s, tall) => ({ eye: [sway(t, 1.6), 2.4 + s * 3, tall ? 12 : 7.5], look: [0, tall ? 0 : 0.9, -10], fov: tall ? 50 : 42 }),
+  plan(put) { threads(150, 1000, (u, v, l) => put(u, l / 150, 0, 0, 0.24, 0, (l * 0.618) % 1)); },
+};
+
+export const flow = { ring, both, meet, form, network, rhythm, people, signal };
